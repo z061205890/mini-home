@@ -20,12 +20,21 @@ export interface StagedItem {
   y: number;
 }
 
+export interface TrayState {
+  /** 托盘内物品顺序（与取出顺序一致） */
+  order: string[];
+  /** 横向滚动偏移 */
+  scroll: number;
+}
+
 export interface ActiveChallenge {
   challengeId: string;
   levelId: string;
   placed: string[];
   cleaned: string[];
   staged: StagedItem[];
+  /** 可滑动托盘的顺序与位置（V1.1 起） */
+  tray?: TrayState;
   /** 物品 → 使用的落点索引（多合法位置时恢复准确位置） */
   slots: Record<string, number>;
   hintsUsed: number;
@@ -156,6 +165,14 @@ function parseActive(raw: unknown): ActiveChallenge | null {
             .map(([k, v]) => [k, Math.max(0, Math.floor(v as number))]),
         )
       : {},
+    tray: isRecord(a.tray)
+      ? {
+          order: Array.isArray(a.tray.order)
+            ? a.tray.order.filter((x): x is string => typeof x === 'string')
+            : [],
+          scroll: Math.max(0, Number(a.tray.scroll) || 0),
+        }
+      : undefined,
     hintsUsed: Math.max(0, Math.min(HINT_LIMIT, Math.floor(Number(a.hintsUsed) || 0))),
     tutorialStep: Math.max(0, Math.floor(Number(a.tutorialStep) || 0)),
     startedAt: Math.max(0, Math.floor(Number(a.startedAt) || Date.now())),

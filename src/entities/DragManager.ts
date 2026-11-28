@@ -12,6 +12,18 @@ export interface DropCheck {
   onCancel?: (item: ItemView) => void;
   onDragStateChange: (dragging: boolean) => void;
   onMistake: () => void;
+  /** 返回 true 时，按下先不进入拖拽，等移动方向判定（托盘内的水平滑动） */
+  deferDrag?: (item: ItemView, pointer: Phaser.Input.Pointer) => boolean;
+  /** 返回 false 时忽略这次按下（滚出托盘的物品不响应，避免和纸箱点击区冲突） */
+  canBegin?: (item: ItemView, pointer: Phaser.Input.Pointer) => boolean;
+  /** 待定阶段的移动方向判定：'scroll' 交给托盘滚动，'drag' 继续拖物品 */
+  resolveIntent?: (
+    item: ItemView,
+    dx: number,
+    dy: number,
+  ) => 'scroll' | 'drag';
+  /** 判定为滚动后，由托盘接管这次手势 */
+  onTrayScroll?: (item: ItemView | null, pointer: Phaser.Input.Pointer) => void;
 }
 
 interface DragSession {
@@ -23,7 +35,14 @@ interface DragSession {
   originY: number;
   moved: boolean;
   nearest: number | null;
+  /** 按下后尚未决定是拖物品还是滚托盘 */
+  pending: boolean;
+  downX: number;
+  downY: number;
 }
+
+/** 方向判定阈值（逻辑像素） */
+const INTENT_THRESHOLD = 8;
 
 /**
  * 统一鼠标 / 触控拖拽：
@@ -77,7 +96,8 @@ export class DragManager {
   private begin(item: ItemView, pointer: Phaser.Input.Pointer): void {
     if (!this.enabled || this.session) return;
     if (item.state === 'box') return;
-    this.session = {
+    if (this.hooks.canBegin && !this.hooks.canBegin(item, pointer)) return;
+    const session: DragSession = {
       item,
       pointerId: pointer.id,
       offsetX: item.x - pointer.worldX,
@@ -86,11 +106,31 @@ export class DragManager {
       originY: item.y,
       moved: false,
       nearest: null,
+      pending: false,
+      downX: pointer.x,
+      downY: pointer.y,
     };
+    this.session = session;
+    if (this.hooks.deferDrag?.(item, pointer)) {
+      session.pending = true;
+      return;
+    }
+    this.launch(session);
+  }
+
+  /** 真正开始拖拽：拾起钩子、抬高层级、画出可落点 */
+  private launch(session: DragSession): void {
+    const { item } = session;
+    session.pending = false;
     this.hooks.onPickup(item);
     item.setDragging(true);
     this.drawAnchors(item);
     this.hooks.onDragStateChange(true);
+  }
+
+  /** 是否有手势正在处理（含待定） */
+  get busy(): boolean {
+    return this.session !== null;
   }
 
   private drawAnchors(item: ItemView): void {
@@ -110,6 +150,18 @@ export class DragManager {
     if (!pointer.isDown) {
       this.onUp(pointer);
       return;
+    }
+    if (s.pending) {
+      const dx = pointer.x - s.downX;
+      const dy = pointer.y - s.downY;
+      if (Math.hypot(dx, dy) < INTENT_THRESHOLD) return;
+      const intent = this.hooks.resolveIntent?.(s.item, dx, dy) ?? 'drag';
+      if (intent === 'scroll') {
+        this.session = null;
+        this.hooks.onTrayScroll?.(s.item, pointer);
+        return;
+      }
+      this.launch(s);
     }
     const nextX = Phaser.Math.Clamp(pointer.worldX + s.offsetX, ROOM.x + 12, ROOM.x + ROOM.w - 12);
     const nextY = Phaser.Math.Clamp(pointer.worldY + s.offsetY, ROOM.y + 12, 1220);
@@ -152,6 +204,11 @@ export class DragManager {
   private onUp(pointer: Phaser.Input.Pointer): void {
     const s = this.session;
     if (!s || pointer.id !== s.pointerId) return;
+    // 待定状态下松手 = 轻点，不产生任何操作（托盘物品原地不动）
+    if (s.pending) {
+      this.session = null;
+      return;
+    }
     const { item } = s;
     const anchorIndex = s.moved ? this.findNearest(item) : null;
     const fromX = s.originX;

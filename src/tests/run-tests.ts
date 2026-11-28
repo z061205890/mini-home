@@ -8,6 +8,15 @@ import { evaluate } from '../systems/Scoring.ts';
 import { PetBrain } from '../systems/PetBrain.ts';
 import { TutorialRunner } from '../systems/TutorialRunner.ts';
 import { SaveSystem, createMemoryStorage } from '../systems/SaveSystem.ts';
+import {
+  TRAY_GAP,
+  TRAY_PAD,
+  isTrayVisible,
+  measureTray,
+  scrollToReveal,
+  trayItemWidth,
+  trayScale,
+} from '../entities/trayLayout.ts';
 
 let passed = 0;
 const failures: string[] = [];
@@ -22,6 +31,14 @@ function check(name: string, cond: boolean, detail = ''): void {
 
 function eq<T>(name: string, actual: T, expected: T): void {
   check(name, Object.is(actual, expected), `期望 ${String(expected)}，实际 ${String(actual)}`);
+}
+
+function near(name: string, actual: number, expected: number, tolerance = 0.01): void {
+  check(
+    name,
+    Math.abs(actual - expected) <= tolerance,
+    `期望约 ${expected}，实际 ${actual}`,
+  );
 }
 
 function section(title: string): void {
@@ -250,6 +267,73 @@ brain2.nap(400);
 check('可进入睡眠', brain2.mood === 'sleep');
 brain2.restInBed(500);
 eq('进猫窝动画状态', brain2.mood, 'enter_bed');
+
+// ---------------- 8. 暂存托盘排版 ----------------
+section('暂存托盘排版');
+const TRAY_W = 460;
+const TRAY_H = 116;
+
+const emptyTray = measureTray([], TRAY_W, TRAY_H);
+eq('空托盘总宽', emptyTray.contentWidth, 0);
+eq('空托盘不可滚动', emptyTray.maxScroll, 0);
+eq('空托盘无偏移', emptyTray.offsets.length, 0);
+
+const single = measureTray([{ w: 150, h: 90 }], TRAY_W, TRAY_H);
+near('单件不缩放', trayScale(90, TRAY_H), 1);
+near('单件宽度含呼吸位', trayItemWidth(150, 90, TRAY_H), 160);
+near('单件居中偏移', single.offsets[0], 230);
+eq('单件一屏放下', single.maxScroll, 0);
+
+near('高物品等比缩小', trayScale(200, TRAY_H), 112 / 200);
+near('缩小后宽度', trayItemWidth(150, 200, TRAY_H), 150 * 0.56 + 10);
+
+// 第一关 7 件物品的真实尺寸
+const level01Sizes = [
+  { w: 150, h: 90 },
+  { w: 110, h: 120 },
+  { w: 76, h: 130 },
+  { w: 56, h: 56 },
+  { w: 110, h: 46 },
+  { w: 90, h: 100 },
+  { w: 100, h: 140 },
+];
+const seven = measureTray(level01Sizes, TRAY_W, TRAY_H);
+check('7 件超出窗口', seven.maxScroll > 0, `maxScroll=${seven.maxScroll}`);
+near(
+  '最大滚动量公式',
+  seven.maxScroll,
+  seven.contentWidth + TRAY_PAD * 2 - TRAY_W,
+);
+let increasing = true;
+for (let i = 1; i < seven.offsets.length; i += 1) {
+  if (seven.offsets[i] <= seven.offsets[i - 1]) increasing = false;
+}
+check('物品中心严格递增', increasing);
+let noOverlap = true;
+for (let i = 1; i < seven.offsets.length; i += 1) {
+  const halfPrev = (level01Sizes[i - 1].w * seven.scales[i - 1] + 10) / 2;
+  const halfCurr = (level01Sizes[i].w * seven.scales[i] + 10) / 2;
+  if (seven.offsets[i] - seven.offsets[i - 1] < halfPrev + halfCurr) noOverlap = false;
+}
+check('相邻物品不重叠', noOverlap);
+check('至少留出规定间距', TRAY_GAP >= 12);
+
+// 滚入可见区
+const lastIndex = seven.offsets.length - 1;
+const lastHalf = (level01Sizes[lastIndex].w * seven.scales[lastIndex] + 10) / 2;
+const revealLast = scrollToReveal(seven.offsets[lastIndex], lastHalf, 0, TRAY_W);
+check('末件自动滚入可见区', revealLast > 0, `scroll=${revealLast}`);
+check('末件滚入后完整可见', seven.offsets[lastIndex] - revealLast + lastHalf <= TRAY_W - TRAY_PAD + 0.01);
+const firstHalf = (level01Sizes[0].w * seven.scales[0] + 10) / 2;
+const revealFirst = scrollToReveal(seven.offsets[0], firstHalf, seven.maxScroll, TRAY_W);
+check('首件可滚回可见区', revealFirst < seven.maxScroll);
+eq('已可见时滚动量不变', scrollToReveal(230, 80, 0, TRAY_W), 0);
+
+// 命中开关
+check('窗口内可见', isTrayVisible(300, 60, TRAY_W));
+check('左边缘半露可见', isTrayVisible(20, 60, TRAY_W));
+check('完全滚出左侧不可见', !isTrayVisible(-100, 60, TRAY_W));
+check('完全滚出右侧不可见', !isTrayVisible(TRAY_W + 100, 60, TRAY_W));
 
 // ---------------- 结果 ----------------
 console.log(`\n通过 ${passed} 项，失败 ${failures.length} 项`);

@@ -70,6 +70,13 @@ export class ItemView extends Phaser.GameObjects.Container {
     if (this.label) this.label.setAlpha(state === 'placed' ? 0.5 : 0.72);
   }
 
+  /** 暂存托盘里的物品：把名称标签收进贴图范围内，避免被托盘边缘裁掉 */
+  setInTray(inTray: boolean): void {
+    if (!this.label) return;
+    this.label.setY(inTray ? this.def.h * 0.33 : this.def.h / 2 + 12);
+    this.label.setAlpha(inTray ? 0.9 : this.state === 'placed' ? 0.5 : 0.72);
+  }
+
   /** 暂存区的物品要盖在纸箱之上，房间里的物品仍按 def.z 排序 */
   private depthForState(): number {
     return this.state === 'staged' ? 1200 : this.def.z;

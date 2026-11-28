@@ -9,6 +9,7 @@ import { DragManager } from '../entities/DragManager.ts';
 import { ItemView } from '../entities/ItemView.ts';
 import { PetView } from '../entities/PetView.ts';
 import { RoomView } from '../entities/RoomView.ts';
+import { StagingTray } from '../entities/StagingTray.ts';
 import { getLevel } from '../levels/index.ts';
 import { HintBudget, pickHintTarget } from '../systems/HintSystem.ts';
 import { evaluate } from '../systems/Scoring.ts';
@@ -27,11 +28,8 @@ interface GameData {
   restart?: boolean;
 }
 
-const STAGING_SLOTS = [
-  { x: 300, y: 1040 },
-  { x: 450, y: 1040 },
-  { x: 300, y: 1182 },
-];
+/** 暂存托盘可视窗口：位于纸箱右侧、结算按钮上方的空白区 */
+const TRAY_BOUNDS = { x: 246, y: 1002, w: 460, h: 116 };
 
 export class GameScene extends Phaser.Scene {
   private level!: LevelDef;
@@ -54,6 +52,7 @@ export class GameScene extends Phaser.Scene {
   private hud!: HUD;
   private box!: BoxView;
   private room!: RoomView;
+  private tray!: StagingTray;
   private budget!: HintBudget;
   private tutorial!: TutorialRunner;
   private elapsedMs = 0;
@@ -111,6 +110,7 @@ export class GameScene extends Phaser.Scene {
 
     this.room = new RoomView(this, this.level);
     this.buildDrag();
+    this.buildTray();
     this.buildItems();
     this.buildChores();
     this.buildBox();
@@ -152,10 +152,30 @@ export class GameScene extends Phaser.Scene {
       onMistake: () => {
         this.mistakes += 1;
       },
+      // 托盘里的物品：先等方向判定，横向滑动滚托盘，否则拖物品
+      canBegin: (item, pointer) =>
+        !(item.state === 'staged' && this.tray.has(item)) ||
+        this.tray.hitsWindow(pointer.x, pointer.y),
+      deferDrag: (item) => item.state === 'staged' && this.tray.has(item),
+      resolveIntent: (_item, dx, dy) => {
+        const horizontal = Math.abs(dx) > Math.abs(dy) * 1.15;
+        return horizontal && this.tray.canScroll() ? 'scroll' : 'drag';
+      },
+      onTrayScroll: (_item, pointer) => this.tray.startScroll(pointer),
     });
   }
 
+  private buildTray(): void {
+    this.tray = new StagingTray(
+      this,
+      TRAY_BOUNDS,
+      () => this.drag.busy,
+      () => this.persist(),
+    );
+  }
+
   private buildItems(): void {
+    const stagedItems: ItemView[] = [];
     for (const def of this.level.items) {
       const iv = new ItemView(this, def, this.level.box.x, this.level.box.y);
       this.items.set(def.id, iv);
@@ -171,10 +191,29 @@ export class GameScene extends Phaser.Scene {
         iv.applyState('placed', a.x, a.y, 0);
       } else {
         const staged = (this.runtime.staged ?? []).find((s: StagedItem) => s.id === def.id);
-        if (staged) iv.applyState('staged', staged.x, staged.y);
-        else iv.applyState('box', this.level.box.x, this.level.box.y);
+        if (staged) {
+          iv.applyState('staged', this.level.box.x, this.level.box.y);
+          stagedItems.push(iv);
+        } else {
+          iv.applyState('box', this.level.box.x, this.level.box.y);
+        }
       }
     }
+    this.restoreTray(stagedItems);
+  }
+
+  /** 按存档顺序重排托盘，避免刷新后物品顺序错乱 */
+  private restoreTray(stagedItems: ItemView[]): void {
+    if (stagedItems.length === 0) return;
+    const order = this.runtime.tray?.order ?? [];
+    if (order.length > 0) {
+      stagedItems.sort((a, b) => {
+        const ia = order.indexOf(a.def.id);
+        const ib = order.indexOf(b.def.id);
+        return (ia < 0 ? Number.MAX_SAFE_INTEGER : ia) - (ib < 0 ? Number.MAX_SAFE_INTEGER : ib);
+      });
+    }
+    this.tray.restore(stagedItems, this.runtime.tray?.scroll ?? 0);
   }
 
   private buildChores(): void {
@@ -292,6 +331,7 @@ export class GameScene extends Phaser.Scene {
       y: item.y,
       anchorIndex: this.slots.get(item.def.id) ?? 0,
     };
+    if (this.tray.has(item)) this.tray.beginDrag(item);
     if (item.state === 'placed') {
       this.placed.delete(item.def.id);
       this.slots.delete(item.def.id);
@@ -317,7 +357,7 @@ export class GameScene extends Phaser.Scene {
       this.slots.set(item.def.id, idx);
       this.refreshProgressOnly();
     } else {
-      item.setPosition(snap.x, snap.y);
+      this.tray.endDrag(item, true);
     }
   }
 
@@ -351,6 +391,7 @@ export class GameScene extends Phaser.Scene {
     }
 
     this.pickupSnapshot = null;
+    this.tray.remove(item);
     const anchor = item.def.anchors[anchorIndex];
     item.applyState('placed', anchor.x, anchor.y, anchorIndex);
     this.placed.add(item.def.id);
@@ -373,18 +414,8 @@ export class GameScene extends Phaser.Scene {
   }
 
   private moveToStaging(item: ItemView): void {
-    const slot = this.nextStagingSlot(item);
-    item.applyState('staged', item.x, item.y);
-    this.tweens.add({ targets: item, x: slot.x, y: slot.y, duration: 180, ease: 'Sine.easeOut' });
+    this.tray.add(item);
     this.persist();
-  }
-
-  private nextStagingSlot(exclude?: ItemView): { x: number; y: number } {
-    const staged = [...this.items.values()].filter((i) => i.state === 'staged' && i !== exclude);
-    for (const slot of STAGING_SLOTS) {
-      if (!staged.some((i) => Math.hypot(i.x - slot.x, i.y - slot.y) < 70)) return slot;
-    }
-    return STAGING_SLOTS[STAGING_SLOTS.length - 1];
   }
 
   private isOverBox(x: number, y: number): boolean {
@@ -392,6 +423,7 @@ export class GameScene extends Phaser.Scene {
   }
 
   private returnToBox(item: ItemView): void {
+    this.tray.remove(item);
     item.applyState('box', this.level.box.x, this.level.box.y);
     item.setVisible(false);
     this.box.setRemaining(this.countBox());
@@ -406,12 +438,11 @@ export class GameScene extends Phaser.Scene {
       toast(this, '箱子已经空啦～', 700);
       return;
     }
-    // 取出的物品直接飞到暂存位：不再跟随指针，也不会压在纸箱的点击区上
-    const slot = this.nextStagingSlot(next);
+    // 取出的物品飞进托盘末尾；托盘负责排列与自动滚入可见区
     next.applyState('staged', this.level.box.x, this.level.box.y - 40);
     next.setDepth(1200);
     next.fadeIn();
-    this.tweens.add({ targets: next, x: slot.x, y: slot.y, duration: 200, ease: 'Sine.easeOut' });
+    this.tray.add(next);
     this.box.setRemaining(this.countBox());
     this.box.bump();
     audio.sfx('pick');
@@ -474,13 +505,20 @@ export class GameScene extends Phaser.Scene {
 
   private persist(): void {
     if (this.settling) return;
+    const order = this.tray?.order ?? [];
     const staged = [...this.items.values()]
       .filter((i) => i.state === 'staged')
+      .sort((a, b) => {
+        const ia = order.indexOf(a.def.id);
+        const ib = order.indexOf(b.def.id);
+        return (ia < 0 ? Number.MAX_SAFE_INTEGER : ia) - (ib < 0 ? Number.MAX_SAFE_INTEGER : ib);
+      })
       .map((i) => ({ id: i.def.id, x: Math.round(i.x), y: Math.round(i.y) }));
     save.updateActive({
       placed: [...this.placed],
       cleaned: [...this.cleaned],
       staged,
+      tray: { order: staged.map((s) => s.id), scroll: this.tray?.scrollX ?? 0 },
       slots: Object.fromEntries(this.slots),
       hintsUsed: this.budget?.used ?? this.runtime.hintsUsed,
       tutorialStep: this.tutorial?.index ?? this.runtime.tutorialStep,

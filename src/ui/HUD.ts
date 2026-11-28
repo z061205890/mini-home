@@ -1,5 +1,5 @@
 import Phaser from 'phaser';
-import { C, FONT_FAMILY, HINT_LIMIT, ROOM } from '../core/constants.ts';
+import { C, FONT_FAMILY, HINT_LIMIT } from '../core/constants.ts';
 import type { LevelDef } from '../core/types.ts';
 import { StarRow, UIButton, roundedPanel } from './Widgets.ts';
 
@@ -114,16 +114,16 @@ export class HUD {
     this.container.add(this.settleBtn);
     this.settleBtn.setDisabled(true);
 
-    // 房间底部提示条
+    // 操作提示：放在纸箱上方的窄条里，避开房间里的纸团与宠物
     const tip = scene.add
-      .text(ROOM.x + ROOM.w / 2, ROOM.y + ROOM.h + 16, '拖动物品到虚线落点 · 松手自动吸附', {
+      .text(40, 1004, '拖到虚线落点 · 松手自动吸附', {
         fontFamily: FONT_FAMILY,
-        fontSize: '13px',
+        fontSize: '12px',
         color: `#${C.inkSoft.toString(16)}`,
       })
-      .setOrigin(0.5, 0)
+      .setOrigin(0, 0.5)
       .setDepth(5002)
-      .setAlpha(0.75);
+      .setAlpha(0.8);
     this.container.add(tip);
   }
 
