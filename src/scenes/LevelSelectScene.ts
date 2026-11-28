@@ -16,6 +16,13 @@ export class LevelSelectScene extends Phaser.Scene {
     this.buildCards();
   }
 
+  preload(): void {
+    // 关卡卡片的真实房间缩略图（300×360，单张 20–27KB）
+    for (const level of LEVELS) {
+      this.load.image(`thumb_${level.id}`, `assets/art/thumb/room_${level.id}.jpg`);
+    }
+  }
+
   private buildBackground(): void {
     const g = this.add.graphics();
     g.fillGradientStyle(0xfffaf4, 0xfffaf4, 0xf3e4d8, 0xf3e4d8, 1);
@@ -98,21 +105,28 @@ export class LevelSelectScene extends Phaser.Scene {
     g.fillStyle(C.shadow, 0.1);
     g.fillRoundedRect(-w / 2 + 2, -h / 2 + 6, w, h, 22);
 
-    // 房间缩略（用主题色块示意，不冒充正式美术）
-    g.fillStyle(level.theme.wall, 1);
+    g.fillStyle(C.paper, 1);
     g.fillRoundedRect(-w / 2, -h / 2, w, h, 22);
-    g.fillStyle(level.theme.floor, 1);
-    g.fillRoundedRect(-w / 2, -h / 2 + h * 0.58, w, h * 0.42, { tl: 0, tr: 0, bl: 22, br: 22 });
-    g.fillStyle(C.white, 0.25);
-    g.fillCircle(-w / 2 + 60, -h / 2 + 42, 34);
-    g.fillStyle(level.previewColor, 0.45);
-    g.fillCircle(w / 2 - 52, -h / 2 + 58, 26);
     g.lineStyle(3, C.white, 0.8);
     g.strokeRoundedRect(-w / 2, -h / 2, w, h, 22);
     card.add(g);
 
+    // 左侧真实房间缩略图
+    const thumbW = 150;
+    const thumbKey = `thumb_${level.id}`;
+    if (this.textures.exists(thumbKey)) {
+      const thumb = this.add.image(-w / 2 + thumbW / 2, 0, thumbKey).setDisplaySize(thumbW, h);
+      const maskShape = this.make.graphics({ x: 0, y: 0 }, false);
+      maskShape.fillRoundedRect(cx - w / 2, cy - h / 2, thumbW, h, { tl: 22, tr: 0, bl: 22, br: 0 });
+      thumb.setMask(maskShape.createGeometryMask());
+      card.add(thumb);
+    } else {
+      g.fillStyle(level.theme.wall, 1);
+      g.fillRoundedRect(-w / 2, -h / 2, thumbW, h, { tl: 22, tr: 0, bl: 22, br: 0 });
+    }
+
     const indexBadge = this.add
-      .text(-w / 2 + 18, -h / 2 + 18, `第 ${level.index} 关`, {
+      .text(-w / 2 + 14, -h / 2 + 14, `第 ${level.index} 关`, {
         fontFamily: FONT_FAMILY,
         fontSize: '13px',
         color: `#${C.ink.toString(16)}`,
@@ -122,28 +136,29 @@ export class LevelSelectScene extends Phaser.Scene {
       .setOrigin(0, 0);
     card.add(indexBadge);
 
+    const textX = -w / 2 + thumbW + 18;
     const name = this.add
-      .text(-w / 2 + 20, h / 2 - 54, level.name, {
+      .text(textX, -h / 2 + 64, level.name, {
         fontFamily: FONT_FAMILY,
-        fontSize: '24px',
+        fontSize: '22px',
         color: `#${C.ink.toString(16)}`,
         fontStyle: 'bold',
       })
-      .setOrigin(0, 0);
+      .setOrigin(0, 0.5);
     card.add(name);
 
+    const starRow = new StarRow(this, textX + 28, -h / 2 + 104, 3, 15, 6);
+    starRow.setStars(stars);
+    card.add(starRow);
+
     const sub = this.add
-      .text(-w / 2 + 20, h / 2 - 22, `物品 ${level.items.length + level.chores.length} 件`, {
+      .text(textX, -h / 2 + 136, `物品 ${level.items.length + level.chores.length} 件`, {
         fontFamily: FONT_FAMILY,
         fontSize: '13px',
         color: `#${C.inkSoft.toString(16)}`,
       })
-      .setOrigin(0, 0);
+      .setOrigin(0, 0.5);
     card.add(sub);
-
-    const starRow = new StarRow(this, w / 2 - 58, h / 2 - 34, 3, 15, 6);
-    starRow.setStars(stars);
-    card.add(starRow);
 
     if (locked) {
       const mask = this.add.graphics();
