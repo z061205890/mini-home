@@ -10,6 +10,7 @@ export class LevelSelectScene extends Phaser.Scene {
   }
 
   create(): void {
+    audio.setMood('home');
     this.buildBackground();
     this.buildHeader();
     this.buildCards();

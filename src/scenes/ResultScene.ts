@@ -30,6 +30,7 @@ export class ResultScene extends Phaser.Scene {
   }
 
   create(): void {
+    audio.setMood('home');
     const level = LEVELS.find((l) => l.id === this.result.levelId);
     const g = this.add.graphics();
     g.fillGradientStyle(0xfffaf4, 0xfffaf4, 0xf6e3d6, 0xf6e3d6, 1);

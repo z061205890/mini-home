@@ -20,6 +20,7 @@ export class SettingsScene extends Phaser.Scene {
   }
 
   create(): void {
+    audio.setMood('home');
     const g = this.add.graphics();
     g.fillGradientStyle(0xfffaf4, 0xfffaf4, 0xf3e6da, 0xf3e6da, 1);
     g.fillRect(0, 0, GAME_WIDTH, 1280);
@@ -36,11 +37,14 @@ export class SettingsScene extends Phaser.Scene {
 
     const rows: { label: string; desc?: string; state: () => string; onTap: () => void; disabled?: boolean }[] = [
       {
-        label: '音乐',
-        desc: '暂无合法音乐素材，接口已预留',
-        state: () => '待接入',
-        onTap: () => toast(this, '音乐素材待接入，不会使用来源不明的音乐', 700, 1800),
-        disabled: true,
+        label: '背景音乐',
+        desc: '木琴与尤克里里风格 (程序化原创，无版权风险)',
+        state: () => (save.data.settings.music ? '开' : '关'),
+        onTap: () => {
+          save.setSetting('music', !save.data.settings.music);
+          syncAudioSettings();
+          if (save.data.settings.music) audio.setMood('home');
+        },
       },
       {
         label: '游戏音效',

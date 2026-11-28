@@ -2,6 +2,7 @@ import Phaser from 'phaser';
 import { C, FONT_FAMILY, PET_ZONE, ROOM } from '../core/constants.ts';
 import { album, audio, save } from '../core/services.ts';
 import type { ActiveChallenge, StagedItem } from '../systems/SaveSystem.ts';
+import type { MusicMood } from '../systems/AudioSystem.ts';
 import type { ItemDef, LevelDef, StarEvaluation } from '../core/types.ts';
 import { BoxView } from '../entities/BoxView.ts';
 import { ChoreView } from '../entities/ChoreView.ts';
@@ -137,7 +138,16 @@ export class GameScene extends Phaser.Scene {
     this.input.once('pointerdown', () => audio.unlock());
     if (this.runtime.hintsUsed > 0) this.hud.setHints(this.budget.remaining);
 
+    audio.setMood(this.musicMood());
     this.loadRoomArt();
+  }
+
+  /** 关卡对应的音乐氛围 */
+  private musicMood(): MusicMood {
+    const id = this.level.id;
+    if (id === '03' || id === '05') return 'cozy';
+    if (id === '06' || id === '10') return 'lively';
+    return 'home';
   }
 
   /**
@@ -433,6 +443,7 @@ export class GameScene extends Phaser.Scene {
       ease: 'Back.easeOut',
     });
     audio.sfx('snap');
+    audio.sfxForShape(item.def.shape);
     this.tutorial?.handle({ type: 'place', id: item.def.id });
     this.renderTutorial();
     this.onProgressChanged();
@@ -474,7 +485,8 @@ export class GameScene extends Phaser.Scene {
     this.tray.add(next);
     this.box.setRemaining(this.countBox());
     this.box.bump();
-    audio.sfx('pick');
+    audio.sfx('take');
+    audio.sfx('openBox');
     this.pet?.spawnHearts(1);
     this.tutorial?.handle({ type: 'unbox' });
     this.renderTutorial();
@@ -581,6 +593,7 @@ export class GameScene extends Phaser.Scene {
 
     // 真正展示后才扣次数，并立即持久化
     save.markHintUsed();
+    audio.sfx('hint');
     this.hud.setHints(this.budget.remaining);
     const t = result.target!;
     this.pet.hintNow(t.hint);
@@ -878,6 +891,7 @@ export class GameScene extends Phaser.Scene {
     this.hud.setSettleEnabled(false);
 
     audio.sfx('star');
+    audio.sfx('levelDone');
     if (this.level.id === '05') this.pet.restInBed();
     else this.pet.cheer();
 

@@ -9,6 +9,7 @@ export class GuideScene extends Phaser.Scene {
   }
 
   create(): void {
+    audio.setMood('home');
     const g = this.add.graphics();
     g.fillGradientStyle(0xfffaf4, 0xfffaf4, 0xf3e6da, 0xf3e6da, 1);
     g.fillRect(0, 0, GAME_WIDTH, 1280);

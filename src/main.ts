@@ -1,5 +1,6 @@
 import Phaser from 'phaser';
 import { C, GAME_HEIGHT, GAME_WIDTH } from './core/constants.ts';
+import { audio } from './core/services.ts';
 import { AlbumScene } from './scenes/AlbumScene.ts';
 import { BootScene } from './scenes/BootScene.ts';
 import { GameScene } from './scenes/GameScene.ts';
@@ -9,7 +10,7 @@ import { LevelSelectScene } from './scenes/LevelSelectScene.ts';
 import { ResultScene } from './scenes/ResultScene.ts';
 import { SettingsScene } from './scenes/SettingsScene.ts';
 
-const VERSION = '1.1.0';
+const VERSION = '1.2.0';
 
 const baseConfig: Phaser.Types.Core.GameConfig = {
   type: Phaser.AUTO,
@@ -48,7 +49,7 @@ const baseConfig: Phaser.Types.Core.GameConfig = {
 };
 
 type Win = Window & {
-  __MINIHOME__?: { game: Phaser.Game; version: string };
+  __MINIHOME__?: { game: Phaser.Game; version: string; audio: typeof audio };
   __MINIHOME_ERROR__?: string;
   __BOOT_TRACE__?: string[];
   __BOOT_FAIL__?: (reason: string, detail?: string) => void;
@@ -75,7 +76,7 @@ function bindCanvasGuards(game: Phaser.Game): void {
 
 function createGame(type: number): Phaser.Game {
   const game = new Phaser.Game({ ...baseConfig, type });
-  win.__MINIHOME__ = { game, version: VERSION };
+  win.__MINIHOME__ = { game, version: VERSION, audio };
   trace(`game-created type=${type === Phaser.CANVAS ? 'canvas' : type === Phaser.WEBGL ? 'webgl' : 'auto'}`);
   if (game.canvas) bindCanvasGuards(game);
   else game.events.once(Phaser.Core.Events.READY, () => bindCanvasGuards(game));

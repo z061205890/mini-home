@@ -14,6 +14,7 @@ export class HomeScene extends Phaser.Scene {
 
   create(data: { notice?: string | null }): void {
     syncAudioSettings();
+    audio.setMood('home');
     this.buildBackground();
     this.buildHeader();
     this.buildMenu();
