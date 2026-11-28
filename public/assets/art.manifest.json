@@ -1,0 +1,6 @@
+{
+  "version": 1,
+  "note": "正式美术清单。ChatGPT 出图后把文件放进 public/assets/art/，再在这里登记 key 与文件路径，游戏会自动替换对应调试占位；未登记的项目继续使用占位。key 约定：房间 room_<关卡id>，物品 item_<物品id>，曾小咪 pet_idle / pet_blink / pet_happy / pet_confused / pet_lick / pet_cuddle / pet_sleep / pet_celebrate。",
+  "images": [],
+  "spritesheets": []
+}

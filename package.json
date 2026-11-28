@@ -1,0 +1,23 @@
+{
+  "name": "meng-studio-minihome",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "MENG Studio 迷你小窝 Mini Home V1.0 - Q版收纳装修 H5 游戏",
+  "scripts": {
+    "dev": "vite --port 5188 --strictPort",
+    "build": "tsc --noEmit && vite build",
+    "typecheck": "tsc --noEmit",
+    "test": "node --experimental-strip-types src/tests/run-tests.ts",
+    "validate": "node --experimental-strip-types src/tests/validate-levels.ts",
+    "validate:levels": "node --experimental-strip-types src/tests/validate-levels.ts",
+    "preview": "vite preview --port 5189 --strictPort"
+  },
+  "dependencies": {
+    "phaser": "^3.90.0"
+  },
+  "devDependencies": {
+    "typescript": "^5.9.3",
+    "vite": "^7.1.12"
+  }
+}
