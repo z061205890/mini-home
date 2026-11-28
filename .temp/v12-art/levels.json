@@ -1,0 +1,3889 @@
+{
+ "levels": [
+  {
+   "id": "01",
+   "name": "初入小窝",
+   "items": [
+    {
+     "id": "pillow",
+     "name": "抱枕",
+     "tier": "core",
+     "shape": "soft",
+     "color": 15243958,
+     "w": 150,
+     "h": 90,
+     "anchors": [
+      {
+       "x": 165,
+       "y": 658
+      }
+     ],
+     "tolerance": 56,
+     "z": 10,
+     "hint": "抱枕放在床尾软软的地方，看着就想躺～"
+    },
+    {
+     "id": "bear",
+     "name": "小熊",
+     "tier": "core",
+     "shape": "soft",
+     "color": 14263929,
+     "w": 110,
+     "h": 120,
+     "anchors": [
+      {
+       "x": 215,
+       "y": 548
+      }
+     ],
+     "tolerance": 56,
+     "z": 11,
+     "hint": "小熊想坐在床上，挨着枕头好不好嘛～"
+    },
+    {
+     "id": "lamp",
+     "name": "台灯",
+     "tier": "core",
+     "shape": "tall",
+     "color": 15911053,
+     "w": 76,
+     "h": 130,
+     "anchors": [
+      {
+       "x": 315,
+       "y": 388
+      }
+     ],
+     "tolerance": 56,
+     "z": 12,
+     "hint": "台灯要放在床头柜上，晚上才亮得刚刚好。"
+    },
+    {
+     "id": "mug",
+     "name": "马克杯",
+     "tier": "main",
+     "shape": "round",
+     "color": 16168902,
+     "w": 56,
+     "h": 56,
+     "anchors": [
+      {
+       "x": 470,
+       "y": 518
+      }
+     ],
+     "tolerance": 56,
+     "z": 13,
+     "hint": "杯子放窗台上，喝口水看看窗外吧。"
+    },
+    {
+     "id": "book",
+     "name": "书本",
+     "tier": "main",
+     "shape": "flat",
+     "color": 12176360,
+     "w": 110,
+     "h": 46,
+     "anchors": [
+      {
+       "x": 95,
+       "y": 808
+      }
+     ],
+     "tolerance": 56,
+     "z": 14,
+     "hint": "书本先平放在地板边，一伸手就能拿。"
+    },
+    {
+     "id": "frame",
+     "name": "相框",
+     "tier": "extra",
+     "shape": "flat",
+     "color": 15189920,
+     "w": 90,
+     "h": 100,
+     "anchors": [
+      {
+       "x": 150,
+       "y": 360
+      }
+     ],
+     "tolerance": 56,
+     "z": 15,
+     "hint": "相框挂在床头上方，睁眼就能看见。"
+    },
+    {
+     "id": "plant",
+     "name": "盆栽",
+     "tier": "extra",
+     "shape": "tall",
+     "color": 8372133,
+     "w": 100,
+     "h": 140,
+     "anchors": [
+      {
+       "x": 450,
+       "y": 848
+      }
+     ],
+     "tolerance": 56,
+     "z": 16,
+     "hint": "小盆栽放在地毯边上，晒得到太阳。"
+    }
+   ],
+   "chores": [
+    {
+     "id": "trash",
+     "name": "地上的纸团",
+     "kind": "trash",
+     "tier": "core",
+     "x": 115,
+     "y": 888,
+     "r": 34,
+     "color": 10259324,
+     "hint": "先把地上的纸团捡掉，房间马上就清爽了！"
+    }
+   ],
+   "fixtures": [
+    {
+     "name": "床（占位）",
+     "kind": "bed",
+     "x": 80,
+     "y": 455,
+     "w": 320,
+     "h": 250
+    },
+    {
+     "name": "床头柜（占位）",
+     "kind": "cabinet",
+     "x": 400,
+     "y": 545,
+     "w": 80,
+     "h": 115
+    },
+    {
+     "name": "窗户（占位）",
+     "kind": "window",
+     "x": 470,
+     "y": 296,
+     "w": 180,
+     "h": 200
+    },
+    {
+     "name": "地毯（占位）",
+     "kind": "rug",
+     "x": 150,
+     "y": 730,
+     "w": 280,
+     "h": 120
+    }
+   ],
+   "pet": {
+    "x": 620,
+    "y": 908
+   },
+   "box": {
+    "x": 150,
+    "y": 1120
+   },
+   "containers": []
+  },
+  {
+   "id": "02",
+   "name": "午后书桌",
+   "items": [
+    {
+     "id": "calendar",
+     "name": "台历",
+     "tier": "core",
+     "shape": "flat",
+     "color": 15776168,
+     "w": 90,
+     "h": 70,
+     "anchors": [
+      {
+       "x": 105,
+       "y": 500
+      }
+     ],
+     "tolerance": 56,
+     "z": 10,
+     "hint": "台历放在桌子左边，一抬头就能看见今天。"
+    },
+    {
+     "id": "penholder",
+     "name": "笔筒",
+     "tier": "core",
+     "shape": "tall",
+     "color": 10470360,
+     "w": 70,
+     "h": 90,
+     "anchors": [
+      {
+       "x": 185,
+       "y": 495
+      }
+     ],
+     "tolerance": 56,
+     "z": 11,
+     "hint": "笔筒要站在桌面上，别让它躺着。"
+    },
+    {
+     "id": "cup",
+     "name": "水杯",
+     "tier": "core",
+     "shape": "round",
+     "color": 16238264,
+     "w": 60,
+     "h": 70,
+     "anchors": [
+      {
+       "x": 255,
+       "y": 500
+      }
+     ],
+     "tolerance": 56,
+     "z": 12,
+     "hint": "水杯放桌角更安全，不容易碰倒。"
+    },
+    {
+     "id": "notebook",
+     "name": "笔记本",
+     "tier": "core",
+     "shape": "flat",
+     "color": 16179880,
+     "w": 120,
+     "h": 90,
+     "anchors": [
+      {
+       "x": 335,
+       "y": 495
+      }
+     ],
+     "tolerance": 56,
+     "z": 13,
+     "hint": "笔记本摊在桌子中间正合适。"
+    },
+    {
+     "id": "laptop",
+     "name": "笔记本电脑",
+     "tier": "core",
+     "shape": "box",
+     "color": 12568527,
+     "w": 180,
+     "h": 120,
+     "anchors": [
+      {
+       "x": 455,
+       "y": 490
+      }
+     ],
+     "tolerance": 56,
+     "z": 14,
+     "hint": "电脑摆正一点，屏幕对着椅子。"
+    },
+    {
+     "id": "pen",
+     "name": "钢笔",
+     "tier": "main",
+     "shape": "flat",
+     "color": 9076598,
+     "w": 90,
+     "h": 24,
+     "anchors": [
+      {
+       "x": 300,
+       "y": 545
+      }
+     ],
+     "tolerance": 56,
+     "z": 15,
+     "hint": "钢笔小小一支，放在本子边上吧。"
+    },
+    {
+     "id": "sticky",
+     "name": "便签纸",
+     "tier": "main",
+     "shape": "flat",
+     "color": 16243084,
+     "w": 70,
+     "h": 70,
+     "anchors": [
+      {
+       "x": 120,
+       "y": 390
+      }
+     ],
+     "tolerance": 56,
+     "z": 16,
+     "hint": "便签贴在书架上，好找又不乱。"
+    },
+    {
+     "id": "book2",
+     "name": "参考书",
+     "tier": "main",
+     "shape": "flat",
+     "color": 11060912,
+     "w": 120,
+     "h": 50,
+     "anchors": [
+      {
+       "x": 220,
+       "y": 380
+      }
+     ],
+     "tolerance": 56,
+     "z": 17,
+     "hint": "参考书排进书架，书脊朝外才好看。"
+    },
+    {
+     "id": "headset",
+     "name": "耳机",
+     "tier": "main",
+     "shape": "box",
+     "color": 12167384,
+     "w": 90,
+     "h": 90,
+     "anchors": [
+      {
+       "x": 390,
+       "y": 640
+      }
+     ],
+     "tolerance": 56,
+     "z": 18,
+     "hint": "耳机挂在椅背附近，线就不会缠住。"
+    },
+    {
+     "id": "storage",
+     "name": "收纳盒",
+     "tier": "extra",
+     "shape": "box",
+     "color": 14201999,
+     "w": 120,
+     "h": 80,
+     "anchors": [
+      {
+       "x": 200,
+       "y": 800
+      }
+     ],
+     "tolerance": 56,
+     "z": 19,
+     "hint": "收纳盒放到桌下，桌面立刻空出来。"
+    }
+   ],
+   "chores": [
+    {
+     "id": "eraser",
+     "name": "橡皮屑",
+     "kind": "stain",
+     "tier": "main",
+     "x": 330,
+     "y": 700,
+     "r": 46,
+     "color": 10259324,
+     "hint": "桌上的橡皮屑擦一擦就干净了。"
+    },
+    {
+     "id": "paper",
+     "name": "废纸团",
+     "kind": "trash",
+     "tier": "core",
+     "x": 480,
+     "y": 900,
+     "r": 34,
+     "color": 10259324,
+     "hint": "废纸团先捡起来，别让它滚到床底。"
+    }
+   ],
+   "fixtures": [
+    {
+     "name": "书架（占位）",
+     "kind": "shelf",
+     "x": 60,
+     "y": 296,
+     "w": 260,
+     "h": 150
+    },
+    {
+     "name": "书桌（占位）",
+     "kind": "desk",
+     "x": 90,
+     "y": 535,
+     "w": 470,
+     "h": 150
+    },
+    {
+     "name": "椅子（占位）",
+     "kind": "other",
+     "x": 300,
+     "y": 730,
+     "w": 150,
+     "h": 140
+    },
+    {
+     "name": "地毯（占位）",
+     "kind": "rug",
+     "x": 120,
+     "y": 880,
+     "w": 320,
+     "h": 90
+    }
+   ],
+   "pet": {
+    "x": 620,
+    "y": 908
+   },
+   "box": {
+    "x": 150,
+    "y": 1120
+   },
+   "containers": []
+  },
+  {
+   "id": "03",
+   "name": "好梦时光",
+   "items": [
+    {
+     "id": "pillow",
+     "name": "枕头",
+     "tier": "core",
+     "shape": "soft",
+     "color": 15984375,
+     "w": 150,
+     "h": 90,
+     "anchors": [
+      {
+       "x": 175,
+       "y": 505
+      }
+     ],
+     "tolerance": 56,
+     "z": 10,
+     "hint": "枕头放在床头，睡下去才舒服。"
+    },
+    {
+     "id": "pillowcase",
+     "name": "枕套",
+     "tier": "core",
+     "shape": "flat",
+     "color": 14468846,
+     "w": 110,
+     "h": 80,
+     "anchors": [
+      {
+       "x": 300,
+       "y": 512
+      }
+     ],
+     "tolerance": 56,
+     "z": 11,
+     "hint": "枕套铺在枕头旁边，配套最好看。"
+    },
+    {
+     "id": "plush",
+     "name": "玩偶熊",
+     "tier": "core",
+     "shape": "soft",
+     "color": 14200970,
+     "w": 110,
+     "h": 120,
+     "anchors": [
+      {
+       "x": 350,
+       "y": 585
+      }
+     ],
+     "tolerance": 56,
+     "z": 12,
+     "hint": "小熊也想躺在床上陪着你呀。"
+    },
+    {
+     "id": "blanket",
+     "name": "毛毯",
+     "tier": "core",
+     "shape": "soft",
+     "color": 13350630,
+     "w": 170,
+     "h": 90,
+     "anchors": [
+      {
+       "x": 200,
+       "y": 660
+      }
+     ],
+     "tolerance": 56,
+     "z": 13,
+     "hint": "毛毯铺在床尾，随手一拉就暖。"
+    },
+    {
+     "id": "rug",
+     "name": "小地毯",
+     "tier": "main",
+     "shape": "flat",
+     "color": 15785962,
+     "w": 200,
+     "h": 120,
+     "anchors": [
+      {
+       "x": 300,
+       "y": 820
+      }
+     ],
+     "tolerance": 56,
+     "z": 14,
+     "hint": "地毯铺在床前，下床就不冰脚了。"
+    },
+    {
+     "id": "diffuser",
+     "name": "香薰",
+     "tier": "main",
+     "shape": "tall",
+     "color": 15126712,
+     "w": 80,
+     "h": 110,
+     "anchors": [
+      {
+       "x": 450,
+       "y": 560
+      }
+     ],
+     "tolerance": 56,
+     "z": 15,
+     "hint": "香薰放在柜上，睡前淡淡的一点就好。"
+    },
+    {
+     "id": "window",
+     "name": "窗边挂饰",
+     "tier": "main",
+     "shape": "flat",
+     "color": 16111074,
+     "w": 90,
+     "h": 110,
+     "anchors": [
+      {
+       "x": 560,
+       "y": 430
+      }
+     ],
+     "tolerance": 56,
+     "z": 16,
+     "hint": "挂饰挂在窗边，风一吹会轻轻响。"
+    },
+    {
+     "id": "book",
+     "name": "床头书",
+     "tier": "extra",
+     "shape": "flat",
+     "color": 11584734,
+     "w": 100,
+     "h": 46,
+     "anchors": [
+      {
+       "x": 455,
+       "y": 640
+      }
+     ],
+     "tolerance": 56,
+     "z": 17,
+     "hint": "睡前书放在柜面，翻两页就困啦。"
+    },
+    {
+     "id": "slippers",
+     "name": "拖鞋",
+     "tier": "extra",
+     "shape": "flat",
+     "color": 15255232,
+     "w": 90,
+     "h": 50,
+     "anchors": [
+      {
+       "x": 430,
+       "y": 885
+      }
+     ],
+     "tolerance": 56,
+     "z": 18,
+     "hint": "拖鞋摆在床边，方向朝里更好穿。"
+    },
+    {
+     "id": "basket",
+     "name": "收纳篮",
+     "tier": "extra",
+     "shape": "box",
+     "color": 14270624,
+     "w": 100,
+     "h": 80,
+     "anchors": [
+      {
+       "x": 105,
+       "y": 880
+      }
+     ],
+     "tolerance": 56,
+     "z": 19,
+     "hint": "收纳篮放床尾，睡衣丢进去就整齐了。"
+    },
+    {
+     "id": "lights",
+     "name": "星星灯",
+     "tier": "extra",
+     "shape": "flat",
+     "color": 16769448,
+     "w": 120,
+     "h": 80,
+     "anchors": [
+      {
+       "x": 250,
+       "y": 370
+      }
+     ],
+     "tolerance": 56,
+     "z": 20,
+     "hint": "星星灯绕在书架上，光会变得很软。"
+    },
+    {
+     "id": "spray",
+     "name": "睡眠喷雾",
+     "tier": "extra",
+     "shape": "tall",
+     "color": 13089248,
+     "w": 60,
+     "h": 110,
+     "anchors": [
+      {
+       "x": 520,
+       "y": 640
+      }
+     ],
+     "tolerance": 56,
+     "z": 21,
+     "hint": "喷雾放在柜子边上，睡前喷两下。"
+    },
+    {
+     "id": "bunny",
+     "name": "玩偶兔",
+     "tier": "extra",
+     "shape": "soft",
+     "color": 15786730,
+     "w": 100,
+     "h": 110,
+     "anchors": [
+      {
+       "x": 295,
+       "y": 430
+      }
+     ],
+     "tolerance": 56,
+     "z": 22,
+     "hint": "小兔子喜欢靠近床头的位置。"
+    },
+    {
+     "id": "nightlight",
+     "name": "小夜灯",
+     "tier": "extra",
+     "shape": "round",
+     "color": 16767392,
+     "w": 70,
+     "h": 80,
+     "anchors": [
+      {
+       "x": 500,
+       "y": 470
+      }
+     ],
+     "tolerance": 56,
+     "z": 23,
+     "hint": "夜灯放在窗台，起夜就不会黑。"
+    }
+   ],
+   "chores": [],
+   "fixtures": [
+    {
+     "name": "床（占位）",
+     "kind": "bed",
+     "x": 70,
+     "y": 440,
+     "w": 330,
+     "h": 280
+    },
+    {
+     "name": "床头柜（占位）",
+     "kind": "cabinet",
+     "x": 420,
+     "y": 555,
+     "w": 80,
+     "h": 105
+    },
+    {
+     "name": "窗户（占位）",
+     "kind": "window",
+     "x": 500,
+     "y": 296,
+     "w": 180,
+     "h": 190
+    },
+    {
+     "name": "书架（占位）",
+     "kind": "shelf",
+     "x": 60,
+     "y": 296,
+     "w": 240,
+     "h": 120
+    },
+    {
+     "name": "地毯（占位）",
+     "kind": "rug",
+     "x": 150,
+     "y": 745,
+     "w": 300,
+     "h": 110
+    }
+   ],
+   "pet": {
+    "x": 620,
+    "y": 908
+   },
+   "box": {
+    "x": 150,
+    "y": 1120
+   },
+   "containers": []
+  },
+  {
+   "id": "04",
+   "name": "早餐厨房",
+   "items": [
+    {
+     "id": "plate",
+     "name": "餐盘",
+     "tier": "core",
+     "shape": "flat",
+     "color": 16249576,
+     "w": 110,
+     "h": 40,
+     "anchors": [
+      {
+       "x": 250,
+       "y": 745
+      }
+     ],
+     "tolerance": 56,
+     "z": 10,
+     "hint": "餐盘摆在桌子中间，早餐就有样子了。"
+    },
+    {
+     "id": "cup",
+     "name": "杯子",
+     "tier": "core",
+     "shape": "round",
+     "color": 15976886,
+     "w": 60,
+     "h": 70,
+     "anchors": [
+      {
+       "x": 360,
+       "y": 745
+      }
+     ],
+     "tolerance": 56,
+     "z": 11,
+     "hint": "杯子放桌角，抬手就能拿到。"
+    },
+    {
+     "id": "cutlery",
+     "name": "刀叉",
+     "tier": "main",
+     "shape": "flat",
+     "color": 12830924,
+     "w": 90,
+     "h": 30,
+     "anchors": [
+      {
+       "x": 195,
+       "y": 745
+      }
+     ],
+     "tolerance": 56,
+     "z": 12,
+     "hint": "刀叉放盘子左边，摆整齐一点。"
+    },
+    {
+     "id": "toaster",
+     "name": "面包机",
+     "tier": "main",
+     "shape": "box",
+     "color": 15259325,
+     "w": 120,
+     "h": 100,
+     "anchors": [
+      {
+       "x": 145,
+       "y": 505
+      }
+     ],
+     "tolerance": 56,
+     "z": 13,
+     "hint": "面包机放在台面上，插电方便。"
+    },
+    {
+     "id": "toast",
+     "name": "吐司",
+     "tier": "extra",
+     "shape": "soft",
+     "color": 15254668,
+     "w": 70,
+     "h": 60,
+     "anchors": [
+      {
+       "x": 250,
+       "y": 690
+      }
+     ],
+     "tolerance": 56,
+     "z": 14,
+     "hint": "吐司先放到盘子里，别掉地上啦。"
+    },
+    {
+     "id": "basket",
+     "name": "果篮",
+     "tier": "main",
+     "shape": "box",
+     "color": 14135684,
+     "w": 120,
+     "h": 90,
+     "anchors": [
+      {
+       "x": 455,
+       "y": 505
+      }
+     ],
+     "tolerance": 56,
+     "z": 15,
+     "hint": "果篮放台面右边，拿水果顺手。"
+    },
+    {
+     "id": "apple",
+     "name": "苹果",
+     "tier": "extra",
+     "shape": "round",
+     "color": 15241874,
+     "w": 56,
+     "h": 56,
+     "anchors": [
+      {
+       "x": 430,
+       "y": 565
+      }
+     ],
+     "tolerance": 56,
+     "z": 16,
+     "hint": "苹果放进果篮旁边，圆圆的不会滚太远。"
+    },
+    {
+     "id": "milk",
+     "name": "牛奶",
+     "tier": "main",
+     "shape": "tall",
+     "color": 16250094,
+     "w": 60,
+     "h": 110,
+     "anchors": [
+      {
+       "x": 505,
+       "y": 730
+      }
+     ],
+     "tolerance": 56,
+     "z": 17,
+     "hint": "牛奶放桌上，早餐要喝的。"
+    },
+    {
+     "id": "spice1",
+     "name": "调料瓶",
+     "tier": "main",
+     "shape": "tall",
+     "color": 14201996,
+     "w": 50,
+     "h": 90,
+     "anchors": [
+      {
+       "x": 350,
+       "y": 505
+      }
+     ],
+     "tolerance": 56,
+     "z": 18,
+     "hint": "调料瓶排整齐，做饭时一眼找到。"
+    },
+    {
+     "id": "spice2",
+     "name": "盐罐",
+     "tier": "extra",
+     "shape": "tall",
+     "color": 15789284,
+     "w": 50,
+     "h": 80,
+     "anchors": [
+      {
+       "x": 80,
+       "y": 505
+      }
+     ],
+     "tolerance": 56,
+     "z": 19,
+     "hint": "盐罐放台面最左边，不挡手。"
+    },
+    {
+     "id": "spatula",
+     "name": "锅铲",
+     "tier": "extra",
+     "shape": "tall",
+     "color": 12106948,
+     "w": 40,
+     "h": 110,
+     "anchors": [
+      {
+       "x": 420,
+       "y": 620
+      }
+     ],
+     "tolerance": 56,
+     "z": 20,
+     "hint": "锅铲挂起来，台面就清爽了。"
+    },
+    {
+     "id": "cloth",
+     "name": "抹布",
+     "tier": "main",
+     "shape": "flat",
+     "color": 11126973,
+     "w": 90,
+     "h": 60,
+     "anchors": [
+      {
+       "x": 300,
+       "y": 640
+      }
+     ],
+     "tolerance": 56,
+     "z": 21,
+     "hint": "抹布叠好放台面角落。"
+    },
+    {
+     "id": "sponge",
+     "name": "洗碗海绵",
+     "tier": "extra",
+     "shape": "round",
+     "color": 15915404,
+     "w": 60,
+     "h": 50,
+     "anchors": [
+      {
+       "x": 160,
+       "y": 640
+      }
+     ],
+     "tolerance": 56,
+     "z": 22,
+     "hint": "海绵放在水槽边，随时能擦。"
+    },
+    {
+     "id": "board",
+     "name": "砧板",
+     "tier": "main",
+     "shape": "flat",
+     "color": 14136462,
+     "w": 120,
+     "h": 80,
+     "anchors": [
+      {
+       "x": 280,
+       "y": 790
+      }
+     ],
+     "tolerance": 56,
+     "z": 23,
+     "hint": "砧板立着靠墙放，别平放积水。"
+    }
+   ],
+   "chores": [
+    {
+     "id": "oil",
+     "name": "台面油渍",
+     "kind": "stain",
+     "tier": "main",
+     "x": 385,
+     "y": 870,
+     "r": 48,
+     "color": 10259324,
+     "hint": "油渍用抹布来回擦几下就掉了。"
+    },
+    {
+     "id": "wet",
+     "name": "湿垃圾",
+     "kind": "trash",
+     "tier": "core",
+     "x": 475,
+     "y": 905,
+     "r": 34,
+     "color": 10259324,
+     "hint": "湿垃圾先收进垃圾袋，厨房才不招小虫。"
+    }
+   ],
+   "fixtures": [
+    {
+     "name": "橱柜（占位）",
+     "kind": "cabinet",
+     "x": 50,
+     "y": 512,
+     "w": 430,
+     "h": 160
+    },
+    {
+     "name": "冰箱（占位）",
+     "kind": "other",
+     "x": 505,
+     "y": 380,
+     "w": 150,
+     "h": 300
+    },
+    {
+     "name": "餐桌（占位）",
+     "kind": "table",
+     "x": 160,
+     "y": 720,
+     "w": 320,
+     "h": 160
+    },
+    {
+     "name": "搁架（占位）",
+     "kind": "shelf",
+     "x": 60,
+     "y": 296,
+     "w": 300,
+     "h": 130
+    }
+   ],
+   "pet": {
+    "x": 620,
+    "y": 908
+   },
+   "box": {
+    "x": 150,
+    "y": 1120
+   },
+   "containers": []
+  },
+  {
+   "id": "05",
+   "name": "小咪的家",
+   "items": [
+    {
+     "id": "catbed",
+     "name": "猫窝垫",
+     "tier": "core",
+     "shape": "soft",
+     "color": 15980220,
+     "w": 160,
+     "h": 110,
+     "anchors": [
+      {
+       "x": 235,
+       "y": 780
+      }
+     ],
+     "tolerance": 56,
+     "z": 10,
+     "hint": "猫窝垫铺进猫窝里，小咪才会躺。"
+    },
+    {
+     "id": "scratcher",
+     "name": "猫抓板",
+     "tier": "core",
+     "shape": "flat",
+     "color": 14201998,
+     "w": 140,
+     "h": 50,
+     "anchors": [
+      {
+       "x": 150,
+       "y": 645
+      }
+     ],
+     "tolerance": 56,
+     "z": 11,
+     "hint": "猫抓板放平，小咪磨爪才不会抓沙发。"
+    },
+    {
+     "id": "foodbowl",
+     "name": "食碗",
+     "tier": "core",
+     "shape": "round",
+     "color": 15250572,
+     "w": 70,
+     "h": 60,
+     "anchors": [
+      {
+       "x": 120,
+       "y": 900
+      }
+     ],
+     "tolerance": 56,
+     "z": 12,
+     "hint": "食碗放左边，吃饭要专心。"
+    },
+    {
+     "id": "waterbowl",
+     "name": "水碗",
+     "tier": "core",
+     "shape": "round",
+     "color": 10471645,
+     "w": 70,
+     "h": 60,
+     "anchors": [
+      {
+       "x": 220,
+       "y": 900
+      }
+     ],
+     "tolerance": 56,
+     "z": 13,
+     "hint": "水碗离食碗远一点，喝水更干净。"
+    },
+    {
+     "id": "yarn",
+     "name": "毛线球",
+     "tier": "core",
+     "shape": "round",
+     "color": 15245492,
+     "w": 60,
+     "h": 60,
+     "anchors": [
+      {
+       "x": 330,
+       "y": 885
+      }
+     ],
+     "tolerance": 56,
+     "z": 14,
+     "hint": "毛线球放在软垫边上，滚起来才好玩。"
+    },
+    {
+     "id": "teaser",
+     "name": "逗猫棒",
+     "tier": "main",
+     "shape": "tall",
+     "color": 14201032,
+     "w": 40,
+     "h": 120,
+     "anchors": [
+      {
+       "x": 430,
+       "y": 860
+      }
+     ],
+     "tolerance": 56,
+     "z": 15,
+     "hint": "逗猫棒靠在墙边，收好别绊脚。"
+    },
+    {
+     "id": "blanket",
+     "name": "小毯子",
+     "tier": "main",
+     "shape": "soft",
+     "color": 15785152,
+     "w": 140,
+     "h": 90,
+     "anchors": [
+      {
+       "x": 300,
+       "y": 760
+      }
+     ],
+     "tolerance": 56,
+     "z": 16,
+     "hint": "小毯子叠在猫窝旁边，冷了能盖。"
+    },
+    {
+     "id": "storage",
+     "name": "收纳箱",
+     "tier": "main",
+     "shape": "box",
+     "color": 14270368,
+     "w": 120,
+     "h": 90,
+     "anchors": [
+      {
+       "x": 430,
+       "y": 700
+      }
+     ],
+     "tolerance": 56,
+     "z": 17,
+     "hint": "猫粮罐头收进箱子，房间才不乱。"
+    },
+    {
+     "id": "fish",
+     "name": "玩具鱼",
+     "tier": "extra",
+     "shape": "soft",
+     "color": 11060952,
+     "w": 90,
+     "h": 50,
+     "anchors": [
+      {
+       "x": 350,
+       "y": 640
+      }
+     ],
+     "tolerance": 56,
+     "z": 18,
+     "hint": "小鱼玩具放猫爬架下面，随手就能扑。"
+    },
+    {
+     "id": "catnip",
+     "name": "猫薄荷",
+     "tier": "extra",
+     "shape": "tall",
+     "color": 10339496,
+     "w": 60,
+     "h": 100,
+     "anchors": [
+      {
+       "x": 280,
+       "y": 545
+      }
+     ],
+     "tolerance": 56,
+     "z": 19,
+     "hint": "猫薄荷收在架子上，别让小咪全扒下来。"
+    },
+    {
+     "id": "mat",
+     "name": "小垫子",
+     "tier": "extra",
+     "shape": "flat",
+     "color": 15258812,
+     "w": 120,
+     "h": 70,
+     "anchors": [
+      {
+       "x": 400,
+       "y": 780
+      }
+     ],
+     "tolerance": 56,
+     "z": 20,
+     "hint": "垫子铺在猫窝前，出来脚不凉。"
+    },
+    {
+     "id": "bell",
+     "name": "小铃铛",
+     "tier": "extra",
+     "shape": "round",
+     "color": 15913356,
+     "w": 50,
+     "h": 50,
+     "anchors": [
+      {
+       "x": 180,
+       "y": 545
+      }
+     ],
+     "tolerance": 56,
+     "z": 21,
+     "hint": "小铃铛挂在架子边，声音轻轻的。"
+    },
+    {
+     "id": "comb",
+     "name": "猫梳",
+     "tier": "extra",
+     "shape": "flat",
+     "color": 13152472,
+     "w": 90,
+     "h": 30,
+     "anchors": [
+      {
+       "x": 380,
+       "y": 545
+      }
+     ],
+     "tolerance": 56,
+     "z": 22,
+     "hint": "猫梳放在架子层板上，梳毛方便拿。"
+    },
+    {
+     "id": "litter",
+     "name": "猫砂盆",
+     "tier": "extra",
+     "shape": "box",
+     "color": 14472392,
+     "w": 130,
+     "h": 90,
+     "anchors": [
+      {
+       "x": 95,
+       "y": 760
+      }
+     ],
+     "tolerance": 56,
+     "z": 23,
+     "hint": "猫砂盆放角落，离饭盆远一点。"
+    },
+    {
+     "id": "chew",
+     "name": "磨牙棒",
+     "tier": "extra",
+     "shape": "flat",
+     "color": 14205096,
+     "w": 80,
+     "h": 30,
+     "anchors": [
+      {
+       "x": 450,
+       "y": 545
+      }
+     ],
+     "tolerance": 56,
+     "z": 24,
+     "hint": "磨牙棒收进收纳盒旁边。"
+    },
+    {
+     "id": "pillow",
+     "name": "小枕头",
+     "tier": "extra",
+     "shape": "soft",
+     "color": 16245456,
+     "w": 90,
+     "h": 70,
+     "anchors": [
+      {
+       "x": 330,
+       "y": 700
+      }
+     ],
+     "tolerance": 56,
+     "z": 25,
+     "hint": "小枕头放进猫窝，睡起来更舒服。"
+    },
+    {
+     "id": "cushion",
+     "name": "猫窝边垫",
+     "tier": "extra",
+     "shape": "soft",
+     "color": 15784132,
+     "w": 90,
+     "h": 70,
+     "anchors": [
+      {
+       "x": 210,
+       "y": 730
+      }
+     ],
+     "tolerance": 56,
+     "z": 26,
+     "hint": "边垫垫在猫窝前沿，刚好一层。"
+    }
+   ],
+   "chores": [
+    {
+     "id": "fur",
+     "name": "地毯上的猫毛",
+     "kind": "stain",
+     "tier": "main",
+     "x": 300,
+     "y": 930,
+     "r": 46,
+     "color": 10259324,
+     "hint": "猫毛用梳子或手来回擦掉就行。"
+    }
+   ],
+   "fixtures": [
+    {
+     "name": "猫窝（占位）",
+     "kind": "bed",
+     "x": 120,
+     "y": 700,
+     "w": 230,
+     "h": 180
+    },
+    {
+     "name": "猫爬架（占位）",
+     "kind": "other",
+     "x": 470,
+     "y": 320,
+     "w": 190,
+     "h": 380
+    },
+    {
+     "name": "置物架（占位）",
+     "kind": "shelf",
+     "x": 60,
+     "y": 296,
+     "w": 320,
+     "h": 140
+    },
+    {
+     "name": "软垫（占位）",
+     "kind": "rug",
+     "x": 250,
+     "y": 870,
+     "w": 220,
+     "h": 90
+    }
+   ],
+   "pet": {
+    "x": 620,
+    "y": 908
+   },
+   "box": {
+    "x": 150,
+    "y": 1120
+   },
+   "containers": []
+  },
+  {
+   "id": "06",
+   "name": "梦幻电竞角",
+   "items": [
+    {
+     "id": "keyboard",
+     "name": "键盘",
+     "tier": "core",
+     "shape": "box",
+     "color": 13224408,
+     "w": 200,
+     "h": 70,
+     "anchors": [
+      {
+       "x": 250,
+       "y": 505
+      }
+     ],
+     "tolerance": 56,
+     "z": 10,
+     "hint": "键盘摆在桌子正中间，手放上去刚好。"
+    },
+    {
+     "id": "mouse",
+     "name": "鼠标",
+     "tier": "core",
+     "shape": "round",
+     "color": 11577544,
+     "w": 60,
+     "h": 80,
+     "anchors": [
+      {
+       "x": 400,
+       "y": 505
+      }
+     ],
+     "tolerance": 56,
+     "z": 11,
+     "hint": "鼠标放在键盘右边，手腕才不别扭。"
+    },
+    {
+     "id": "mousepad",
+     "name": "鼠标垫",
+     "tier": "core",
+     "shape": "flat",
+     "color": 12167384,
+     "w": 220,
+     "h": 60,
+     "anchors": [
+      {
+       "x": 250,
+       "y": 560
+      }
+     ],
+     "tolerance": 56,
+     "z": 12,
+     "hint": "鼠标垫铺在键盘下面，边角对齐。"
+    },
+    {
+     "id": "headset",
+     "name": "耳机",
+     "tier": "main",
+     "shape": "box",
+     "color": 10463424,
+     "w": 100,
+     "h": 110,
+     "anchors": [
+      {
+       "x": 470,
+       "y": 505
+      }
+     ],
+     "tolerance": 56,
+     "z": 13,
+     "hint": "耳机挂在桌边或者耳机架上。"
+    },
+    {
+     "id": "gamepad",
+     "name": "手柄",
+     "tier": "main",
+     "shape": "box",
+     "color": 11055304,
+     "w": 110,
+     "h": 70,
+     "anchors": [
+      {
+       "x": 120,
+       "y": 505
+      }
+     ],
+     "tolerance": 56,
+     "z": 14,
+     "hint": "手柄放在桌角，线别拉太长。"
+    },
+    {
+     "id": "console",
+     "name": "主机",
+     "tier": "main",
+     "shape": "box",
+     "color": 9410216,
+     "w": 110,
+     "h": 180,
+     "anchors": [
+      {
+       "x": 500,
+       "y": 730
+      }
+     ],
+     "tolerance": 56,
+     "z": 15,
+     "hint": "主机放桌下，通风口别堵住。"
+    },
+    {
+     "id": "monitor",
+     "name": "显示器",
+     "tier": "main",
+     "shape": "box",
+     "color": 8358816,
+     "w": 260,
+     "h": 170,
+     "anchors": [
+      {
+       "x": 250,
+       "y": 430
+      }
+     ],
+     "tolerance": 56,
+     "z": 16,
+     "hint": "显示器摆正，玩游戏才不歪头。"
+    },
+    {
+     "id": "monitorlight",
+     "name": "屏幕挂灯",
+     "tier": "extra",
+     "shape": "flat",
+     "color": 15786168,
+     "w": 200,
+     "h": 30,
+     "anchors": [
+      {
+       "x": 250,
+       "y": 340
+      }
+     ],
+     "tolerance": 56,
+     "z": 17,
+     "hint": "挂灯卡在屏幕上沿，光往下打。"
+    },
+    {
+     "id": "figure",
+     "name": "手办",
+     "tier": "extra",
+     "shape": "tall",
+     "color": 14727368,
+     "w": 70,
+     "h": 110,
+     "anchors": [
+      {
+       "x": 110,
+       "y": 380
+      }
+     ],
+     "tolerance": 56,
+     "z": 18,
+     "hint": "手办摆在架子最上层，别挡住屏幕。"
+    },
+    {
+     "id": "decor",
+     "name": "桌面摆件",
+     "tier": "extra",
+     "shape": "soft",
+     "color": 15780000,
+     "w": 80,
+     "h": 70,
+     "anchors": [
+      {
+       "x": 200,
+       "y": 380
+      }
+     ],
+     "tolerance": 56,
+     "z": 19,
+     "hint": "小摆件放在架子中间，看着心情好。"
+    },
+    {
+     "id": "cup",
+     "name": "水杯",
+     "tier": "extra",
+     "shape": "round",
+     "color": 14207208,
+     "w": 60,
+     "h": 70,
+     "anchors": [
+      {
+       "x": 330,
+       "y": 560
+      }
+     ],
+     "tolerance": 56,
+     "z": 20,
+     "hint": "水杯放远离键盘的一侧，防打翻。"
+    },
+    {
+     "id": "snack",
+     "name": "零食袋",
+     "tier": "extra",
+     "shape": "soft",
+     "color": 15915168,
+     "w": 80,
+     "h": 70,
+     "anchors": [
+      {
+       "x": 400,
+       "y": 620
+      }
+     ],
+     "tolerance": 56,
+     "z": 21,
+     "hint": "零食收进抽屉，桌面才干净。"
+    },
+    {
+     "id": "cushion",
+     "name": "靠垫",
+     "tier": "extra",
+     "shape": "soft",
+     "color": 14205152,
+     "w": 100,
+     "h": 80,
+     "anchors": [
+      {
+       "x": 150,
+       "y": 800
+      }
+     ],
+     "tolerance": 56,
+     "z": 22,
+     "hint": "靠垫放在椅背上，坐久了不累。"
+    },
+    {
+     "id": "rug",
+     "name": "小地毯",
+     "tier": "extra",
+     "shape": "flat",
+     "color": 13615336,
+     "w": 180,
+     "h": 80,
+     "anchors": [
+      {
+       "x": 300,
+       "y": 870
+      }
+     ],
+     "tolerance": 56,
+     "z": 23,
+     "hint": "地毯铺在椅子下面，脚感更好。"
+    },
+    {
+     "id": "cable",
+     "name": "线材收纳盒",
+     "tier": "extra",
+     "shape": "box",
+     "color": 13156528,
+     "w": 100,
+     "h": 70,
+     "anchors": [
+      {
+       "x": 430,
+       "y": 650
+      }
+     ],
+     "tolerance": 56,
+     "z": 24,
+     "hint": "线材收进盒子，地上就不会绊脚。"
+    },
+    {
+     "id": "diffuser",
+     "name": "香薰",
+     "tier": "extra",
+     "shape": "tall",
+     "color": 15257784,
+     "w": 60,
+     "h": 90,
+     "anchors": [
+      {
+       "x": 60,
+       "y": 650
+      }
+     ],
+     "tolerance": 56,
+     "z": 25,
+     "hint": "香薰放角落，别靠近主机风口。"
+    },
+    {
+     "id": "poster",
+     "name": "海报",
+     "tier": "extra",
+     "shape": "flat",
+     "color": 14731480,
+     "w": 90,
+     "h": 110,
+     "anchors": [
+      {
+       "x": 420,
+       "y": 380
+      }
+     ],
+     "tolerance": 56,
+     "z": 26,
+     "hint": "海报贴在墙上，边角压平。"
+    },
+    {
+     "id": "wrist",
+     "name": "腕托",
+     "tier": "extra",
+     "shape": "flat",
+     "color": 13682872,
+     "w": 160,
+     "h": 40,
+     "anchors": [
+      {
+       "x": 250,
+       "y": 610
+      }
+     ],
+     "tolerance": 56,
+     "z": 27,
+     "hint": "腕托垫在键盘前面，打字更舒服。"
+    }
+   ],
+   "chores": [
+    {
+     "id": "dust",
+     "name": "地上的灰",
+     "kind": "stain",
+     "tier": "main",
+     "x": 350,
+     "y": 930,
+     "r": 46,
+     "color": 10259324,
+     "hint": "地上有点灰，来回擦两下就好。"
+    },
+    {
+     "id": "box",
+     "name": "快递纸盒",
+     "kind": "trash",
+     "tier": "core",
+     "x": 455,
+     "y": 900,
+     "r": 34,
+     "color": 10259324,
+     "hint": "快递盒拆平收起来，走廊就宽了。"
+    }
+   ],
+   "fixtures": [
+    {
+     "name": "书桌（占位）",
+     "kind": "desk",
+     "x": 60,
+     "y": 512,
+     "w": 430,
+     "h": 165
+    },
+    {
+     "name": "置物架（占位）",
+     "kind": "shelf",
+     "x": 60,
+     "y": 296,
+     "w": 300,
+     "h": 140
+    },
+    {
+     "name": "电竞椅（占位）",
+     "kind": "other",
+     "x": 300,
+     "y": 725,
+     "w": 180,
+     "h": 190
+    },
+    {
+     "name": "灯带（占位）",
+     "kind": "other",
+     "x": 60,
+     "y": 292,
+     "w": 540,
+     "h": 14
+    }
+   ],
+   "pet": {
+    "x": 620,
+    "y": 908
+   },
+   "box": {
+    "x": 150,
+    "y": 1120
+   },
+   "containers": []
+  },
+  {
+   "id": "07",
+   "name": "甜甜下午茶",
+   "items": [
+    {
+     "id": "cake",
+     "name": "草莓蛋糕",
+     "tier": "core",
+     "shape": "soft",
+     "color": 16234696,
+     "w": 120,
+     "h": 100,
+     "anchors": [
+      {
+       "x": 180,
+       "y": 600
+      }
+     ],
+     "tolerance": 56,
+     "z": 10,
+     "hint": "蛋糕放桌子中间，切面朝外更好看。"
+    },
+    {
+     "id": "donut",
+     "name": "甜甜圈",
+     "tier": "core",
+     "shape": "round",
+     "color": 15777936,
+     "w": 70,
+     "h": 70,
+     "anchors": [
+      {
+       "x": 300,
+       "y": 610
+      }
+     ],
+     "tolerance": 56,
+     "z": 11,
+     "hint": "甜甜圈摆在蛋糕旁边，一圈一圈排好。"
+    },
+    {
+     "id": "teacup",
+     "name": "茶杯",
+     "tier": "core",
+     "shape": "round",
+     "color": 16249064,
+     "w": 60,
+     "h": 60,
+     "anchors": [
+      {
+       "x": 390,
+       "y": 600
+      }
+     ],
+     "tolerance": 56,
+     "z": 12,
+     "hint": "茶杯放右手边，杯把朝外。"
+    },
+    {
+     "id": "tray",
+     "name": "托盘",
+     "tier": "main",
+     "shape": "flat",
+     "color": 15258808,
+     "w": 150,
+     "h": 40,
+     "anchors": [
+      {
+       "x": 280,
+       "y": 680
+      }
+     ],
+     "tolerance": 56,
+     "z": 13,
+     "hint": "托盘垫在点心下面，端起来不会掉。"
+    },
+    {
+     "id": "fork",
+     "name": "叉子",
+     "tier": "main",
+     "shape": "flat",
+     "color": 13159632,
+     "w": 40,
+     "h": 30,
+     "anchors": [
+      {
+       "x": 190,
+       "y": 680
+      }
+     ],
+     "tolerance": 56,
+     "z": 14,
+     "hint": "叉子放在托盘左边，尖朝上。"
+    },
+    {
+     "id": "stand",
+     "name": "甜品架",
+     "tier": "main",
+     "shape": "tall",
+     "color": 15255768,
+     "w": 100,
+     "h": 140,
+     "anchors": [
+      {
+       "x": 430,
+       "y": 600
+      }
+     ],
+     "tolerance": 56,
+     "z": 15,
+     "hint": "甜品架立在桌角，层次才出来。"
+    },
+    {
+     "id": "cloth",
+     "name": "桌布",
+     "tier": "main",
+     "shape": "flat",
+     "color": 16312558,
+     "w": 240,
+     "h": 60,
+     "anchors": [
+      {
+       "x": 280,
+       "y": 740
+      }
+     ],
+     "tolerance": 56,
+     "z": 16,
+     "hint": "桌布铺平，边角垂下来一点。"
+    },
+    {
+     "id": "flower",
+     "name": "鲜花",
+     "tier": "main",
+     "shape": "tall",
+     "color": 15771840,
+     "w": 90,
+     "h": 120,
+     "anchors": [
+      {
+       "x": 110,
+       "y": 600
+      }
+     ],
+     "tolerance": 56,
+     "z": 17,
+     "hint": "鲜花放桌边，香味别太冲。"
+    },
+    {
+     "id": "roll",
+     "name": "蛋糕卷",
+     "tier": "extra",
+     "shape": "soft",
+     "color": 15915176,
+     "w": 90,
+     "h": 50,
+     "anchors": [
+      {
+       "x": 350,
+       "y": 680
+      }
+     ],
+     "tolerance": 56,
+     "z": 18,
+     "hint": "蛋糕卷切好摆盘，一口一个。"
+    },
+    {
+     "id": "macaron",
+     "name": "马卡龙",
+     "tier": "extra",
+     "shape": "round",
+     "color": 15778008,
+     "w": 60,
+     "h": 40,
+     "anchors": [
+      {
+       "x": 150,
+       "y": 680
+      }
+     ],
+     "tolerance": 56,
+     "z": 19,
+     "hint": "马卡龙排成小塔，颜色搭配着放。"
+    },
+    {
+     "id": "sugar",
+     "name": "糖罐",
+     "tier": "extra",
+     "shape": "round",
+     "color": 16249578,
+     "w": 60,
+     "h": 80,
+     "anchors": [
+      {
+       "x": 470,
+       "y": 690
+      }
+     ],
+     "tolerance": 56,
+     "z": 20,
+     "hint": "糖罐放桌角，盖子盖好防潮。"
+    },
+    {
+     "id": "milkjug",
+     "name": "奶壶",
+     "tier": "extra",
+     "shape": "tall",
+     "color": 15921386,
+     "w": 70,
+     "h": 90,
+     "anchors": [
+      {
+       "x": 520,
+       "y": 610
+      }
+     ],
+     "tolerance": 56,
+     "z": 21,
+     "hint": "奶壶放茶杯附近，加奶方便。"
+    },
+    {
+     "id": "teapot",
+     "name": "茶壶",
+     "tier": "extra",
+     "shape": "round",
+     "color": 15257792,
+     "w": 90,
+     "h": 90,
+     "anchors": [
+      {
+       "x": 110,
+       "y": 690
+      }
+     ],
+     "tolerance": 56,
+     "z": 22,
+     "hint": "茶壶放在桌边，壶嘴朝里。"
+    },
+    {
+     "id": "napkin",
+     "name": "餐巾",
+     "tier": "extra",
+     "shape": "soft",
+     "color": 16314096,
+     "w": 80,
+     "h": 40,
+     "anchors": [
+      {
+       "x": 240,
+       "y": 650
+      }
+     ],
+     "tolerance": 56,
+     "z": 23,
+     "hint": "餐巾叠成小方块，压在叉子下面。"
+    },
+    {
+     "id": "candle",
+     "name": "小蜡烛",
+     "tier": "extra",
+     "shape": "tall",
+     "color": 15784104,
+     "w": 40,
+     "h": 90,
+     "anchors": [
+      {
+       "x": 545,
+       "y": 700
+      }
+     ],
+     "tolerance": 56,
+     "z": 24,
+     "hint": "蜡烛放在安全的位置，别靠窗帘。"
+    },
+    {
+     "id": "frame",
+     "name": "相框",
+     "tier": "extra",
+     "shape": "flat",
+     "color": 15782072,
+     "w": 80,
+     "h": 90,
+     "anchors": [
+      {
+       "x": 120,
+       "y": 380
+      }
+     ],
+     "tolerance": 56,
+     "z": 25,
+     "hint": "相框摆在架子上，稍微斜一点。"
+    },
+    {
+     "id": "vase",
+     "name": "花瓶",
+     "tier": "extra",
+     "shape": "tall",
+     "color": 12111840,
+     "w": 70,
+     "h": 100,
+     "anchors": [
+      {
+       "x": 220,
+       "y": 380
+      }
+     ],
+     "tolerance": 56,
+     "z": 26,
+     "hint": "花瓶放稳，花枝才不歪。"
+    },
+    {
+     "id": "cupcake",
+     "name": "纸杯蛋糕",
+     "tier": "extra",
+     "shape": "soft",
+     "color": 16240800,
+     "w": 60,
+     "h": 70,
+     "anchors": [
+      {
+       "x": 310,
+       "y": 380
+      }
+     ],
+     "tolerance": 56,
+     "z": 27,
+     "hint": "纸杯蛋糕排在架子上，别挤在一起。"
+    },
+    {
+     "id": "speaker",
+     "name": "小音箱",
+     "tier": "extra",
+     "shape": "box",
+     "color": 14207160,
+     "w": 80,
+     "h": 70,
+     "anchors": [
+      {
+       "x": 390,
+       "y": 380
+      }
+     ],
+     "tolerance": 56,
+     "z": 28,
+     "hint": "音箱放架子边，声音朝座位。"
+    },
+    {
+     "id": "cushion",
+     "name": "靠枕",
+     "tier": "extra",
+     "shape": "soft",
+     "color": 15915232,
+     "w": 100,
+     "h": 80,
+     "anchors": [
+      {
+       "x": 130,
+       "y": 880
+      }
+     ],
+     "tolerance": 56,
+     "z": 29,
+     "hint": "靠枕摆在地毯边，坐着更舒服。"
+    }
+   ],
+   "chores": [
+    {
+     "id": "stain",
+     "name": "桌边糖渍",
+     "kind": "stain",
+     "tier": "main",
+     "x": 330,
+     "y": 930,
+     "r": 44,
+     "color": 10259324,
+     "hint": "糖渍黏黏的，多擦两下就干净。"
+    },
+    {
+     "id": "wrap",
+     "name": "包装纸",
+     "kind": "trash",
+     "tier": "core",
+     "x": 430,
+     "y": 900,
+     "r": 32,
+     "color": 10259324,
+     "hint": "包装纸折好丢掉，别留在地上。"
+    }
+   ],
+   "fixtures": [
+    {
+     "name": "圆桌（占位）",
+     "kind": "table",
+     "x": 110,
+     "y": 555,
+     "w": 400,
+     "h": 190
+    },
+    {
+     "name": "甜品架（占位）",
+     "kind": "shelf",
+     "x": 60,
+     "y": 296,
+     "w": 360,
+     "h": 140
+    },
+    {
+     "name": "窗户（占位）",
+     "kind": "window",
+     "x": 500,
+     "y": 296,
+     "w": 180,
+     "h": 170
+    },
+    {
+     "name": "地毯（占位）",
+     "kind": "rug",
+     "x": 200,
+     "y": 860,
+     "w": 300,
+     "h": 100
+    }
+   ],
+   "pet": {
+    "x": 620,
+    "y": 908
+   },
+   "box": {
+    "x": 150,
+    "y": 1120
+   },
+   "containers": []
+  },
+  {
+   "id": "08",
+   "name": "换季衣帽间",
+   "items": [
+    {
+     "id": "dress",
+     "name": "连衣裙",
+     "tier": "core",
+     "shape": "tall",
+     "color": 15780052,
+     "w": 90,
+     "h": 140,
+     "anchors": [
+      {
+       "x": 140,
+       "y": 470
+      }
+     ],
+     "tolerance": 56,
+     "z": 10,
+     "hint": "连衣裙挂进衣柜，裙摆理顺。"
+    },
+    {
+     "id": "coat",
+     "name": "外套",
+     "tier": "core",
+     "shape": "tall",
+     "color": 13154464,
+     "w": 100,
+     "h": 140,
+     "anchors": [
+      {
+       "x": 150,
+       "y": 600
+      }
+     ],
+     "tolerance": 56,
+     "z": 11,
+     "hint": "外套挂在外侧，出门好拿。"
+    },
+    {
+     "id": "shoes",
+     "name": "运动鞋",
+     "tier": "core",
+     "shape": "box",
+     "color": 15261912,
+     "w": 110,
+     "h": 70,
+     "anchors": [
+      {
+       "x": 290,
+       "y": 470
+      }
+     ],
+     "tolerance": 56,
+     "z": 12,
+     "hint": "鞋子一双摆整齐，鞋头朝外。"
+    },
+    {
+     "id": "hat",
+     "name": "帽子",
+     "tier": "core",
+     "shape": "soft",
+     "color": 15255720,
+     "w": 90,
+     "h": 70,
+     "anchors": [
+      {
+       "x": 370,
+       "y": 400
+      }
+     ],
+     "tolerance": 56,
+     "z": 13,
+     "hint": "帽子放在格子上层，帽檐别压扁。"
+    },
+    {
+     "id": "scarf",
+     "name": "围巾",
+     "tier": "core",
+     "shape": "flat",
+     "color": 14723240,
+     "w": 110,
+     "h": 50,
+     "anchors": [
+      {
+       "x": 290,
+       "y": 550
+      }
+     ],
+     "tolerance": 56,
+     "z": 14,
+     "hint": "围巾叠成条，放进格子。"
+    },
+    {
+     "id": "bag",
+     "name": "手提包",
+     "tier": "main",
+     "shape": "box",
+     "color": 13150344,
+     "w": 90,
+     "h": 90,
+     "anchors": [
+      {
+       "x": 380,
+       "y": 480
+      }
+     ],
+     "tolerance": 56,
+     "z": 15,
+     "hint": "包放格子中间，肩带收进去。"
+    },
+    {
+     "id": "storage",
+     "name": "收纳盒",
+     "tier": "main",
+     "shape": "box",
+     "color": 14205096,
+     "w": 120,
+     "h": 80,
+     "anchors": [
+      {
+       "x": 150,
+       "y": 810
+      }
+     ],
+     "tolerance": 56,
+     "z": 16,
+     "hint": "收纳盒放长凳下面，换季衣物全塞进去。"
+    },
+    {
+     "id": "hanger",
+     "name": "衣架",
+     "tier": "main",
+     "shape": "flat",
+     "color": 12101776,
+     "w": 90,
+     "h": 30,
+     "anchors": [
+      {
+       "x": 230,
+       "y": 550
+      }
+     ],
+     "tolerance": 56,
+     "z": 17,
+     "hint": "空衣架挂回杆上，别堆成一团。"
+    },
+    {
+     "id": "socks",
+     "name": "袜子",
+     "tier": "extra",
+     "shape": "flat",
+     "color": 15259848,
+     "w": 80,
+     "h": 40,
+     "anchors": [
+      {
+       "x": 300,
+       "y": 700
+      }
+     ],
+     "tolerance": 56,
+     "z": 18,
+     "hint": "袜子卷好放进格子。"
+    },
+    {
+     "id": "belt",
+     "name": "腰带",
+     "tier": "extra",
+     "shape": "flat",
+     "color": 11044968,
+     "w": 100,
+     "h": 30,
+     "anchors": [
+      {
+       "x": 410,
+       "y": 550
+      }
+     ],
+     "tolerance": 56,
+     "z": 19,
+     "hint": "腰带卷起来，扣进收纳格。"
+    },
+    {
+     "id": "jewelry",
+     "name": "首饰盒",
+     "tier": "extra",
+     "shape": "box",
+     "color": 14203080,
+     "w": 80,
+     "h": 70,
+     "anchors": [
+      {
+       "x": 370,
+       "y": 650
+      }
+     ],
+     "tolerance": 56,
+     "z": 20,
+     "hint": "首饰盒放格子下层，盖子盖好。"
+    },
+    {
+     "id": "sunglass",
+     "name": "墨镜",
+     "tier": "extra",
+     "shape": "flat",
+     "color": 9408406,
+     "w": 70,
+     "h": 50,
+     "anchors": [
+      {
+       "x": 120,
+       "y": 380
+      }
+     ],
+     "tolerance": 56,
+     "z": 21,
+     "hint": "墨镜放进眼镜盒，别随便扔。"
+    },
+    {
+     "id": "slippers",
+     "name": "拖鞋",
+     "tier": "extra",
+     "shape": "soft",
+     "color": 15784136,
+     "w": 80,
+     "h": 50,
+     "anchors": [
+      {
+       "x": 200,
+       "y": 900
+      }
+     ],
+     "tolerance": 56,
+     "z": 22,
+     "hint": "拖鞋摆在长凳边。"
+    },
+    {
+     "id": "luggage",
+     "name": "行李箱",
+     "tier": "extra",
+     "shape": "box",
+     "color": 12101792,
+     "w": 110,
+     "h": 90,
+     "anchors": [
+      {
+       "x": 430,
+       "y": 810
+      }
+     ],
+     "tolerance": 56,
+     "z": 23,
+     "hint": "行李箱推到墙边，轮子朝外。"
+    },
+    {
+     "id": "cushion",
+     "name": "靠垫",
+     "tier": "extra",
+     "shape": "soft",
+     "color": 15255736,
+     "w": 90,
+     "h": 70,
+     "anchors": [
+      {
+       "x": 105,
+       "y": 900
+      }
+     ],
+     "tolerance": 56,
+     "z": 24,
+     "hint": "靠垫放在长凳上，坐起来舒服。"
+    },
+    {
+     "id": "perfume",
+     "name": "香水",
+     "tier": "extra",
+     "shape": "tall",
+     "color": 14731488,
+     "w": 50,
+     "h": 90,
+     "anchors": [
+      {
+       "x": 480,
+       "y": 550
+      }
+     ],
+     "tolerance": 56,
+     "z": 25,
+     "hint": "香水放在格子角，别晒到。"
+    },
+    {
+     "id": "brush",
+     "name": "梳妆刷",
+     "tier": "extra",
+     "shape": "tall",
+     "color": 14207160,
+     "w": 50,
+     "h": 100,
+     "anchors": [
+      {
+       "x": 540,
+       "y": 720
+      }
+     ],
+     "tolerance": 56,
+     "z": 26,
+     "hint": "梳妆刷放镜前，随手就能用。"
+    },
+    {
+     "id": "basket",
+     "name": "收纳篮",
+     "tier": "extra",
+     "shape": "box",
+     "color": 13678744,
+     "w": 90,
+     "h": 80,
+     "anchors": [
+      {
+       "x": 60,
+       "y": 700
+      }
+     ],
+     "tolerance": 56,
+     "z": 27,
+     "hint": "收纳篮放衣柜下方，装零碎小物。"
+    },
+    {
+     "id": "boots",
+     "name": "靴子",
+     "tier": "extra",
+     "shape": "tall",
+     "color": 10259324,
+     "w": 90,
+     "h": 120,
+     "anchors": [
+      {
+       "x": 300,
+       "y": 800
+      }
+     ],
+     "tolerance": 56,
+     "z": 28,
+     "hint": "靴子立着放，靴筒别折。"
+    },
+    {
+     "id": "shorts",
+     "name": "短裤",
+     "tier": "extra",
+     "shape": "flat",
+     "color": 13160640,
+     "w": 80,
+     "h": 60,
+     "anchors": [
+      {
+       "x": 300,
+       "y": 620
+      }
+     ],
+     "tolerance": 56,
+     "z": 29,
+     "hint": "短裤叠好放进下格。"
+    },
+    {
+     "id": "flats",
+     "name": "平底鞋",
+     "tier": "extra",
+     "shape": "box",
+     "color": 15258824,
+     "w": 90,
+     "h": 50,
+     "anchors": [
+      {
+       "x": 250,
+       "y": 900
+      }
+     ],
+     "tolerance": 56,
+     "z": 30,
+     "hint": "平底鞋并排放，鞋尖朝里。"
+    },
+    {
+     "id": "tie",
+     "name": "领带",
+     "tier": "extra",
+     "shape": "flat",
+     "color": 8951984,
+     "w": 70,
+     "h": 40,
+     "anchors": [
+      {
+       "x": 450,
+       "y": 390
+      }
+     ],
+     "tolerance": 56,
+     "z": 31,
+     "hint": "领带卷好收在格子边。"
+    }
+   ],
+   "chores": [
+    {
+     "id": "mirror",
+     "name": "镜面污渍",
+     "kind": "stain",
+     "tier": "main",
+     "x": 590,
+     "y": 470,
+     "r": 50,
+     "color": 10259324,
+     "hint": "镜子有水渍，来回擦到透亮。"
+    },
+    {
+     "id": "dust",
+     "name": "柜顶灰尘",
+     "kind": "stain",
+     "tier": "extra",
+     "x": 460,
+     "y": 900,
+     "r": 40,
+     "color": 10259324,
+     "hint": "柜顶的灰擦一擦，别吹到衣服上。"
+    }
+   ],
+   "fixtures": [
+    {
+     "name": "衣柜（占位）",
+     "kind": "cabinet",
+     "x": 60,
+     "y": 300,
+     "w": 240,
+     "h": 400
+    },
+    {
+     "name": "格子架（占位）",
+     "kind": "shelf",
+     "x": 320,
+     "y": 300,
+     "w": 180,
+     "h": 220
+    },
+    {
+     "name": "穿衣镜（占位）",
+     "kind": "other",
+     "x": 515,
+     "y": 360,
+     "w": 160,
+     "h": 290
+    },
+    {
+     "name": "长凳（占位）",
+     "kind": "other",
+     "x": 180,
+     "y": 770,
+     "w": 260,
+     "h": 110
+    }
+   ],
+   "pet": {
+    "x": 620,
+    "y": 908
+   },
+   "box": {
+    "x": 150,
+    "y": 1120
+   },
+   "containers": []
+  },
+  {
+   "id": "09",
+   "name": "阳光小花园",
+   "items": [
+    {
+     "id": "pot1",
+     "name": "陶土花盆",
+     "tier": "core",
+     "shape": "tall",
+     "color": 14198920,
+     "w": 90,
+     "h": 110,
+     "anchors": [
+      {
+       "x": 100,
+       "y": 640
+      }
+     ],
+     "tolerance": 56,
+     "z": 10,
+     "hint": "花盆放在栏杆内侧，稳稳的不会掉。"
+    },
+    {
+     "id": "succulent",
+     "name": "多肉",
+     "tier": "core",
+     "shape": "round",
+     "color": 11061408,
+     "w": 70,
+     "h": 60,
+     "anchors": [
+      {
+       "x": 220,
+       "y": 650
+      }
+     ],
+     "tolerance": 56,
+     "z": 11,
+     "hint": "多肉放向阳的位置，别浇太多水。"
+    },
+    {
+     "id": "watering",
+     "name": "浇水壶",
+     "tier": "core",
+     "shape": "tall",
+     "color": 10469592,
+     "w": 80,
+     "h": 110,
+     "anchors": [
+      {
+       "x": 330,
+       "y": 690
+      }
+     ],
+     "tolerance": 56,
+     "z": 12,
+     "hint": "浇水壶放在桌边，浇水顺手。"
+    },
+    {
+     "id": "tools",
+     "name": "园艺工具",
+     "tier": "main",
+     "shape": "box",
+     "color": 13152400,
+     "w": 100,
+     "h": 60,
+     "anchors": [
+      {
+       "x": 170,
+       "y": 745
+      }
+     ],
+     "tolerance": 56,
+     "z": 13,
+     "hint": "小工具收在盒里，别扎到手。"
+    },
+    {
+     "id": "chair",
+     "name": "折叠椅",
+     "tier": "main",
+     "shape": "box",
+     "color": 14207144,
+     "w": 100,
+     "h": 110,
+     "anchors": [
+      {
+       "x": 410,
+       "y": 800
+      }
+     ],
+     "tolerance": 56,
+     "z": 14,
+     "hint": "椅子打开摆正，坐下晒太阳。"
+    },
+    {
+     "id": "table",
+     "name": "小圆桌",
+     "tier": "main",
+     "shape": "round",
+     "color": 15258808,
+     "w": 120,
+     "h": 100,
+     "anchors": [
+      {
+       "x": 250,
+       "y": 800
+      }
+     ],
+     "tolerance": 56,
+     "z": 15,
+     "hint": "小圆桌放中间，喝茶刚好。"
+    },
+    {
+     "id": "lights",
+     "name": "灯串",
+     "tier": "main",
+     "shape": "flat",
+     "color": 16769184,
+     "w": 160,
+     "h": 50,
+     "anchors": [
+      {
+       "x": 200,
+       "y": 400
+      }
+     ],
+     "tolerance": 56,
+     "z": 16,
+     "hint": "灯串绕上花架，晚上会很温柔。"
+    },
+    {
+     "id": "vine",
+     "name": "藤蔓",
+     "tier": "extra",
+     "shape": "tall",
+     "color": 9418895,
+     "w": 80,
+     "h": 120,
+     "anchors": [
+      {
+       "x": 100,
+       "y": 380
+      }
+     ],
+     "tolerance": 56,
+     "z": 17,
+     "hint": "藤蔓顺着架子往上爬。"
+    },
+    {
+     "id": "spider",
+     "name": "吊兰",
+     "tier": "extra",
+     "shape": "tall",
+     "color": 10273952,
+     "w": 80,
+     "h": 100,
+     "anchors": [
+      {
+       "x": 440,
+       "y": 380
+      }
+     ],
+     "tolerance": 56,
+     "z": 18,
+     "hint": "吊兰挂高一点，叶子自然垂下来。"
+    },
+    {
+     "id": "shelf",
+     "name": "花架",
+     "tier": "extra",
+     "shape": "box",
+     "color": 14205088,
+     "w": 100,
+     "h": 100,
+     "anchors": [
+      {
+       "x": 560,
+       "y": 620
+      }
+     ],
+     "tolerance": 56,
+     "z": 19,
+     "hint": "花架靠墙，花盆一层层摆。"
+    },
+    {
+     "id": "wind",
+     "name": "风铃",
+     "tier": "extra",
+     "shape": "tall",
+     "color": 14733496,
+     "w": 60,
+     "h": 100,
+     "anchors": [
+      {
+       "x": 500,
+       "y": 400
+      }
+     ],
+     "tolerance": 56,
+     "z": 20,
+     "hint": "风铃挂屋檐下，有风才响。"
+    },
+    {
+     "id": "parasol",
+     "name": "遮阳伞",
+     "tier": "extra",
+     "shape": "tall",
+     "color": 15785152,
+     "w": 100,
+     "h": 140,
+     "anchors": [
+      {
+       "x": 600,
+       "y": 730
+      }
+     ],
+     "tolerance": 56,
+     "z": 21,
+     "hint": "遮阳伞撑开，午后就不晒了。"
+    },
+    {
+     "id": "cup",
+     "name": "茶杯",
+     "tier": "extra",
+     "shape": "round",
+     "color": 15919320,
+     "w": 50,
+     "h": 60,
+     "anchors": [
+      {
+       "x": 300,
+       "y": 800
+      }
+     ],
+     "tolerance": 56,
+     "z": 22,
+     "hint": "茶杯放桌上，配点心刚好。"
+    },
+    {
+     "id": "cushion",
+     "name": "坐垫",
+     "tier": "extra",
+     "shape": "soft",
+     "color": 14731440,
+     "w": 90,
+     "h": 60,
+     "anchors": [
+      {
+       "x": 450,
+       "y": 890
+      }
+     ],
+     "tolerance": 56,
+     "z": 23,
+     "hint": "坐垫铺在椅子上，久坐不累。"
+    },
+    {
+     "id": "pebbles",
+     "name": "石子装饰",
+     "tier": "extra",
+     "shape": "flat",
+     "color": 13157564,
+     "w": 80,
+     "h": 40,
+     "anchors": [
+      {
+       "x": 350,
+       "y": 900
+      }
+     ],
+     "tolerance": 56,
+     "z": 24,
+     "hint": "小石子铺在花盆边，好看又保水。"
+    },
+    {
+     "id": "bag",
+     "name": "工具包",
+     "tier": "extra",
+     "shape": "box",
+     "color": 12101768,
+     "w": 90,
+     "h": 80,
+     "anchors": [
+      {
+       "x": 60,
+       "y": 800
+      }
+     ],
+     "tolerance": 56,
+     "z": 25,
+     "hint": "工具包挂在架边，随手能拿。"
+    },
+    {
+     "id": "spray",
+     "name": "喷壶",
+     "tier": "extra",
+     "shape": "tall",
+     "color": 11061472,
+     "w": 50,
+     "h": 90,
+     "anchors": [
+      {
+       "x": 330,
+       "y": 620
+      }
+     ],
+     "tolerance": 56,
+     "z": 26,
+     "hint": "喷壶给叶子喷点水雾。"
+    },
+    {
+     "id": "seeds",
+     "name": "种子包",
+     "tier": "extra",
+     "shape": "flat",
+     "color": 15259816,
+     "w": 70,
+     "h": 50,
+     "anchors": [
+      {
+       "x": 220,
+       "y": 745
+      }
+     ],
+     "tolerance": 56,
+     "z": 27,
+     "hint": "种子包收在工具盒旁边。"
+    },
+    {
+     "id": "lamp",
+     "name": "小夜灯",
+     "tier": "extra",
+     "shape": "tall",
+     "color": 16767136,
+     "w": 60,
+     "h": 90,
+     "anchors": [
+      {
+       "x": 495,
+       "y": 790
+      }
+     ],
+     "tolerance": 56,
+     "z": 28,
+     "hint": "夜灯挂在栏杆上，夜里也有光。"
+    },
+    {
+     "id": "book",
+     "name": "书本",
+     "tier": "extra",
+     "shape": "flat",
+     "color": 11585752,
+     "w": 90,
+     "h": 40,
+     "anchors": [
+      {
+       "x": 150,
+       "y": 900
+      }
+     ],
+     "tolerance": 56,
+     "z": 29,
+     "hint": "书放在地垫边，晒太阳时读。"
+    },
+    {
+     "id": "hat",
+     "name": "草帽",
+     "tier": "extra",
+     "shape": "soft",
+     "color": 15258792,
+     "w": 80,
+     "h": 60,
+     "anchors": [
+      {
+       "x": 495,
+       "y": 905
+      }
+     ],
+     "tolerance": 56,
+     "z": 30,
+     "hint": "草帽挂在椅背，别压变形。"
+    },
+    {
+     "id": "wreath",
+     "name": "花环",
+     "tier": "extra",
+     "shape": "round",
+     "color": 15777992,
+     "w": 70,
+     "h": 70,
+     "anchors": [
+      {
+       "x": 300,
+       "y": 380
+      }
+     ],
+     "tolerance": 56,
+     "z": 31,
+     "hint": "花环挂在架子中间，当装饰。"
+    },
+    {
+     "id": "trowel",
+     "name": "小铲子",
+     "tier": "extra",
+     "shape": "flat",
+     "color": 11581632,
+     "w": 70,
+     "h": 30,
+     "anchors": [
+      {
+       "x": 250,
+       "y": 690
+      }
+     ],
+     "tolerance": 56,
+     "z": 32,
+     "hint": "小铲子放在花盆边，随时松土。"
+    },
+    {
+     "id": "bucket",
+     "name": "水桶",
+     "tier": "extra",
+     "shape": "box",
+     "color": 11058376,
+     "w": 80,
+     "h": 70,
+     "anchors": [
+      {
+       "x": 430,
+       "y": 740
+      }
+     ],
+     "tolerance": 56,
+     "z": 33,
+     "hint": "水桶放桌下，接水不漏。"
+    }
+   ],
+   "chores": [
+    {
+     "id": "leaves",
+     "name": "落叶",
+     "kind": "trash",
+     "tier": "core",
+     "x": 400,
+     "y": 620,
+     "r": 34,
+     "color": 10259324,
+     "hint": "落叶扫起来，阳台看着就清爽。"
+    },
+    {
+     "id": "soil",
+     "name": "泥土印",
+     "kind": "stain",
+     "tier": "main",
+     "x": 470,
+     "y": 940,
+     "r": 44,
+     "color": 10259324,
+     "hint": "泥土印擦干净，免得踩得到处都是。"
+    }
+   ],
+   "fixtures": [
+    {
+     "name": "栏杆（占位）",
+     "kind": "other",
+     "x": 20,
+     "y": 690,
+     "w": 680,
+     "h": 30
+    },
+    {
+     "name": "小圆桌（占位）",
+     "kind": "table",
+     "x": 150,
+     "y": 740,
+     "w": 240,
+     "h": 150
+    },
+    {
+     "name": "花架（占位）",
+     "kind": "shelf",
+     "x": 40,
+     "y": 296,
+     "w": 200,
+     "h": 340
+    },
+    {
+     "name": "植物角（占位）",
+     "kind": "plant",
+     "x": 520,
+     "y": 560,
+     "w": 160,
+     "h": 190
+    },
+    {
+     "name": "地垫（占位）",
+     "kind": "rug",
+     "x": 280,
+     "y": 880,
+     "w": 240,
+     "h": 70
+    }
+   ],
+   "pet": {
+    "x": 620,
+    "y": 908
+   },
+   "box": {
+    "x": 150,
+    "y": 1120
+   },
+   "containers": []
+  },
+  {
+   "id": "10",
+   "name": "梦想小窝",
+   "items": [
+    {
+     "id": "bedding",
+     "name": "床单",
+     "tier": "core",
+     "shape": "soft",
+     "color": 14215412,
+     "w": 200,
+     "h": 120,
+     "anchors": [
+      {
+       "x": 132,
+       "y": 520
+      }
+     ],
+     "tolerance": 56,
+     "z": 10,
+     "hint": "床单铺平整，四个角掖进去。"
+    },
+    {
+     "id": "pillow",
+     "name": "枕头",
+     "tier": "core",
+     "shape": "soft",
+     "color": 16249578,
+     "w": 140,
+     "h": 80,
+     "anchors": [
+      {
+       "x": 180,
+       "y": 545
+      }
+     ],
+     "tolerance": 56,
+     "z": 11,
+     "hint": "枕头放床头，一左一右刚好。"
+    },
+    {
+     "id": "cushion",
+     "name": "抱枕",
+     "tier": "core",
+     "shape": "soft",
+     "color": 15911128,
+     "w": 110,
+     "h": 90,
+     "anchors": [
+      {
+       "x": 250,
+       "y": 590
+      }
+     ],
+     "tolerance": 56,
+     "z": 12,
+     "hint": "抱枕摆床头，看着就软。"
+    },
+    {
+     "id": "quilt",
+     "name": "被子",
+     "tier": "core",
+     "shape": "soft",
+     "color": 13162732,
+     "w": 160,
+     "h": 100,
+     "anchors": [
+      {
+       "x": 300,
+       "y": 650
+      }
+     ],
+     "tolerance": 56,
+     "z": 13,
+     "hint": "被子叠成方块，床面就干净了。"
+    },
+    {
+     "id": "lamp",
+     "name": "台灯",
+     "tier": "main",
+     "shape": "tall",
+     "color": 15911052,
+     "w": 70,
+     "h": 120,
+     "anchors": [
+      {
+       "x": 365,
+       "y": 500
+      }
+     ],
+     "tolerance": 56,
+     "z": 14,
+     "hint": "台灯放桌子左边，写作业不晃眼。"
+    },
+    {
+     "id": "notebook",
+     "name": "笔记本",
+     "tier": "main",
+     "shape": "flat",
+     "color": 16179880,
+     "w": 120,
+     "h": 80,
+     "anchors": [
+      {
+       "x": 435,
+       "y": 500
+      }
+     ],
+     "tolerance": 56,
+     "z": 15,
+     "hint": "笔记本摊开，笔放旁边。"
+    },
+    {
+     "id": "laptop",
+     "name": "笔记本电脑",
+     "tier": "main",
+     "shape": "box",
+     "color": 12568527,
+     "w": 170,
+     "h": 110,
+     "anchors": [
+      {
+       "x": 505,
+       "y": 500
+      }
+     ],
+     "tolerance": 56,
+     "z": 16,
+     "hint": "电脑摆正，屏幕对着椅子。"
+    },
+    {
+     "id": "penholder",
+     "name": "笔筒",
+     "tier": "main",
+     "shape": "tall",
+     "color": 10470360,
+     "w": 60,
+     "h": 80,
+     "anchors": [
+      {
+       "x": 560,
+       "y": 560
+      }
+     ],
+     "tolerance": 56,
+     "z": 17,
+     "hint": "笔筒放桌角，笔尖朝下。"
+    },
+    {
+     "id": "book",
+     "name": "书本",
+     "tier": "main",
+     "shape": "flat",
+     "color": 11060912,
+     "w": 110,
+     "h": 40,
+     "anchors": [
+      {
+       "x": 390,
+       "y": 600
+      }
+     ],
+     "tolerance": 56,
+     "z": 18,
+     "hint": "书本放桌下收纳层。"
+    },
+    {
+     "id": "storage",
+     "name": "收纳盒",
+     "tier": "main",
+     "shape": "box",
+     "color": 14201999,
+     "w": 110,
+     "h": 80,
+     "anchors": [
+      {
+       "x": 430,
+       "y": 620
+      }
+     ],
+     "tolerance": 56,
+     "z": 19,
+     "hint": "收纳盒收零碎，盒子靠墙放。"
+    },
+    {
+     "id": "catbed",
+     "name": "猫窝",
+     "tier": "main",
+     "shape": "soft",
+     "color": 15980220,
+     "w": 150,
+     "h": 110,
+     "anchors": [
+      {
+       "x": 100,
+       "y": 880
+      }
+     ],
+     "tolerance": 56,
+     "z": 20,
+     "hint": "猫窝放进猫角，垫子铺软。"
+    },
+    {
+     "id": "foodbowl",
+     "name": "猫粮碗",
+     "tier": "main",
+     "shape": "round",
+     "color": 15250572,
+     "w": 60,
+     "h": 55,
+     "anchors": [
+      {
+       "x": 230,
+       "y": 870
+      }
+     ],
+     "tolerance": 56,
+     "z": 21,
+     "hint": "猫粮碗放猫窝旁边，吃饭方便。"
+    },
+    {
+     "id": "yarn",
+     "name": "毛线球",
+     "tier": "extra",
+     "shape": "round",
+     "color": 15245492,
+     "w": 55,
+     "h": 55,
+     "anchors": [
+      {
+       "x": 160,
+       "y": 820
+      }
+     ],
+     "tolerance": 56,
+     "z": 22,
+     "hint": "毛线球放地上，小咪会自己玩。"
+    },
+    {
+     "id": "rug",
+     "name": "小地毯",
+     "tier": "extra",
+     "shape": "flat",
+     "color": 14214384,
+     "w": 180,
+     "h": 70,
+     "anchors": [
+      {
+       "x": 300,
+       "y": 790
+      }
+     ],
+     "tolerance": 56,
+     "z": 23,
+     "hint": "地毯铺在床前，下床不冰脚。"
+    },
+    {
+     "id": "frame",
+     "name": "相框",
+     "tier": "extra",
+     "shape": "flat",
+     "color": 15782072,
+     "w": 80,
+     "h": 90,
+     "anchors": [
+      {
+       "x": 100,
+       "y": 375
+      }
+     ],
+     "tolerance": 56,
+     "z": 24,
+     "hint": "相框摆书架上，稍微斜着。"
+    },
+    {
+     "id": "diffuser",
+     "name": "香薰",
+     "tier": "extra",
+     "shape": "tall",
+     "color": 15126712,
+     "w": 60,
+     "h": 90,
+     "anchors": [
+      {
+       "x": 170,
+       "y": 375
+      }
+     ],
+     "tolerance": 56,
+     "z": 25,
+     "hint": "香薰放高处，味道淡淡的。"
+    },
+    {
+     "id": "decor",
+     "name": "小摆件",
+     "tier": "extra",
+     "shape": "soft",
+     "color": 15780000,
+     "w": 70,
+     "h": 60,
+     "anchors": [
+      {
+       "x": 240,
+       "y": 375
+      }
+     ],
+     "tolerance": 56,
+     "z": 26,
+     "hint": "小摆件排成一行，间距一样。"
+    },
+    {
+     "id": "plant",
+     "name": "小盆栽",
+     "tier": "extra",
+     "shape": "tall",
+     "color": 10273952,
+     "w": 70,
+     "h": 90,
+     "anchors": [
+      {
+       "x": 300,
+       "y": 375
+      }
+     ],
+     "tolerance": 56,
+     "z": 27,
+     "hint": "盆栽放架子边，别挡住书。"
+    },
+    {
+     "id": "cup",
+     "name": "水杯",
+     "tier": "extra",
+     "shape": "round",
+     "color": 14207208,
+     "w": 55,
+     "h": 60,
+     "anchors": [
+      {
+       "x": 520,
+       "y": 450
+      }
+     ],
+     "tolerance": 56,
+     "z": 28,
+     "hint": "水杯放桌角，离电脑远一点。"
+    },
+    {
+     "id": "headset",
+     "name": "耳机",
+     "tier": "extra",
+     "shape": "box",
+     "color": 10463424,
+     "w": 90,
+     "h": 90,
+     "anchors": [
+      {
+       "x": 600,
+       "y": 380
+      }
+     ],
+     "tolerance": 56,
+     "z": 29,
+     "hint": "耳机挂在墙钩上，线收好。"
+    },
+    {
+     "id": "cable",
+     "name": "充电线",
+     "tier": "extra",
+     "shape": "round",
+     "color": 13156528,
+     "w": 60,
+     "h": 60,
+     "anchors": [
+      {
+       "x": 560,
+       "y": 700
+      }
+     ],
+     "tolerance": 56,
+     "z": 30,
+     "hint": "充电线绕成圈，收进盒子。"
+    },
+    {
+     "id": "snack",
+     "name": "零食",
+     "tier": "extra",
+     "shape": "soft",
+     "color": 15915168,
+     "w": 80,
+     "h": 60,
+     "anchors": [
+      {
+       "x": 460,
+       "y": 780
+      }
+     ],
+     "tolerance": 56,
+     "z": 31,
+     "hint": "零食收进抽屉，别放床上。"
+    },
+    {
+     "id": "blanket",
+     "name": "小毯子",
+     "tier": "extra",
+     "shape": "soft",
+     "color": 14731480,
+     "w": 120,
+     "h": 70,
+     "anchors": [
+      {
+       "x": 380,
+       "y": 760
+      }
+     ],
+     "tolerance": 56,
+     "z": 32,
+     "hint": "毯子叠好放椅背。"
+    },
+    {
+     "id": "cushion2",
+     "name": "圆抱枕",
+     "tier": "extra",
+     "shape": "soft",
+     "color": 16242888,
+     "w": 100,
+     "h": 80,
+     "anchors": [
+      {
+       "x": 330,
+       "y": 700
+      }
+     ],
+     "tolerance": 56,
+     "z": 33,
+     "hint": "圆抱枕放在地毯上。"
+    },
+    {
+     "id": "sticky",
+     "name": "便签",
+     "tier": "extra",
+     "shape": "flat",
+     "color": 16243084,
+     "w": 60,
+     "h": 60,
+     "anchors": [
+      {
+       "x": 120,
+       "y": 330
+      }
+     ],
+     "tolerance": 56,
+     "z": 34,
+     "hint": "便签贴在书架侧面。"
+    },
+    {
+     "id": "calendar",
+     "name": "日历",
+     "tier": "extra",
+     "shape": "flat",
+     "color": 15776168,
+     "w": 70,
+     "h": 60,
+     "anchors": [
+      {
+       "x": 190,
+       "y": 330
+      }
+     ],
+     "tolerance": 56,
+     "z": 35,
+     "hint": "日历翻到本月，摆在架子边。"
+    },
+    {
+     "id": "album",
+     "name": "相册",
+     "tier": "extra",
+     "shape": "flat",
+     "color": 14205096,
+     "w": 80,
+     "h": 70,
+     "anchors": [
+      {
+       "x": 265,
+       "y": 330
+      }
+     ],
+     "tolerance": 56,
+     "z": 36,
+     "hint": "相册立在书架，随手翻看。"
+    },
+    {
+     "id": "slippers",
+     "name": "拖鞋",
+     "tier": "extra",
+     "shape": "flat",
+     "color": 15255232,
+     "w": 80,
+     "h": 40,
+     "anchors": [
+      {
+       "x": 70,
+       "y": 690
+      }
+     ],
+     "tolerance": 56,
+     "z": 37,
+     "hint": "拖鞋摆床边，鞋头朝外。"
+    },
+    {
+     "id": "plant2",
+     "name": "大绿植",
+     "tier": "extra",
+     "shape": "tall",
+     "color": 9418895,
+     "w": 80,
+     "h": 110,
+     "anchors": [
+      {
+       "x": 140,
+       "y": 700
+      }
+     ],
+     "tolerance": 56,
+     "z": 38,
+     "hint": "大绿植放窗边，光好长得快。"
+    },
+    {
+     "id": "basket",
+     "name": "收纳篮",
+     "tier": "extra",
+     "shape": "box",
+     "color": 13678744,
+     "w": 90,
+     "h": 70,
+     "anchors": [
+      {
+       "x": 90,
+       "y": 790
+      }
+     ],
+     "tolerance": 56,
+     "z": 39,
+     "hint": "收纳篮塞在桌下，装脏衣服。"
+    }
+   ],
+   "chores": [
+    {
+     "id": "dust",
+     "name": "地板灰",
+     "kind": "stain",
+     "tier": "core",
+     "x": 350,
+     "y": 930,
+     "r": 40,
+     "color": 10259324,
+     "hint": "最后把地板擦一遍，就完美啦。"
+    },
+    {
+     "id": "wrap",
+     "name": "包装垃圾",
+     "kind": "trash",
+     "tier": "main",
+     "x": 470,
+     "y": 900,
+     "r": 34,
+     "color": 10259324,
+     "hint": "包装垃圾清掉，房间才干净。"
+    }
+   ],
+   "fixtures": [
+    {
+     "name": "床（占位）",
+     "kind": "bed",
+     "x": 50,
+     "y": 455,
+     "w": 270,
+     "h": 250
+    },
+    {
+     "name": "书桌（占位）",
+     "kind": "desk",
+     "x": 340,
+     "y": 512,
+     "w": 250,
+     "h": 150
+    },
+    {
+     "name": "书架（占位）",
+     "kind": "shelf",
+     "x": 50,
+     "y": 296,
+     "w": 300,
+     "h": 140
+    },
+    {
+     "name": "猫角（占位）",
+     "kind": "other",
+     "x": 50,
+     "y": 750,
+     "w": 210,
+     "h": 200
+    },
+    {
+     "name": "窗户（占位）",
+     "kind": "window",
+     "x": 545,
+     "y": 296,
+     "w": 135,
+     "h": 180
+    },
+    {
+     "name": "地毯（占位）",
+     "kind": "rug",
+     "x": 300,
+     "y": 830,
+     "w": 230,
+     "h": 90
+    }
+   ],
+   "pet": {
+    "x": 620,
+    "y": 908
+   },
+   "box": {
+    "x": 150,
+    "y": 1120
+   },
+   "containers": []
+  }
+ ]
+}

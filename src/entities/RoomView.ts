@@ -40,10 +40,28 @@ export class RoomView {
   private applyOfficialBackground(): void {
     const key = artTexture(this.scene, ART_KEYS.room(this.level.id));
     if (!key) return;
+    this.offImg?.destroy();
     const img = this.scene.add.image(ROOM.x + ROOM.w / 2, ROOM.y + ROOM.h / 2, key);
     img.setDisplaySize(ROOM.w, ROOM.h);
+    // 背景图是方角，套一个和占位房间一致的圆角遮罩，四角才不会突出来
+    const maskG = this.scene.make.graphics({}, false);
+    maskG.fillStyle(0xffffff, 1);
+    maskG.fillRoundedRect(ROOM.x, ROOM.y, ROOM.w, ROOM.h, 28);
+    img.setMask(maskG.createGeometryMask());
+    this.offMask?.destroy();
+    this.offMask = maskG;
     this.base.add(img);
+    this.offImg = img;
   }
+
+  /** 背景图异步到位后重新挂载（懒加载路径调用） */
+  refreshOfficialBackground(): void {
+    this.applyOfficialBackground();
+  }
+
+  private offImg?: Phaser.GameObjects.Image;
+
+  private offMask?: Phaser.GameObjects.Graphics;
 
   private build(): void {
     const { theme } = this.level;
@@ -145,6 +163,7 @@ export class RoomView {
   private warm?: Phaser.GameObjects.Graphics;
 
   destroy(): void {
+    this.offMask?.destroy();
     this.base.destroy(true);
   }
 }

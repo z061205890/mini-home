@@ -11,6 +11,7 @@ import { PetView } from '../entities/PetView.ts';
 import { RoomView } from '../entities/RoomView.ts';
 import { StagingTray } from '../entities/StagingTray.ts';
 import { getLevel } from '../levels/index.ts';
+import { ART_KEYS, roomArtFile } from '../systems/ArtManifest.ts';
 import { HintBudget, pickHintTarget } from '../systems/HintSystem.ts';
 import { evaluate } from '../systems/Scoring.ts';
 import { TutorialRunner } from '../systems/TutorialRunner.ts';
@@ -135,6 +136,34 @@ export class GameScene extends Phaser.Scene {
 
     this.input.once('pointerdown', () => audio.unlock());
     if (this.runtime.hintsUsed > 0) this.hud.setHints(this.budget.remaining);
+
+    this.loadRoomArt();
+  }
+
+  /**
+   * 房间背景懒加载：先让房间用占位图立即可玩，
+   * 图片到位后再盖上正式背景。加载失败保持占位，绝不阻塞启动。
+   */
+  private loadRoomArt(): void {
+    const key = ART_KEYS.room(this.level.id);
+    if (this.textures.exists(key)) {
+      this.room.refreshOfficialBackground();
+      return;
+    }
+    const file = roomArtFile(this, this.level.id);
+    if (!file) return;
+
+    const onError = (failed: Phaser.Loader.File) => {
+      if (failed?.key !== key) return;
+      console.warn('[MiniHome] 房间背景加载失败，保持调试占位：', key, file);
+    };
+    this.load.on(Phaser.Loader.Events.FILE_LOAD_ERROR, onError);
+    this.load.once(Phaser.Loader.Events.COMPLETE, () => {
+      this.load.off(Phaser.Loader.Events.FILE_LOAD_ERROR, onError);
+      if (this.textures.exists(key)) this.room.refreshOfficialBackground();
+    });
+    this.load.image(key, `assets/${file}`);
+    this.load.start();
   }
 
   // ---------- 构建 ----------
@@ -810,6 +839,15 @@ export class GameScene extends Phaser.Scene {
     this.pauseLayer?.destroy(true);
     this.tutorialLayer?.destroy(true);
     this.clearHintFx();
+    this.releaseStaleRoomArt();
+  }
+
+  /** 只保留当前关的房间背景纹理，其余释放（每张 1360×1464 约 8MB 显存） */
+  private releaseStaleRoomArt(): void {
+    const keep = ART_KEYS.room(this.level.id);
+    for (const key of this.textures.getTextureKeys()) {
+      if (key.startsWith('room_') && key !== keep) this.textures.remove(key);
+    }
   }
 
   // ---------- 结算 ----------

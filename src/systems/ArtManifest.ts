@@ -11,6 +11,8 @@ export interface ArtEntry {
   file: string;
   frameWidth?: number;
   frameHeight?: number;
+  /** 懒加载：启动时不排队，由使用方按需加载（房间背景走这条路，省内存） */
+  lazy?: boolean;
 }
 
 export interface ArtManifest {
@@ -33,6 +35,7 @@ export function queueArt(scene: Phaser.Scene, manifestKey = 'art-manifest'): num
   if (!data) return 0;
   let queued = 0;
   for (const e of data.images ?? []) {
+    if (e?.lazy) continue;
     if (!e?.key || !e?.file || scene.textures.exists(e.key)) continue;
     scene.load.image(e.key, `assets/${e.file.replace(/^\/+/, '')}`);
     queued += 1;
@@ -54,4 +57,16 @@ export function queueArt(scene: Phaser.Scene, manifestKey = 'art-manifest'): num
 export function artTexture(scene: Phaser.Scene, key: string): string | null {
   if (!key) return null;
   return scene.textures.exists(key) ? key : null;
+}
+
+/** 从清单里查某个 key 的文件路径（相对 public/assets/） */
+export function artFile(scene: Phaser.Scene, key: string, manifestKey = 'art-manifest'): string | null {
+  const data = scene.cache.json.get(manifestKey) as ArtManifest | undefined;
+  const hit = data?.images?.find((e) => e?.key === key);
+  return hit?.file ? hit.file.replace(/^\/+/, '') : null;
+}
+
+/** 房间背景的文件路径，例如 art/room_01.jpg */
+export function roomArtFile(scene: Phaser.Scene, levelId: string): string | null {
+  return artFile(scene, ART_KEYS.room(levelId));
 }
