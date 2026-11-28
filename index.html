@@ -9,6 +9,10 @@
     <meta name="theme-color" content="#fdf6ec" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23f3d9e4'/%3E%3Ccircle cx='24' cy='28' r='4' fill='%234b4b55'/%3E%3Ccircle cx='40' cy='28' r='4' fill='%234b4b55'/%3E%3Cpath d='M24 40q8 7 16 0' stroke='%234b4b55' stroke-width='3' fill='none' stroke-linecap='round'/%3E%3C/svg%3E"
+    />
     <title>迷你小窝 · Mini Home</title>
     <style>
       html,
@@ -21,13 +25,19 @@
         -webkit-tap-highlight-color: transparent;
         overscroll-behavior: none;
       }
-      #app {
+      body {
+        background: radial-gradient(circle at 50% 30%, #fdf7ee 0%, #f3e4d2 100%);
+        font-family: "Microsoft YaHei", "PingFang SC", sans-serif;
+      }
+      /* 游戏容器：canvas 挂在这里，必须是可点击的最上层 */
+      #game {
         position: fixed;
         inset: 0;
         display: flex;
         align-items: center;
         justify-content: center;
-        background: radial-gradient(circle at 50% 30%, #fdf7ee 0%, #f3e4d2 100%);
+        padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+        box-sizing: border-box;
       }
       canvas {
         display: block;
@@ -47,13 +57,101 @@
         font: 16px/1.6 "Microsoft YaHei", "PingFang SC", sans-serif;
         color: #8a7666;
         pointer-events: none;
+        text-align: center;
+        padding: 24px;
+      }
+      #boot-hint .card {
+        max-width: 320px;
+        padding: 22px 24px;
+        border-radius: 20px;
+        background: rgba(255, 251, 245, 0.94);
+        box-shadow: 0 10px 30px rgba(120, 96, 72, 0.15);
+      }
+      #boot-hint .sub {
+        margin: 8px 0 16px;
+        font-size: 13px;
+        color: #a08a76;
+      }
+      #boot-retry {
+        pointer-events: auto;
+        border: 0;
+        border-radius: 999px;
+        padding: 10px 26px;
+        font-size: 15px;
+        color: #6b5544;
+        background: #f6d9e2;
+        box-shadow: 0 4px 0 #e7c2cf;
+        cursor: pointer;
+      }
+      #boot-retry:active {
+        transform: translateY(2px);
+        box-shadow: 0 2px 0 #e7c2cf;
       }
     </style>
   </head>
   <body>
-    <div id="app">
-      <div id="boot-hint">小窝正在布置中…</div>
+    <div id="game"></div>
+    <div id="boot-hint">
+      <div id="boot-loading">小窝正在布置中…</div>
+      <div class="card" id="boot-error" hidden>
+        <div>小窝没能加载出来</div>
+        <p class="sub">可能是网络不稳定，检查一下再重试。</p>
+        <button id="boot-retry" type="button">重新加载</button>
+      </div>
     </div>
+    <script>
+      (function () {
+        var hint = document.getElementById('boot-hint');
+        var loading = document.getElementById('boot-loading');
+        var error = document.getElementById('boot-error');
+        var retry = document.getElementById('boot-retry');
+        var failed = false;
+
+        function gameReady() {
+          return !!(window.__MINIHOME__ && window.__MINIHOME__.game);
+        }
+
+        function showError() {
+          if (failed || gameReady()) return;
+          failed = true;
+          if (!hint || !document.body.contains(hint)) {
+            hint = document.createElement('div');
+            hint.id = 'boot-hint';
+            hint.style.position = 'fixed';
+            hint.style.inset = '0';
+            hint.style.display = 'flex';
+            hint.style.alignItems = 'center';
+            hint.style.justifyContent = 'center';
+            document.body.appendChild(hint);
+          }
+          if (loading) loading.hidden = true;
+          if (error) error.hidden = false;
+        }
+
+        if (retry) {
+          retry.addEventListener('click', function () {
+            retry.disabled = true;
+            location.reload();
+          });
+        }
+
+        window.addEventListener(
+          'error',
+          function () {
+            setTimeout(function () {
+              if (!gameReady()) showError();
+            }, 300);
+          },
+          true,
+        );
+        window.addEventListener('unhandledrejection', function () {
+          setTimeout(function () {
+            if (!gameReady()) showError();
+          }, 300);
+        });
+        setTimeout(showError, 12000);
+      })();
+    </script>
     <script type="module" src="/src/main.ts"></script>
   </body>
 </html>
