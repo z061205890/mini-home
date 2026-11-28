@@ -1,4 +1,4 @@
-# 《迷你小窝》V1.0 项目状态
+# 《迷你小窝》V1.1 项目状态
 
 更新时间：2026-11-29
 项目路径：`C:\Users\79122\Documents\默认项目\MENG-Studio-MiniHome`
@@ -7,7 +7,7 @@
 公网试玩：https://z061205890.github.io/mini-home/
 公网仓库：https://github.com/z061205890/mini-home
 
-> 一句话结论：**玩法框架、10 关逻辑、存档、提示、相册、结算全部跑通并通过实测；正式美术尚未接入，当前为明确标注的调试占位版本。**
+> 一句话结论：**玩法框架、10 关逻辑、存档、提示、相册、结算全部跑通并通过实测；暂存区已升级为可滑动的动态托盘；启动流程带超时诊断与错误提示；正式美术尚未接入，当前为明确标注的调试占位版本。**
 
 ---
 
@@ -21,6 +21,8 @@
 | 曾小咪提示系统 | ✅ 完成 | 每关 3 次、成功才扣、立即持久化、重开整关才恢复 |
 | 存档 | ✅ 完成 | 版本号 + 校验和、损坏回退、跨关寄存、刷新恢复 |
 | 纪念相册 | ✅ 完成（占位画面） | 保存真实玩家布局截图（680×732 JPEG），可查看/删除 |
+| 暂存区 | ✅ V1.1 升级 | 动态横向托盘，连续取件不重叠，可滑动、可回弹、状态入档 |
+| 启动健壮性 | ✅ V1.1 升级 | 9 秒看门狗、脚本失败分类提示、诊断面板、Canvas 回退 |
 | 正式美术 | ⏳ 未接入 | 三张概念图仅作参考；接入机制已就绪，见 `docs/ART_REQUEST.md` |
 | 手机真机 | ⚠️ 未验收 | 触控/CSS 已加固，模拟与桌面验证通过，真机未测 |
 
@@ -43,8 +45,8 @@
 
 ### 3.1 静态检查
 - `npx tsc --noEmit`：通过，无输出。
-- `npm run build`：通过，`dist/` 产出 index 1.73 kB / index.js 111.37 kB / phaser 1208 kB。
-- `node --experimental-strip-types src/tests/run-tests.ts`：**104 项全部通过**（关卡配置、星级逐级、关卡校验器、提示系统、教程流程、存档、曾小咪状态机）。
+- `npm run build`：通过，`dist/` 产出 index.html 15.14 kB / index.js 122.03 kB / phaser 1208.43 kB。
+- `node --experimental-strip-types src/tests/run-tests.ts`：**126 项全部通过**（原 104 项 + 新增 22 项托盘排版测试）。
 - `npm run validate:levels`：10 关 **0 错误 0 警告**（含带物品尺寸的房间边界检查、宠物安全区遮挡检查、落点间距检查）。
 
 ### 3.2 真实交互通关（浏览器内派发真实 MouseEvent，非直接调用内部函数）
@@ -91,15 +93,15 @@
 
 - **真机触控**：未在真实 iOS/Android 设备验证；触摸取消、横竖屏切换只有代码层与 `pointercancel` 模拟证据。
 - **正式美术**：0 张独立素材接入，画面为占位。
-- **长时间挂机内存**：未做 30 分钟以上的 soak test。
+- **长时间挂机内存**：30 分钟 soak test 采样已启动（每 15 秒记录堆、纹理、子对象、补间、帧率），**结论待采样跑完后补充**；短期 30 次切关抽查无纹理/子对象持续增长。
 - **音频**：程序化音效可播（WebAudio），实际听感未逐项验收；背景音乐留空。
 - **多浏览器**：仅 Chromium 内核验证，Safari/Firefox 未测。
 
 ## 6. 已知体验问题（不阻塞交付）
 
-- 暂存区只有 3 个槽位，一次连续取出 4 件以上会重叠显示（功能不受影响，可拖走）。
 - 房间固定家具、物品均为占位色块，视觉不代表最终品质。
 - 提示第三档「轨迹演示」动画较简单。
+- 横屏时游戏按 FIT 等比缩小并居中，另给了「请把手机竖过来」提示层。
 
 ## 7. 运行与验证命令
 
@@ -107,7 +109,7 @@
 npm.cmd install          # 依赖（首次）
 npm.cmd run dev          # 开发服 5188
 npm.cmd run build        # 类型检查 + 生产构建
-npm.cmd run test         # 104 项逻辑单测
+npm.cmd run test         # 126 项逻辑单测
 npm.cmd run validate:levels
 ```
 
@@ -133,3 +135,30 @@ npm.cmd run validate:levels
 - 更新线上版本：本地 `npm.cmd run build` → 把 `dist/` 推到 `gh-pages` 分支（推送后 GitHub 自动重建站点）。
 - 未配置 Actions 工作流：当前 git 凭据的 token 无 `workflow` 权限，无法推送 `.github/workflows/*`。如需 CI 全自动，需要重新授权带 `workflow` 的 token。
 - 私密素材（`public/assets/original/concept/*.png` 三张用户原始概念稿）**未上传**到公开仓库与产物。
+
+## 10. V1.1 变更记录
+
+### 阶段11：启动健壮性（提交 `f07dbc7`）
+- `index.html` 重写启动看门狗：`__BOOT_TRACE__` 启动轨迹、module/webgl/storage 探针、9 秒超时、脚本加载失败即时提示。
+- 错误分类文案：脚本未下载 / 浏览器过旧 / 无 WebGL / 无 ES Module / 加载超时 / JS 异常。
+- 诊断面板显示 UA、脚本地址、canvas、活动场景与轨迹，支持复制；提供「重新加载」按钮。
+- `main.ts`：`Phaser.AUTO` 失败自动回退 `Phaser.CANVAS`；版本号 1.1.0。
+- `BootScene`：改为隐藏而非删除启动遮罩；美术清单加载失败也继续启动。
+- `vite.config.ts`：构建目标 `es2020` → `es2017`。
+- `scripts/strip-private.mjs`：构建后删除概念原图等私密产物。
+
+### 阶段12：可滑动暂存托盘（提交 `79c6cc5`）
+- 新增 `src/entities/StagingTray.ts`：动态横向托盘，物品等比缩放、超宽可滑动、惯性回弹、新物品自动滚入可见区。
+- 新增 `src/entities/trayLayout.ts`：把排版算法抽成纯函数，可在 Node 里单测。
+- `DragManager`：新增方向判定（横向滑动 vs 拖拽物品）、待定会话、托盘滚动接管。
+- 修复：被遮罩裁掉但仍参与命中的托盘物品会吃掉纸箱点击 → 按可见性开关 `input.enabled`。
+- 存档新增 `tray: { order, scroll }`，刷新后顺序与滚动位置完整恢复。
+- 新增 22 项托盘排版单测（空托盘、居中、等比缩放、不重叠、自动滚入、命中判定）。
+- 横屏提示层：`(orientation: landscape) and (max-height: 520px)` 时显示「请把手机竖过来」。
+
+### 美术参考包
+- 桌面交付：`C:\Users\79122\Desktop\MiniHome_ArtReference.zip`（46 个文件，含标注图、10 关运行截图、空房间图、UI 尺寸、坐标 CSV、原始概念图）。
+
+### 部署
+- `main`：`79c6cc5`；`gh-pages`：`5c96321`（产物 5 个文件，无私密素材）。
+- 线上实测：`assets/index-CkNhrw7W.js` 加载正常、进入 Home、第 1 关连点纸箱 5 次入托无重叠、控制台 0 error。
