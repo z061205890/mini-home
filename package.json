@@ -8,7 +8,9 @@
     "dev": "vite --port 5188 --strictPort",
     "build": "tsc --noEmit && vite build",
     "typecheck": "tsc --noEmit",
-    "validate": "node --experimental-strip-types scripts/validate-levels.ts",
+    "test": "node --experimental-strip-types src/tests/run-tests.ts",
+    "validate": "node --experimental-strip-types src/tests/validate-levels.ts",
+    "validate:levels": "node --experimental-strip-types src/tests/validate-levels.ts",
     "preview": "vite preview --port 5189 --strictPort"
   },
   "dependencies": {
