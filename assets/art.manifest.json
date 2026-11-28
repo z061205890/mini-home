@@ -1,6 +1,17 @@
 {
-  "version": 1,
-  "note": "正式美术清单。ChatGPT 出图后把文件放进 public/assets/art/，再在这里登记 key 与文件路径，游戏会自动替换对应调试占位；未登记的项目继续使用占位。key 约定：房间 room_<关卡id>，物品 item_<物品id>，曾小咪 pet_idle / pet_blink / pet_happy / pet_confused / pet_lick / pet_cuddle / pet_sleep / pet_celebrate。",
-  "images": [],
+  "version": 2,
+  "note": "正式美术清单。文件放在 public/assets/art/，在这里登记 key 与路径，游戏会自动替换对应调试占位；未登记的项目继续使用占位。key 约定：房间 room_<关卡id>，物品 item_<物品id>，曾小咪 pet_<状态>，界面 ui_<名称>。房间背景标 lazy:true，进关时按需加载并在离开后释放（每张约 8MB 显存），启动时不预载。",
+  "images": [
+    { "key": "room_01", "file": "art/room_01.jpg", "lazy": true },
+    { "key": "room_02", "file": "art/room_02.jpg", "lazy": true },
+    { "key": "room_03", "file": "art/room_03.jpg", "lazy": true },
+    { "key": "room_04", "file": "art/room_04.jpg", "lazy": true },
+    { "key": "room_05", "file": "art/room_05.jpg", "lazy": true },
+    { "key": "room_06", "file": "art/room_06.jpg", "lazy": true },
+    { "key": "room_07", "file": "art/room_07.jpg", "lazy": true },
+    { "key": "room_08", "file": "art/room_08.jpg", "lazy": true },
+    { "key": "room_09", "file": "art/room_09.jpg", "lazy": true },
+    { "key": "room_10", "file": "art/room_10.jpg", "lazy": true }
+  ],
   "spritesheets": []
 }
