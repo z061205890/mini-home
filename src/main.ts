@@ -10,7 +10,7 @@ import { LevelSelectScene } from './scenes/LevelSelectScene.ts';
 import { ResultScene } from './scenes/ResultScene.ts';
 import { SettingsScene } from './scenes/SettingsScene.ts';
 
-const VERSION = '1.2.0';
+const VERSION = '2.0.0';
 
 const baseConfig: Phaser.Types.Core.GameConfig = {
   type: Phaser.AUTO,

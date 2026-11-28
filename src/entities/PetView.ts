@@ -29,6 +29,8 @@ export interface PetViewOptions {
   chatter: boolean;
   onSpeak?: (text: string) => void;
   onPet?: () => void;
+  /** 首页等场景不需要「曾小咪」名牌与情绪小字 */
+  hideLabel?: boolean;
 }
 
 /**
@@ -86,7 +88,8 @@ export class PetView extends Phaser.GameObjects.Container {
         fontStyle: 'bold',
       })
       .setOrigin(0.5)
-      .setStroke('#ffffff', this.usingOfficialArt ? 4 : 0);
+      .setStroke('#ffffff', this.usingOfficialArt ? 4 : 0)
+      .setVisible(!opts.hideLabel);
     this.add(name);
 
     if (!this.usingOfficialArt) {
@@ -216,7 +219,7 @@ export class PetView extends Phaser.GameObjects.Container {
 
     // 曾小咪站在房间右下角，气泡必须夹在屏幕内，否则会被裁掉
     const bx = Math.min(Math.max(this.x, w / 2 + 10), GAME_WIDTH - w / 2 - 10);
-    const bubble = scene.add.container(bx, this.y - 140, [g]);
+    const bubble = scene.add.container(bx, this.y - 166, [g]);
     if (faceKey) {
       const face = scene.add
         .image(-w / 2 + padX + faceSize / 2, 0, faceKey)
@@ -226,7 +229,7 @@ export class PetView extends Phaser.GameObjects.Container {
     }
     bubble.add(label);
     bubble.setDepth(6000).setAlpha(0);
-    scene.tweens.add({ targets: bubble, alpha: 1, y: this.y - 148, duration: 180 });
+    scene.tweens.add({ targets: bubble, alpha: 1, y: this.y - 174, duration: 180 });
     this.bubble = bubble;
     this.bubbleTimer?.remove();
     this.bubbleTimer = scene.time.delayedCall(3200, () => this.hideBubble());

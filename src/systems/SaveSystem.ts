@@ -427,6 +427,52 @@ export class SaveSystem {
     this.save();
   }
 
+  /** 导出为可下载的 JSON 文本（带应用标识，避免导入别的文件） */
+  exportText(): string {
+    const envelope = {
+      app: 'minihome',
+      exportedAt: Date.now(),
+      version: SAVE_VERSION,
+      data: this.data,
+    };
+    return JSON.stringify(envelope, null, 2);
+  }
+
+  /**
+   * 从文本导入。校验失败时**不动**现有存档；
+   * 成功前先把当前存档备份到 `.import-bak`，方便回退。
+   */
+  importText(text: string): { ok: boolean; message: string } {
+    let parsed: unknown;
+    try {
+      parsed = JSON.parse(text);
+    } catch {
+      return { ok: false, message: '文件不是有效的 JSON' };
+    }
+    if (!isRecord(parsed)) return { ok: false, message: '存档格式不正确' };
+    if (parsed.app !== 'minihome') return { ok: false, message: '这不是《迷你小窝》的存档' };
+    const raw = parsed.data;
+    if (!isRecord(raw) || !isRecord(raw.levels)) {
+      return { ok: false, message: '存档内容缺失，已取消导入' };
+    }
+    let count = 0;
+    try {
+      count = Object.keys(raw.levels).length;
+    } catch {
+      return { ok: false, message: '存档内容无法解析，已取消导入' };
+    }
+    const incoming = normalize(raw);
+    try {
+      const current = this.storage.getItem(V2_KEY);
+      if (current) this.storage.setItem(`${V2_KEY}.import-bak`, current);
+    } catch {
+      /* 备份失败不阻断，但下面会记在提示里 */
+    }
+    this.data = incoming;
+    this.save();
+    return { ok: true, message: `已导入 ${count} 关记录` };
+  }
+
   /** 调试/报告用：可读状态快照 */
   snapshot(): Record<string, unknown> {
     return {

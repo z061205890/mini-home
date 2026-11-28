@@ -124,8 +124,30 @@ export class SettingsScene extends Phaser.Scene {
     });
 
     new UIButton(this, {
-      x: 360,
+      x: 190,
       y: 760,
+      width: 286,
+      height: 62,
+      label: '导出存档',
+      color: C.taro,
+      fontSize: 19,
+      onClick: () => this.exportSave(),
+    });
+
+    new UIButton(this, {
+      x: 530,
+      y: 760,
+      width: 286,
+      height: 62,
+      label: '导入存档',
+      color: C.taro,
+      fontSize: 19,
+      onClick: () => this.importSave(),
+    });
+
+    new UIButton(this, {
+      x: 360,
+      y: 846,
       width: 380,
       height: 76,
       label: '重置全部进度',
@@ -136,7 +158,7 @@ export class SettingsScene extends Phaser.Scene {
     });
 
     this.add
-      .text(360, 830, '会同时清空星级、解锁状态与纪念相册照片', {
+      .text(360, 906, '会同时清空星级、解锁状态与纪念相册照片', {
         fontFamily: FONT_FAMILY,
         fontSize: '13px',
         color: `#${C.inkSoft.toString(16)}`,
@@ -144,9 +166,9 @@ export class SettingsScene extends Phaser.Scene {
       .setOrigin(0.5)
       .setAlpha(0.8);
 
-    roundedPanel(this, 40, 880, 640, 150, C.paper, 22);
+    roundedPanel(this, 40, 930, 640, 150, C.paper, 22);
     this.add
-      .text(70, 906, '关于', {
+      .text(70, 956, '关于', {
         fontFamily: FONT_FAMILY,
         fontSize: '18px',
         color: `#${C.ink.toString(16)}`,
@@ -156,8 +178,8 @@ export class SettingsScene extends Phaser.Scene {
     this.add
       .text(
         70,
-        942,
-        '《迷你小窝》V1.0 · MENG Studio\n美术：ChatGPT 负责正式资源；当前为调试占位版本\n逻辑与工程：OpenCode / 曾婉婉',
+        992,
+        '《迷你小窝》V2.0 · MENG Studio\n曾小咪的温馨之家 · 十间小屋\n美术：ChatGPT　工程：OpenCode',
         {
           fontFamily: FONT_FAMILY,
           fontSize: '14px',
@@ -169,7 +191,7 @@ export class SettingsScene extends Phaser.Scene {
 
     new UIButton(this, {
       x: 360,
-      y: 1140,
+      y: 1150,
       width: 320,
       height: 78,
       label: this.overlay ? '返回游戏' : '返回首页',
@@ -187,6 +209,55 @@ export class SettingsScene extends Phaser.Scene {
       })
       .setOrigin(0.5)
       .setAlpha(0.7);
+  }
+
+  private exportSave(): void {
+    audio.sfx('tap');
+    try {
+      const text = save.exportText();
+      const blob = new Blob([text], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `minihome-save-${new Date().toISOString().slice(0, 10)}.json`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      this.time.delayedCall(2000, () => URL.revokeObjectURL(url));
+      toast(this, '存档已导出，请保存好这个文件', 720, 2400);
+    } catch {
+      toast(this, '导出失败，浏览器可能不支持下载', 720, 2400);
+    }
+  }
+
+  private importSave(): void {
+    audio.sfx('tap');
+    try {
+      const input = document.createElement('input');
+      input.type = 'file';
+      input.accept = 'application/json,.json';
+      input.onchange = () => {
+        const file = input.files?.[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          const result = save.importText(String(reader.result ?? ''));
+          toast(this, result.message, 720, 2800);
+          if (result.ok) {
+            audio.sfx('unlock');
+            this.time.delayedCall(1000, () => {
+              this.scene.stop();
+              this.scene.start('Home');
+            });
+          }
+        };
+        reader.onerror = () => toast(this, '读取文件失败', 720, 2200);
+        reader.readAsText(file);
+      };
+      input.click();
+    } catch {
+      toast(this, '导入失败，请换一个文件再试', 720, 2400);
+    }
   }
 
   private async resetAll(): Promise<void> {

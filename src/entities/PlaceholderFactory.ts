@@ -84,9 +84,9 @@ export function ensureItemTexture(scene: Phaser.Scene, def: ItemDef): string {
     g.strokeRoundedRect(pad + 4, pad + 4, w - 8, h - 8, Math.max(2, radius - 4));
   }
 
-  // 斜纹：明确「这是占位色块」
-  g.lineStyle(1.5, C.white, 0.35);
-  const step = 14;
+  // 斜纹：明确「这是占位色块」，保持很淡，避免盖住房间原画
+  g.lineStyle(1.2, C.white, 0.18);
+  const step = 22;
   for (let sx = pad - h; sx < pad + w; sx += step) {
     g.beginPath();
     const x1 = Math.max(pad, sx);
