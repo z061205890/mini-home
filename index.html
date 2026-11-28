@@ -72,6 +72,40 @@
         font-size: 13px;
         color: #a08a76;
       }
+      #boot-hint .card {
+        pointer-events: auto;
+      }
+      #boot-diag {
+        margin: 14px 0 0;
+        max-height: 168px;
+        overflow: auto;
+        padding: 10px 12px;
+        border-radius: 12px;
+        background: #f6efe6;
+        color: #7a6553;
+        font: 11px/1.5 ui-monospace, Consolas, monospace;
+        text-align: left;
+        white-space: pre-wrap;
+        word-break: break-all;
+        -webkit-user-select: text;
+        user-select: text;
+      }
+      #boot-actions {
+        display: flex;
+        gap: 8px;
+        justify-content: center;
+        flex-wrap: wrap;
+        margin-top: 12px;
+      }
+      #boot-copy {
+        border: 0;
+        border-radius: 999px;
+        padding: 10px 18px;
+        font-size: 13px;
+        color: #6b5544;
+        background: #f1e6d8;
+        cursor: pointer;
+      }
       #boot-retry {
         pointer-events: auto;
         border: 0;
@@ -88,47 +122,187 @@
         box-shadow: 0 2px 0 #e7c2cf;
       }
     </style>
-    <script type="module" crossorigin src="./assets/index-D1RSxrvB.js"></script>
-    <link rel="modulepreload" crossorigin href="./assets/phaser-DXXWZowi.js">
+    <script type="module" crossorigin src="./assets/index-DcdXk0iY.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/phaser-vcK5sLBA.js">
   </head>
   <body>
     <div id="game"></div>
     <div id="boot-hint">
       <div id="boot-loading">小窝正在布置中…</div>
       <div class="card" id="boot-error" hidden>
-        <div>小窝没能加载出来</div>
-        <p class="sub">可能是网络不稳定，检查一下再重试。</p>
-        <button id="boot-retry" type="button">重新加载</button>
+        <div id="boot-error-title">小窝没能加载出来</div>
+        <p class="sub" id="boot-error-sub">可能是网络不稳定，检查一下再重试。</p>
+        <div id="boot-actions">
+          <button id="boot-retry" type="button">重新加载</button>
+          <button id="boot-copy" type="button">复制诊断信息</button>
+        </div>
+        <pre id="boot-diag" hidden></pre>
       </div>
     </div>
+    <noscript>
+      <div style="position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; font: 16px/1.6 'Microsoft YaHei', sans-serif; color: #8a7666; padding: 24px; text-align: center">
+        需要开启 JavaScript 才能玩《迷你小窝》。
+      </div>
+    </noscript>
     <script>
       (function () {
+        var trace = [];
+        window.__BOOT_TRACE__ = trace;
+        function mark(msg) {
+          var t = new Date();
+          var stamp =
+            ('0' + t.getHours()).slice(-2) +
+            ':' +
+            ('0' + t.getMinutes()).slice(-2) +
+            ':' +
+            ('0' + t.getSeconds()).slice(-2) +
+            '.' +
+            ('00' + t.getMilliseconds()).slice(-3);
+          trace.push(stamp + ' ' + msg);
+          if (trace.length > 60) trace.shift();
+        }
+        mark('html-boot-script');
+
         var hint = document.getElementById('boot-hint');
         var loading = document.getElementById('boot-loading');
-        var error = document.getElementById('boot-error');
+        var errorBox = document.getElementById('boot-error');
+        var title = document.getElementById('boot-error-title');
+        var sub = document.getElementById('boot-error-sub');
+        var diag = document.getElementById('boot-diag');
         var retry = document.getElementById('boot-retry');
+        var copyBtn = document.getElementById('boot-copy');
         var failed = false;
+        var reasonText = '';
+
+        var support = {
+          module: 'noModule' in HTMLScriptElement.prototype,
+          webgl: (function () {
+            try {
+              var c = document.createElement('canvas');
+              return !!(
+                window.WebGLRenderingContext &&
+                (c.getContext('webgl') || c.getContext('experimental-webgl'))
+              );
+            } catch (e) {
+              return false;
+            }
+          })(),
+          storage: (function () {
+            try {
+              localStorage.setItem('__mh_probe__', '1');
+              localStorage.removeItem('__mh_probe__');
+              return true;
+            } catch (e) {
+              return false;
+            }
+          })(),
+        };
+        mark('support module=' + support.module + ' webgl=' + support.webgl + ' storage=' + support.storage);
 
         function gameReady() {
-          return !!(window.__MINIHOME__ && window.__MINIHOME__.game);
+          try {
+            var g = window.__MINIHOME__ && window.__MINIHOME__.game;
+            if (!g || !g.canvas) return false;
+            return !!(g.scene && g.scene.getScenes(true).length > 0);
+          } catch (e) {
+            return false;
+          }
         }
 
-        function showError() {
+        function moduleSrc() {
+          var list = document.querySelectorAll('script[type="module"]');
+          return list.length ? list[0].getAttribute('src') || '(inline)' : '(none)';
+        }
+
+        function sceneInfo() {
+          try {
+            var g = window.__MINIHOME__ && window.__MINIHOME__.game;
+            if (!g || !g.scene) return '无';
+            return (
+              g.scene.getScenes(true).map(function (s) { return s.scene.key; }).join(',') || '无活动场景'
+            );
+          } catch (e) {
+            return '读取失败';
+          }
+        }
+
+        function canvasInfo() {
+          try {
+            var c = document.querySelector('#game canvas');
+            if (!c) return '无 canvas';
+            return c.width + 'x' + c.height + ' / CSS ' + Math.round(c.clientWidth) + 'x' + Math.round(c.clientHeight);
+          } catch (e) {
+            return '读取失败';
+          }
+        }
+
+        function buildDiag() {
+          var lines = [];
+          lines.push('原因: ' + (reasonText || 'unknown'));
+          lines.push('地址: ' + location.href);
+          lines.push('UA: ' + navigator.userAgent);
+          lines.push('module: ' + support.module + '  webgl: ' + support.webgl + '  storage: ' + support.storage);
+          lines.push('脚本: ' + moduleSrc());
+          lines.push('canvas: ' + canvasInfo());
+          lines.push('场景: ' + sceneInfo());
+          lines.push('游戏对象: ' + (window.__MINIHOME__ ? '已创建' : '未创建'));
+          if (window.__MINIHOME_ERROR__) lines.push('JS 错误: ' + window.__MINIHOME_ERROR__);
+          lines.push('--- 启动轨迹 ---');
+          return lines.join('\n') + '\n' + trace.join('\n');
+        }
+
+        function ensureHint() {
+          if (hint && document.body.contains(hint)) return true;
+          hint = document.createElement('div');
+          hint.id = 'boot-hint';
+          hint.style.cssText =
+            'position:fixed;inset:0;display:flex;align-items:center;justify-content:center;padding:24px;text-align:center;background:#f6ead9;z-index:10';
+          hint.innerHTML =
+            '<div class="card" style="max-width:340px;padding:22px 24px;border-radius:20px;background:#fffbf5;box-shadow:0 10px 30px rgba(120,96,72,.15)">' +
+            '<div>小窝没能加载出来</div><p style="margin:8px 0 16px;font-size:13px;color:#a08a76">刷新页面试试。</p>' +
+            '<button type="button" onclick="location.reload()" style="border:0;border-radius:999px;padding:10px 26px;font-size:15px;color:#6b5544;background:#f6d9e2">重新加载</button></div>';
+          document.body.appendChild(hint);
+          return false;
+        }
+
+        function showError(reason, detail) {
           if (failed || gameReady()) return;
           failed = true;
-          if (!hint || !document.body.contains(hint)) {
-            hint = document.createElement('div');
-            hint.id = 'boot-hint';
-            hint.style.position = 'fixed';
-            hint.style.inset = '0';
-            hint.style.display = 'flex';
-            hint.style.alignItems = 'center';
-            hint.style.justifyContent = 'center';
-            document.body.appendChild(hint);
-          }
+          reasonText = reason + (detail ? ' · ' + detail : '');
+          mark('show-error ' + reasonText);
+          var reusable = ensureHint();
+          if (!reusable) return;
+          hint.hidden = false;
+          hint.style.display = 'flex';
+          hint.style.opacity = '1';
           if (loading) loading.hidden = true;
-          if (error) error.hidden = false;
+          if (errorBox) errorBox.hidden = false;
+
+          var titles = {
+            'script-load': '游戏脚本没有下载成功',
+            'old-browser': '浏览器版本太旧',
+            'no-webgl': '浏览器不支持 WebGL',
+            'no-module': '浏览器不支持模块脚本',
+            'timeout': '加载超时，小窝卡住了',
+            'js-error': '启动时发生脚本错误',
+          };
+          var subs = {
+            'script-load': '网络可能拦截了游戏文件（常见于访问境外站点）。换个网络或稍后重试。',
+            'old-browser': '请更新浏览器，或用手机自带浏览器 / Chrome / Safari 打开。',
+            'no-webgl': '已尝试切换绘图模式；若仍失败，请换一个浏览器打开。',
+            'no-module': '请更新浏览器后再试。',
+            'timeout': '可能是网络慢或文件被拦截。点重新加载，还不行就复制诊断信息发给开发者。',
+            'js-error': '启动脚本报错，请复制诊断信息发给开发者。',
+          };
+          if (title) title.textContent = titles[reason] || titles.timeout;
+          if (sub) sub.textContent = subs[reason] || subs.timeout;
+          if (diag) {
+            diag.hidden = false;
+            diag.textContent = buildDiag();
+          }
         }
+
+        window.__BOOT_FAIL__ = showError;
 
         if (retry) {
           retry.addEventListener('click', function () {
@@ -137,21 +311,70 @@
           });
         }
 
+        if (copyBtn) {
+          copyBtn.addEventListener('click', function () {
+            var text = buildDiag();
+            function done() {
+              copyBtn.textContent = '已复制';
+              setTimeout(function () { copyBtn.textContent = '复制诊断信息'; }, 1600);
+            }
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+              navigator.clipboard.writeText(text).then(done, function () { fallback(); });
+            } else {
+              fallback();
+            }
+            function fallback() {
+              var ta = document.createElement('textarea');
+              ta.value = text;
+              ta.style.cssText = 'position:fixed;left:-9999px;top:0';
+              document.body.appendChild(ta);
+              ta.select();
+              try { document.execCommand('copy'); done(); } catch (e) { copyBtn.textContent = '复制失败，请手动选择'; }
+              document.body.removeChild(ta);
+            }
+          });
+        }
+
+        // 资源加载失败：模块脚本拿不到时立即提示，不等超时
         window.addEventListener(
           'error',
-          function () {
-            setTimeout(function () {
-              if (!gameReady()) showError();
-            }, 300);
+          function (e) {
+            var t = e.target;
+            if (t && t.tagName === 'SCRIPT') {
+              mark('script-load-error ' + (t.src || 'inline'));
+              showError('script-load', t.src || '');
+              return;
+            }
+            mark('runtime-error ' + (e.message || 'unknown'));
           },
           true,
         );
-        window.addEventListener('unhandledrejection', function () {
-          setTimeout(function () {
-            if (!gameReady()) showError();
-          }, 300);
+        window.addEventListener('unhandledrejection', function (e) {
+          mark('unhandled-rejection ' + ((e.reason && e.reason.message) || e.reason || ''));
         });
-        setTimeout(showError, 12000);
+
+        if (!support.module) {
+          mark('no-module-support');
+          showError('no-module');
+        } else if (!support.webgl) {
+          mark('no-webgl-support');
+          // 不直接判死：Phaser.AUTO 会尝试 Canvas 回退，等主脚本结果
+        }
+
+        setTimeout(function () {
+          if (gameReady()) {
+            mark('timeout-check: ready');
+            return;
+          }
+          if (!support.webgl) showError('no-webgl');
+          else if (support.module) showError('timeout');
+        }, 9000);
+      })();
+    </script>
+    <script nomodule>
+      (function () {
+        var f = window.__BOOT_FAIL__;
+        if (f) f('old-browser');
       })();
     </script>
   </body>
