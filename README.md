@@ -1,6 +1,8 @@
-# 迷你小窝 Mini Home · V1.0 逻辑测试版
+﻿# 迷你小窝 Mini Home · V1.0 逻辑测试版
 
-MENG Studio 出品的 Q 版收纳装修小游戏。Phaser 3 + TypeScript + Vite，竖屏 720×1280，可在手机浏览器直接玩。
+**在线试玩：https://z061205890.github.io/mini-home/**
+
+MENG Studio 出品的 Q 版收纳装修小游戏。Phaser 3 + TypeScript + Vite，竖屏 720×1280，手机浏览器可直接玩。
 
 > **当前版本状态：V1.0 逻辑测试版。**
 > 十关玩法、三星评分、提示系统、存档、纪念相册均已实现并通过实测；
@@ -25,7 +27,7 @@ npm run validate   # 10 关关卡配置校验
 
 ## 部署
 
-推送到 `main` 后由 GitHub Actions 自动构建并部署到 GitHub Pages（`base: './'`，无需改路径）。
+静态站点发布在 `gh-pages` 分支（`main` 存源码）。更新：`npm run build` 后把 `dist/` 推到 `gh-pages`，GitHub Pages 自动重建。
 
 ## 目录
 
