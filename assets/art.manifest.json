@@ -11,7 +11,14 @@
     { "key": "room_07", "file": "art/room_07.jpg", "lazy": true },
     { "key": "room_08", "file": "art/room_08.jpg", "lazy": true },
     { "key": "room_09", "file": "art/room_09.jpg", "lazy": true },
-    { "key": "room_10", "file": "art/room_10.jpg", "lazy": true }
+    { "key": "room_10", "file": "art/room_10.jpg", "lazy": true },
+    { "key": "pet_idle", "file": "art/pet/pet_idle.png" },
+    { "key": "pet_wait", "file": "art/pet/pet_wait.png" },
+    { "key": "pet_happy", "file": "art/pet/pet_happy.png" },
+    { "key": "pet_confused", "file": "art/pet/pet_confused.png" },
+    { "key": "pet_content", "file": "art/pet/pet_content.png" },
+    { "key": "pet_wink", "file": "art/pet/pet_wink.png" },
+    { "key": "pet_sleep", "file": "art/pet/pet_sleep.png" }
   ],
   "spritesheets": []
 }
