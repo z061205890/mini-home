@@ -15,7 +15,8 @@ export default defineConfig({
     host: '0.0.0.0'
   },
   build: {
-    target: 'es2020',
+    // 兼容部分内置浏览器 / 旧 WebView：避免可选链等新语法直接解析失败
+    target: 'es2017',
     assetsInlineLimit: 4096,
     chunkSizeWarningLimit: 2000,
     rollupOptions: {

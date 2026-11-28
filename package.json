@@ -6,7 +6,7 @@
   "description": "MENG Studio 迷你小窝 Mini Home V1.0 - Q版收纳装修 H5 游戏",
   "scripts": {
     "dev": "vite --port 5188 --strictPort",
-    "build": "tsc --noEmit && vite build",
+    "build": "tsc --noEmit && vite build && node scripts/strip-private.mjs",
     "typecheck": "tsc --noEmit",
     "test": "node --experimental-strip-types src/tests/run-tests.ts",
     "validate": "node --experimental-strip-types src/tests/validate-levels.ts",
