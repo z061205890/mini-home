@@ -1,9 +1,11 @@
 # 《迷你小窝》V1.0 项目状态
 
 更新时间：2026-11-29
-项目路径：`C:\Users\79122\Documents\默认项目\MENG-Studio-MiniHome-OpenCode`
+项目路径：`C:\Users\79122\Documents\默认项目\MENG-Studio-MiniHome`
 技术栈：Phaser 3.90 + TypeScript 5.9 + Vite 7.3.8（逻辑画布 720×1280，自适应缩放）
-本地试玩：`npm run dev` → http://localhost:5188
+本地试玩：`npm run dev` → http://localhost:5188 （`host: 0.0.0.0`，同 WiFi 手机用电脑局域网 IP 访问）
+公网试玩：https://z061205890.github.io/mini-home/
+公网仓库：https://github.com/z061205890/mini-home
 
 > 一句话结论：**玩法框架、10 关逻辑、存档、提示、相册、结算全部跑通并通过实测；正式美术尚未接入，当前为明确标注的调试占位版本。**
 
@@ -121,3 +123,13 @@ npm.cmd run validate:levels
 | `ui_<名称>` | UI 装饰（预留） |
 
 优先级与详细规格见 `docs/ART_REQUEST.md`。
+
+## 9. 公网部署（GitHub Pages）
+
+- 仓库：https://github.com/z061205890/mini-home （`main` = 源码，`gh-pages` = 构建产物）
+- 网址：https://z061205890.github.io/mini-home/
+- 构建 `base: './'`，产物放子路径 `/mini-home/` 下可直接运行，无需改配置。
+- 已实测（2026-11-29）：公网页面加载 200、进入第 1 关、取件、拖拽吸附成功、控制台 0 error。
+- 更新线上版本：本地 `npm.cmd run build` → 把 `dist/` 推到 `gh-pages` 分支（推送后 GitHub 自动重建站点）。
+- 未配置 Actions 工作流：当前 git 凭据的 token 无 `workflow` 权限，无法推送 `.github/workflows/*`。如需 CI 全自动，需要重新授权带 `workflow` 的 token。
+- 私密素材（`public/assets/original/concept/*.png` 三张用户原始概念稿）**未上传**到公开仓库与产物。

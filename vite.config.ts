@@ -6,7 +6,13 @@ export default defineConfig({
   server: {
     port: 5188,
     strictPort: true,
-    host: '127.0.0.1'
+    // 监听所有网卡：手机可通过 http://<局域网IP>:5188 访问试玩
+    host: '0.0.0.0'
+  },
+  preview: {
+    port: 5189,
+    strictPort: true,
+    host: '0.0.0.0'
   },
   build: {
     target: 'es2020',
