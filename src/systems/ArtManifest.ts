@@ -1,0 +1,57 @@
+import type Phaser from 'phaser';
+
+/**
+ * 正式美术清单（由 ChatGPT 出图，用户放入 public/assets/art/ 后在此登记）。
+ * 清单里有的 key 会替换掉对应的「调试占位」，没有的继续用占位，游戏照常可玩。
+ */
+export interface ArtEntry {
+  /** 游戏内贴图 key，必须与下面的 ART_KEYS 约定一致 */
+  key: string;
+  /** 相对 public/assets/ 的文件路径，例如 art/level01-room.png */
+  file: string;
+  frameWidth?: number;
+  frameHeight?: number;
+}
+
+export interface ArtManifest {
+  version?: number;
+  note?: string;
+  images?: ArtEntry[];
+  spritesheets?: ArtEntry[];
+}
+
+export const ART_KEYS = {
+  room: (levelId: string) => `room_${levelId}`,
+  item: (itemId: string) => `item_${itemId}`,
+  pet: (state: string) => `pet_${state}`,
+  ui: (name: string) => `ui_${name}`,
+} as const;
+
+/** 把清单里尚未加载的图片排进当前场景的 loader，返回排队数量 */
+export function queueArt(scene: Phaser.Scene, manifestKey = 'art-manifest'): number {
+  const data = scene.cache.json.get(manifestKey) as ArtManifest | undefined;
+  if (!data) return 0;
+  let queued = 0;
+  for (const e of data.images ?? []) {
+    if (!e?.key || !e?.file || scene.textures.exists(e.key)) continue;
+    scene.load.image(e.key, `assets/${e.file.replace(/^\/+/, '')}`);
+    queued += 1;
+  }
+  for (const e of data.spritesheets ?? []) {
+    if (!e?.key || !e?.file || !e.frameWidth || !e.frameHeight || scene.textures.exists(e.key)) {
+      continue;
+    }
+    scene.load.spritesheet(e.key, `assets/${e.file.replace(/^\/+/, '')}`, {
+      frameWidth: e.frameWidth,
+      frameHeight: e.frameHeight,
+    });
+    queued += 1;
+  }
+  return queued;
+}
+
+/** 有正式贴图就用正式贴图，否则返回 null（由调用方回落到调试占位） */
+export function artTexture(scene: Phaser.Scene, key: string): string | null {
+  if (!key) return null;
+  return scene.textures.exists(key) ? key : null;
+}
