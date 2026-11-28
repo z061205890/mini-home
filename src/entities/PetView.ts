@@ -1,5 +1,5 @@
 import Phaser from 'phaser';
-import { C, FONT_FAMILY } from '../core/constants.ts';
+import { C, FONT_FAMILY, GAME_WIDTH } from '../core/constants.ts';
 import { PetBrain } from '../systems/PetBrain.ts';
 import type { PetMood } from '../systems/PetBrain.ts';
 import { ensurePetTexture } from './PlaceholderFactory.ts';
@@ -51,6 +51,7 @@ export class PetView extends Phaser.GameObjects.Container {
   private suppressed = false;
   private sleepyTween?: Phaser.Tweens.Tween;
   private lastMoodValue: PetMood = 'idle';
+  private usingOfficialArt = false;
 
   get moodLabelText(): string {
     return MOOD_TEXT[this.lastMoodValue];
@@ -65,32 +66,42 @@ export class PetView extends Phaser.GameObjects.Container {
     this.ring = scene.add.graphics();
     this.add(this.ring);
 
-    const key = artTexture(scene, ART_KEYS.pet('idle')) ?? ensurePetTexture(scene);
+    const officialKey = artTexture(scene, ART_KEYS.pet('idle'));
+    const key = officialKey ?? ensurePetTexture(scene);
+    this.usingOfficialArt = !!officialKey;
     this.frame = scene.add.image(0, 0, key);
-    this.frame.setDisplaySize(136, 150);
+    if (this.usingOfficialArt) {
+      // 正式立绘按高度等比缩放，绝不拉伸
+      this.frame.setScale(150 / this.frame.height);
+    } else {
+      this.frame.setDisplaySize(136, 150);
+    }
     this.add(this.frame);
 
     const name = scene.add
-      .text(0, -34, '曾小咪', {
+      .text(0, this.usingOfficialArt ? -96 : -34, '曾小咪', {
         fontFamily: FONT_FAMILY,
-        fontSize: '15px',
+        fontSize: this.usingOfficialArt ? '13px' : '15px',
         color: `#${C.ink.toString(16)}`,
         fontStyle: 'bold',
       })
-      .setOrigin(0.5);
+      .setOrigin(0.5)
+      .setStroke('#ffffff', this.usingOfficialArt ? 4 : 0);
     this.add(name);
 
-    const tag = scene.add
-      .text(0, 4, '立绘待接入', {
-        fontFamily: FONT_FAMILY,
-        fontSize: '12px',
-        color: `#${C.pinkDeep.toString(16)}`,
-      })
-      .setOrigin(0.5);
-    this.add(tag);
+    if (!this.usingOfficialArt) {
+      const tag = scene.add
+        .text(0, 4, '立绘待接入', {
+          fontFamily: FONT_FAMILY,
+          fontSize: '12px',
+          color: `#${C.pinkDeep.toString(16)}`,
+        })
+        .setOrigin(0.5);
+      this.add(tag);
+    }
 
     this.moodLabel = scene.add
-      .text(0, 62, '[占位] 待机', {
+      .text(0, this.usingOfficialArt ? 86 : 62, this.usingOfficialArt ? '' : '[占位] 待机', {
         fontFamily: FONT_FAMILY,
         fontSize: '11px',
         color: `#${C.inkSoft.toString(16)}`,
@@ -175,18 +186,24 @@ export class PetView extends Phaser.GameObjects.Container {
     if (this.suppressed) return;
     this.hideBubble();
     const scene = this.scene;
-    const wrapWidth = 210;
+    const faceKey = this.usingOfficialArt
+      ? artTexture(scene, ART_KEYS.pet(this.faceFor(this.brain.mood)))
+      : null;
+    const faceSize = 58;
+    const wrapWidth = faceKey ? 166 : 210;
     const label = scene.add
       .text(0, 0, text, {
         fontFamily: FONT_FAMILY,
         fontSize: '15px',
         color: `#${C.ink.toString(16)}`,
         align: 'center',
-        wordWrap: { width: wrapWidth },
+        wordWrap: { width: wrapWidth, useAdvancedWrap: true },
       })
       .setOrigin(0.5);
-    const w = Math.max(110, Math.min(wrapWidth + 28, label.width + 28));
-    const h = label.height + 24;
+    const padX = 16;
+    const facePad = faceKey ? faceSize + 10 : 0;
+    const w = Math.max(110, Math.min(label.width + padX * 2 + facePad, GAME_WIDTH - 24));
+    const h = Math.max(label.height + 24, faceKey ? faceSize + 20 : 0);
     const g = scene.add.graphics();
     g.fillStyle(C.shadow, 0.1);
     g.fillRoundedRect(-w / 2 + 2, -h / 2 + 4, w, h, 16);
@@ -197,12 +214,47 @@ export class PetView extends Phaser.GameObjects.Container {
     g.fillStyle(C.white, 0.97);
     g.fillTriangle(-8, h / 2 - 1, 8, h / 2 - 1, 0, h / 2 + 12);
 
-    const bubble = scene.add.container(this.x, this.y - 118, [g, label]);
+    // 曾小咪站在房间右下角，气泡必须夹在屏幕内，否则会被裁掉
+    const bx = Math.min(Math.max(this.x, w / 2 + 10), GAME_WIDTH - w / 2 - 10);
+    const bubble = scene.add.container(bx, this.y - 140, [g]);
+    if (faceKey) {
+      const face = scene.add
+        .image(-w / 2 + padX + faceSize / 2, 0, faceKey)
+        .setDisplaySize(faceSize, faceSize);
+      bubble.add(face);
+      label.setPosition(-w / 2 + padX + faceSize + 10 + label.width / 2, 0);
+    }
+    bubble.add(label);
     bubble.setDepth(6000).setAlpha(0);
-    scene.tweens.add({ targets: bubble, alpha: 1, y: this.y - 126, duration: 180 });
+    scene.tweens.add({ targets: bubble, alpha: 1, y: this.y - 148, duration: 180 });
     this.bubble = bubble;
     this.bubbleTimer?.remove();
     this.bubbleTimer = scene.time.delayedCall(3200, () => this.hideBubble());
+  }
+
+  /** 情绪 → 正式表情贴图后缀（缺图时 artTexture 返回 null，气泡退回纯文字）。 */
+  private faceFor(mood: PetMood): string {
+    switch (mood) {
+      case 'happy':
+      case 'cheer':
+        return 'happy';
+      case 'rub':
+      case 'lick_paw':
+      case 'yawn':
+      case 'stretch':
+        return 'content';
+      case 'confused':
+      case 'hint':
+        return 'confused';
+      case 'sleep':
+      case 'wake':
+        return 'sleep';
+      case 'tail_wag':
+      case 'look':
+        return 'wink';
+      default:
+        return 'wait';
+    }
   }
 
   hideBubble(): void {
@@ -257,18 +309,24 @@ export class PetView extends Phaser.GameObjects.Container {
   applyMood(): void {
     const mood = this.brain.mood;
     this.lastMoodValue = mood;
-    this.moodLabel.setText(`[占位] ${MOOD_TEXT[mood]}`);
+    this.moodLabel.setText(this.usingOfficialArt ? '' : `[占位] ${MOOD_TEXT[mood]}`);
 
     if (mood === 'sleep') {
-      this.frame.setAlpha(0.75);
       this.sleepyTween?.stop();
-      this.sleepyTween = this.scene.tweens.add({
-        targets: this.frame,
-        alpha: { from: 0.6, to: 0.85 },
-        duration: 1700,
-        yoyo: true,
-        repeat: -1,
-      });
+      if (this.usingOfficialArt) {
+        // 正式立绘不做透明度呼吸，否则像半透明贴纸
+        this.frame.setAlpha(1);
+        this.sleepyTween = undefined;
+      } else {
+        this.frame.setAlpha(0.75);
+        this.sleepyTween = this.scene.tweens.add({
+          targets: this.frame,
+          alpha: { from: 0.6, to: 0.85 },
+          duration: 1700,
+          yoyo: true,
+          repeat: -1,
+        });
+      }
     } else {
       this.sleepyTween?.stop();
       this.sleepyTween = undefined;

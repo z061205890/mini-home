@@ -7,7 +7,10 @@ export default defineConfig({
     port: 5188,
     strictPort: true,
     // 监听所有网卡：手机可通过 http://<局域网IP>:5188 访问试玩
-    host: '0.0.0.0'
+    host: '0.0.0.0',
+    watch: {
+      ignored: ['**/.temp/**', '**/dist/**']
+    }
   },
   preview: {
     port: 5189,
