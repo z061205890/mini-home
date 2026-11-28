@@ -16,6 +16,8 @@ export class ItemView extends Phaser.GameObjects.Container {
   anchorIndex = -1;
   homeX = 0;
   homeY = 0;
+  /** 摆进房间后的基准缩放：物品多、房间挤的关卡会整体缩小，避免糊成一团 */
+  baseScale = 1;
   readonly img: Phaser.GameObjects.Image;
   private readonly shadow: Phaser.GameObjects.Ellipse;
   private readonly label?: Phaser.GameObjects.Text;
@@ -39,11 +41,12 @@ export class ItemView extends Phaser.GameObjects.Container {
       this.label = scene.add
         .text(0, def.h / 2 + 12, def.name, {
           fontFamily: FONT_FAMILY,
-          fontSize: '12px',
+          fontSize: '13px',
           color: `#${C.ink.toString(16)}`,
         })
         .setOrigin(0.5, 0.5)
-        .setAlpha(0.7);
+        .setAlpha(0.92)
+        .setStroke(`#${C.white.toString(16)}`, 3);
       this.add(this.label);
     }
 
@@ -57,6 +60,10 @@ export class ItemView extends Phaser.GameObjects.Container {
   }
 
   applyState(state: ItemState, x?: number, y?: number, anchorIndex = -1): void {
+    // 取物/回弹的补间可能还在跑，会把刚设定的坐标拽回托盘，这里先掐断
+    this.scene.tweens.killTweensOf(this);
+    this.setAlpha(1);
+    this.setScale(this.baseScale);
     this.state = state;
     this.anchorIndex = anchorIndex;
     if (x !== undefined) this.x = x;
@@ -67,14 +74,14 @@ export class ItemView extends Phaser.GameObjects.Container {
     }
     this.setVisible(state !== 'box');
     this.setDepth(this.depthForState());
-    if (this.label) this.label.setAlpha(state === 'placed' ? 0.5 : 0.72);
+    if (this.label) this.label.setAlpha(state === 'placed' ? 0.9 : 0.95);
   }
 
   /** 暂存托盘里的物品：把名称标签收进贴图范围内，避免被托盘边缘裁掉 */
   setInTray(inTray: boolean): void {
     if (!this.label) return;
     this.label.setY(inTray ? this.def.h * 0.33 : this.def.h / 2 + 12);
-    this.label.setAlpha(inTray ? 0.9 : this.state === 'placed' ? 0.5 : 0.72);
+    this.label.setAlpha(inTray ? 1 : this.state === 'placed' ? 0.9 : 0.95);
   }
 
   /** 暂存区的物品要盖在纸箱之上，房间里的物品仍按 def.z 排序 */
@@ -84,15 +91,16 @@ export class ItemView extends Phaser.GameObjects.Container {
 
   setDragging(dragging: boolean): void {
     this.setDepth(dragging ? 3000 : this.depthForState());
-    this.setScale(dragging ? 1.08 : 1);
+    this.setScale(dragging ? this.baseScale * 1.08 : this.baseScale);
     this.shadow.setAlpha(dragging ? 0.24 : 0.12);
     this.shadow.setScale(dragging ? 1.15 : 1);
   }
 
   pulseHint(): void {
+    const base = this.baseScale;
     this.scene.tweens.add({
       targets: this,
-      scale: { from: 1, to: 1.12 },
+      scale: { from: base, to: base * 1.12 },
       duration: 420,
       yoyo: true,
       repeat: 2,

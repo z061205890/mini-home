@@ -127,7 +127,7 @@ export class StagingTray {
     if (index >= 0) this.items.splice(index, 1);
     this.flying.delete(item);
     item.clearMask();
-    item.setScale(1);
+    item.setScale(item.baseScale);
     item.setInTray(false);
     this.measure();
     this.scroll = Phaser.Math.Clamp(this.scroll, 0, this.maxScroll());
@@ -140,7 +140,7 @@ export class StagingTray {
     if (!this.items.includes(item)) return;
     this.flying.add(item);
     item.clearMask();
-    item.setScale(1);
+    item.setScale(item.baseScale);
     item.setInTray(false);
   }
 

@@ -214,9 +214,12 @@ export class GameScene extends Phaser.Scene {
   }
 
   private buildItems(): void {
+    const density = this.itemVisualScale();
     const stagedItems: ItemView[] = [];
     for (const def of this.level.items) {
       const iv = new ItemView(this, def, this.level.box.x, this.level.box.y);
+      iv.baseScale = density;
+      iv.setScale(density);
       this.items.set(def.id, iv);
       this.drag.attach(iv);
 
@@ -239,6 +242,14 @@ export class GameScene extends Phaser.Scene {
       }
     }
     this.restoreTray(stagedItems);
+  }
+
+  /** 按物品占房间的比例决定统一缩放：第 1 关 7 件保持原大，30 件的梦想小窝整体缩小 */
+  private itemVisualScale(): number {
+    const area = this.level.items.reduce((sum, it) => sum + it.w * it.h, 0);
+    if (area <= 0) return 1;
+    const raw = Math.sqrt((ROOM.w * ROOM.h * 0.25) / area);
+    return Math.max(0.6, Math.min(1, raw));
   }
 
   /** 按存档顺序重排托盘，避免刷新后物品顺序错乱 */

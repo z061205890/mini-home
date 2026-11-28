@@ -11,7 +11,7 @@ import type { ItemDef } from '../core/types.ts';
 const built = new Set<string>();
 
 export function itemTextureKey(def: ItemDef): string {
-  return `ph_item_${def.shape}_${def.color.toString(16)}_${Math.round(def.w)}x${Math.round(def.h)}`;
+  return `ph2_item_${def.shape}_${def.color.toString(16)}_${Math.round(def.w)}x${Math.round(def.h)}`;
 }
 
 export function dashedRect(
@@ -62,17 +62,26 @@ export function ensureItemTexture(scene: Phaser.Scene, def: ItemDef): string {
   const g = scene.make.graphics({ x: 0, y: 0 }, false);
   const color = def.color;
 
+  // 先铺一层浅白底：正式房间背景色彩很满，纯半透明色块会整个「消失」
   if (def.shape === 'round') {
-    g.fillStyle(color, 0.5);
+    g.fillStyle(C.white, 0.7);
     g.fillEllipse(pad + w / 2, pad + h / 2, w, h);
-    g.lineStyle(2, C.white, 0.55);
-    g.strokeEllipse(pad + w / 2, pad + h / 2, w - 3, h - 3);
+    g.fillStyle(color, 0.5);
+    g.fillEllipse(pad + w / 2, pad + h / 2, w * 0.94, h * 0.94);
+    g.lineStyle(2.5, C.ink, 0.2);
+    g.strokeEllipse(pad + w / 2, pad + h / 2, w - 2, h - 2);
+    g.lineStyle(1.5, C.white, 0.7);
+    g.strokeEllipse(pad + w / 2, pad + h / 2, w - 7, h - 7);
   } else {
     const radius = def.shape === 'soft' ? Math.min(w, h) * 0.34 : def.shape === 'box' ? 6 : 10;
-    g.fillStyle(color, 0.5);
+    g.fillStyle(C.white, 0.7);
     g.fillRoundedRect(pad, pad, w, h, radius);
-    g.lineStyle(2, C.white, 0.5);
-    g.strokeRoundedRect(pad + 1, pad + 1, w - 2, h - 2, radius);
+    g.fillStyle(color, 0.5);
+    g.fillRoundedRect(pad + 3, pad + 3, w - 6, h - 6, Math.max(2, radius - 3));
+    g.lineStyle(2.5, C.ink, 0.2);
+    g.strokeRoundedRect(pad, pad, w, h, radius);
+    g.lineStyle(1.5, C.white, 0.65);
+    g.strokeRoundedRect(pad + 4, pad + 4, w - 8, h - 8, Math.max(2, radius - 4));
   }
 
   // 斜纹：明确「这是占位色块」
