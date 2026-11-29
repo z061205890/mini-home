@@ -2,7 +2,7 @@ import Phaser from 'phaser';
 import { C, FONT_FAMILY, SHOW_PLACEHOLDER_LABELS } from '../core/constants.ts';
 import type { ItemDef } from '../core/types.ts';
 import { ensureItemTexture } from './PlaceholderFactory.ts';
-import { ART_KEYS, artTexture } from '../systems/ArtManifest.ts';
+import { ART_KEYS, artTexture, type ItemPad } from '../systems/ArtManifest.ts';
 
 export type ItemState = 'box' | 'staged' | 'placed';
 
@@ -65,12 +65,33 @@ export class ItemView extends Phaser.GameObjects.Container {
    * 异步加载到正式素材后换上（关卡进入时按需加载，不阻塞开局）。
    * 正式图按物品定义尺寸显示，标签随之隐藏，避免和图片里的真实细节打架。
    */
-  setOfficialArt(key: string): void {
+  setOfficialArt(key: string, pad?: ItemPad | null): void {
     if (!key || !this.scene.textures.exists(key)) return;
     this.img.setTexture(key);
     this.img.setDisplaySize(this.def.w, this.def.h);
     this.img.setAlpha(1);
     this.label?.setVisible(false);
+
+    // 透明留白收进点击区之外：否则点道具旁边一大片空白也能拖起来，还会挡住别的道具
+    const area = this.input?.hitArea;
+    if (pad && area instanceof Phaser.Geom.Rectangle) {
+      const src = this.scene.textures.get(key).getSourceImage() as { width: number; height: number };
+      const pw = src?.width || this.def.w;
+      const ph = src?.height || this.def.h;
+      const sx = this.def.w / pw;
+      const sy = this.def.h / ph;
+      // 容器的可点区以 (0,0) 为左上、尺寸比物品大 20px，物品本体从 (10,10) 开始
+      const ox = (this.width - this.def.w) / 2;
+      const oy = (this.height - this.def.h) / 2;
+      const m = 6; // 留一点余量，别做成要精准点中
+      const left = pad[0] * sx;
+      const top = pad[1] * sy;
+      const right = pad[2] * sx;
+      const bottom = pad[3] * sy;
+      const w = Math.max(14, this.def.w - left - right + m * 2);
+      const h = Math.max(14, this.def.h - top - bottom + m * 2);
+      area.setTo(ox + left - m, oy + top - m, w, h);
+    }
   }
 
   applyState(state: ItemState, x?: number, y?: number, anchorIndex = -1): void {

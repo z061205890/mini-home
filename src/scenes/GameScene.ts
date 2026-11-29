@@ -12,7 +12,7 @@ import { PetView } from '../entities/PetView.ts';
 import { RoomView } from '../entities/RoomView.ts';
 import { StagingTray } from '../entities/StagingTray.ts';
 import { getLevel } from '../levels/index.ts';
-import { ART_KEYS, itemArtFile, roomArtFile } from '../systems/ArtManifest.ts';
+import { ART_KEYS, ITEM_BOUNDS_KEY, itemArtFile, itemBounds, roomArtFile } from '../systems/ArtManifest.ts';
 import { HintBudget, pickHintTarget } from '../systems/HintSystem.ts';
 import { evaluate } from '../systems/Scoring.ts';
 import { TutorialRunner } from '../systems/TutorialRunner.ts';
@@ -194,6 +194,10 @@ export class GameScene extends Phaser.Scene {
       this.load.off(Phaser.Loader.Events.FILE_LOAD_ERROR, onError);
       finish();
     });
+    // 留白表只加载一次，用来把点击区收进真实轮廓
+    if (!this.cache.json.exists(ITEM_BOUNDS_KEY)) {
+      this.load.json(ITEM_BOUNDS_KEY, 'assets/art/item-bounds.json');
+    }
     for (const j of jobs) this.load.image(j.key, `assets/${j.file}`);
     this.load.start();
   }
@@ -203,8 +207,9 @@ export class GameScene extends Phaser.Scene {
     const levelId = this.level.id;
     for (const [id, item] of this.items) {
       const base = ART_KEYS.item(levelId, id);
-      if (this.textures.exists(base)) item.setOfficialArt(base);
-      else if (this.textures.exists(`${base}_2x`)) item.setOfficialArt(`${base}_2x`);
+      const pad = itemBounds(this, levelId, id);
+      if (this.textures.exists(base)) item.setOfficialArt(base, pad);
+      else if (this.textures.exists(`${base}_2x`)) item.setOfficialArt(`${base}_2x`, pad);
     }
   }
 

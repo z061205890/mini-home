@@ -6,8 +6,8 @@
 
 - 单机休闲收纳游戏，Phaser 3 + TypeScript + Vite，逻辑画布 720×1280，竖屏。
 - 目标形态：可在手机浏览器试玩的版本，已上线 GitHub Pages（https://z061205890.github.io/mini-home/）。
-- 当前阶段：**V2.0.0 已发布**。十关房间背景、曾小咪立绘与表情、首页、关卡选择、音频已完成；**物品美术仍为占位**。
-- **正式美术全部由 ChatGPT 提供，本仓库不得自行生成、绘制或"美化"正式素材。** 允许的操作只有：裁切、去背景、清理 alpha 边缘、等比缩放、格式转换、压缩、登记。
+- 当前阶段：**V3.0.0 已发布**。十关房间背景、曾小咪立绘与 6 种表情、首页、关卡选择、音频已完成；**物品美术 67/176 为正式素材，其余 109 件仍为占位**。
+- 正式美术全部由 ChatGPT 提供，本仓库不得自行生成、绘制或"美化"正式素材。允许的操作只有：裁切、去背景、清理 alpha 边缘、等比缩放、格式转换、压缩、登记。
 
 ## 2. 硬性约束
 
@@ -66,6 +66,15 @@ src/
 ```
 
 正式美术接入：`public/assets/art.manifest.json` + `ART_KEYS`，见 `docs/ART_REQUEST.md`。
+
+### V3.0 物品素材规则（必须遵守）
+
+1. 物品 key 必须带关卡：`item_<关卡ID>_<物品ID>`，高清版 `..._2x`。**禁止全局同名覆盖**（多个关卡都有 pillow / cup / book / basket）。
+2. 素材目录：`public/assets/art/items/level_XX/`（1x）、`art/items2x/level_XX/`（2x）、`art/dirt/level_01/`（纸团）。
+3. 新增物品素材只许增量登记 manifest，**不得用素材包自带的 candidates manifest 覆盖现网 manifest**。
+4. 素材包给的宽高与锚点只作参考，**以 `src/levels/*.ts` 为准**（第 1 关台灯等已调整过）。
+5. 2x 是尺寸适配版，不是原生双倍画质，文档里不许说成高清重绘。
+6. 候选素材未经逐关目视验收，不得宣称"正式美术完成"。
 房间背景 `art/room_XX.jpg`（lazy），曾小咪 `art/pet/*.png`，缩略图 `art/thumb/room_XX.jpg`。
 
 ## 5. 本项目已验证的 Phaser 坑

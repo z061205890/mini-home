@@ -87,3 +87,24 @@ export function itemArtFile(
 export function dirtArtFile(scene: Phaser.Scene, levelId: string, id: string): string | null {
   return artFile(scene, `dirt_${levelId}_${id}`);
 }
+
+/** 物品图四边透明留白（1x 像素）[左, 上, 右, 下]，用于把点击区收进可见轮廓 */
+export type ItemPad = [number, number, number, number];
+
+export const ITEM_BOUNDS_KEY = 'item-bounds';
+
+/** 把留白表排进 loader（已加载过就跳过） */
+export function queueItemBounds(scene: Phaser.Scene): void {
+  if (scene.cache.json.exists(ITEM_BOUNDS_KEY)) return;
+  if (scene.load.isLoading()) {
+    scene.load.json(ITEM_BOUNDS_KEY, 'assets/art/item-bounds.json');
+  }
+}
+
+export function itemBounds(scene: Phaser.Scene, levelId: string, itemId: string): ItemPad | null {
+  const table = scene.cache.json.get(ITEM_BOUNDS_KEY) as
+    | Record<string, Record<string, ItemPad>>
+    | undefined;
+  const pad = table?.[levelId]?.[itemId];
+  return Array.isArray(pad) && pad.length === 4 ? (pad as ItemPad) : null;
+}
