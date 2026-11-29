@@ -204,7 +204,7 @@ export class PetView extends Phaser.GameObjects.Container {
       })
       .setOrigin(0.5);
     const padX = 16;
-    const facePad = faceKey ? faceSize + 10 : 0;
+    const facePad = faceKey ? faceSize + 18 : 0;
     const w = Math.max(110, Math.min(label.width + padX * 2 + facePad, GAME_WIDTH - 24));
     const h = Math.max(label.height + 24, faceKey ? faceSize + 20 : 0);
     const g = scene.add.graphics();
@@ -225,7 +225,7 @@ export class PetView extends Phaser.GameObjects.Container {
         .image(-w / 2 + padX + faceSize / 2, 0, faceKey)
         .setDisplaySize(faceSize, faceSize);
       bubble.add(face);
-      label.setPosition(-w / 2 + padX + faceSize + 10 + label.width / 2, 0);
+      label.setPosition(-w / 2 + padX + faceSize + 18 + label.width / 2, 0);
     }
     bubble.add(label);
     bubble.setDepth(6000).setAlpha(0);
