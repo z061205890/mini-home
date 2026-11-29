@@ -849,6 +849,986 @@
       "key": "item_07_roll_2x",
       "file": "art/items2x/level_07/item_roll.png",
       "lazy": true
+    },
+    {
+      "key": "item_09_pot1",
+      "file": "art/items/level_09/item_pot1.png",
+      "lazy": true
+    },
+    {
+      "key": "item_09_pot1_2x",
+      "file": "art/items2x/level_09/item_pot1.png",
+      "lazy": true
+    },
+    {
+      "key": "item_09_succulent",
+      "file": "art/items/level_09/item_succulent.png",
+      "lazy": true
+    },
+    {
+      "key": "item_09_succulent_2x",
+      "file": "art/items2x/level_09/item_succulent.png",
+      "lazy": true
+    },
+    {
+      "key": "item_09_watering",
+      "file": "art/items/level_09/item_watering.png",
+      "lazy": true
+    },
+    {
+      "key": "item_09_watering_2x",
+      "file": "art/items2x/level_09/item_watering.png",
+      "lazy": true
+    },
+    {
+      "key": "item_09_tools",
+      "file": "art/items/level_09/item_tools.png",
+      "lazy": true
+    },
+    {
+      "key": "item_09_tools_2x",
+      "file": "art/items2x/level_09/item_tools.png",
+      "lazy": true
+    },
+    {
+      "key": "item_09_chair",
+      "file": "art/items/level_09/item_chair.png",
+      "lazy": true
+    },
+    {
+      "key": "item_09_chair_2x",
+      "file": "art/items2x/level_09/item_chair.png",
+      "lazy": true
+    },
+    {
+      "key": "item_09_table",
+      "file": "art/items/level_09/item_table.png",
+      "lazy": true
+    },
+    {
+      "key": "item_09_table_2x",
+      "file": "art/items2x/level_09/item_table.png",
+      "lazy": true
+    },
+    {
+      "key": "item_09_shelf",
+      "file": "art/items/level_09/item_shelf.png",
+      "lazy": true
+    },
+    {
+      "key": "item_09_shelf_2x",
+      "file": "art/items2x/level_09/item_shelf.png",
+      "lazy": true
+    },
+    {
+      "key": "item_09_vine",
+      "file": "art/items/level_09/item_vine.png",
+      "lazy": true
+    },
+    {
+      "key": "item_09_vine_2x",
+      "file": "art/items2x/level_09/item_vine.png",
+      "lazy": true
+    },
+    {
+      "key": "item_09_spider",
+      "file": "art/items/level_09/item_spider.png",
+      "lazy": true
+    },
+    {
+      "key": "item_09_spider_2x",
+      "file": "art/items2x/level_09/item_spider.png",
+      "lazy": true
+    },
+    {
+      "key": "item_09_wind",
+      "file": "art/items/level_09/item_wind.png",
+      "lazy": true
+    },
+    {
+      "key": "item_09_wind_2x",
+      "file": "art/items2x/level_09/item_wind.png",
+      "lazy": true
+    },
+    {
+      "key": "item_09_parasol",
+      "file": "art/items/level_09/item_parasol.png",
+      "lazy": true
+    },
+    {
+      "key": "item_09_parasol_2x",
+      "file": "art/items2x/level_09/item_parasol.png",
+      "lazy": true
+    },
+    {
+      "key": "item_09_cup",
+      "file": "art/items/level_09/item_cup.png",
+      "lazy": true
+    },
+    {
+      "key": "item_09_cup_2x",
+      "file": "art/items2x/level_09/item_cup.png",
+      "lazy": true
+    },
+    {
+      "key": "item_09_pebbles",
+      "file": "art/items/level_09/item_pebbles.png",
+      "lazy": true
+    },
+    {
+      "key": "item_09_pebbles_2x",
+      "file": "art/items2x/level_09/item_pebbles.png",
+      "lazy": true
+    },
+    {
+      "key": "item_09_bag",
+      "file": "art/items/level_09/item_bag.png",
+      "lazy": true
+    },
+    {
+      "key": "item_09_bag_2x",
+      "file": "art/items2x/level_09/item_bag.png",
+      "lazy": true
+    },
+    {
+      "key": "item_09_spray",
+      "file": "art/items/level_09/item_spray.png",
+      "lazy": true
+    },
+    {
+      "key": "item_09_spray_2x",
+      "file": "art/items2x/level_09/item_spray.png",
+      "lazy": true
+    },
+    {
+      "key": "item_09_seeds",
+      "file": "art/items/level_09/item_seeds.png",
+      "lazy": true
+    },
+    {
+      "key": "item_09_seeds_2x",
+      "file": "art/items2x/level_09/item_seeds.png",
+      "lazy": true
+    },
+    {
+      "key": "item_09_lamp",
+      "file": "art/items/level_09/item_lamp.png",
+      "lazy": true
+    },
+    {
+      "key": "item_09_lamp_2x",
+      "file": "art/items2x/level_09/item_lamp.png",
+      "lazy": true
+    },
+    {
+      "key": "item_09_hat",
+      "file": "art/items/level_09/item_hat.png",
+      "lazy": true
+    },
+    {
+      "key": "item_09_hat_2x",
+      "file": "art/items2x/level_09/item_hat.png",
+      "lazy": true
+    },
+    {
+      "key": "item_09_wreath",
+      "file": "art/items/level_09/item_wreath.png",
+      "lazy": true
+    },
+    {
+      "key": "item_09_wreath_2x",
+      "file": "art/items2x/level_09/item_wreath.png",
+      "lazy": true
+    },
+    {
+      "key": "item_09_trowel",
+      "file": "art/items/level_09/item_trowel.png",
+      "lazy": true
+    },
+    {
+      "key": "item_09_trowel_2x",
+      "file": "art/items2x/level_09/item_trowel.png",
+      "lazy": true
+    },
+    {
+      "key": "item_09_bucket",
+      "file": "art/items/level_09/item_bucket.png",
+      "lazy": true
+    },
+    {
+      "key": "item_09_bucket_2x",
+      "file": "art/items2x/level_09/item_bucket.png",
+      "lazy": true
+    },
+    {
+      "key": "item_10_bedding",
+      "file": "art/items/level_10/item_bedding.png",
+      "lazy": true
+    },
+    {
+      "key": "item_10_bedding_2x",
+      "file": "art/items2x/level_10/item_bedding.png",
+      "lazy": true
+    },
+    {
+      "key": "item_10_quilt",
+      "file": "art/items/level_10/item_quilt.png",
+      "lazy": true
+    },
+    {
+      "key": "item_10_quilt_2x",
+      "file": "art/items2x/level_10/item_quilt.png",
+      "lazy": true
+    },
+    {
+      "key": "item_10_catbed",
+      "file": "art/items/level_10/item_catbed.png",
+      "lazy": true
+    },
+    {
+      "key": "item_10_catbed_2x",
+      "file": "art/items2x/level_10/item_catbed.png",
+      "lazy": true
+    },
+    {
+      "key": "item_10_foodbowl",
+      "file": "art/items/level_10/item_foodbowl.png",
+      "lazy": true
+    },
+    {
+      "key": "item_10_foodbowl_2x",
+      "file": "art/items2x/level_10/item_foodbowl.png",
+      "lazy": true
+    },
+    {
+      "key": "item_10_yarn",
+      "file": "art/items/level_10/item_yarn.png",
+      "lazy": true
+    },
+    {
+      "key": "item_10_yarn_2x",
+      "file": "art/items2x/level_10/item_yarn.png",
+      "lazy": true
+    },
+    {
+      "key": "item_10_decor",
+      "file": "art/items/level_10/item_decor.png",
+      "lazy": true
+    },
+    {
+      "key": "item_10_decor_2x",
+      "file": "art/items2x/level_10/item_decor.png",
+      "lazy": true
+    },
+    {
+      "key": "item_10_cable",
+      "file": "art/items/level_10/item_cable.png",
+      "lazy": true
+    },
+    {
+      "key": "item_10_cable_2x",
+      "file": "art/items2x/level_10/item_cable.png",
+      "lazy": true
+    },
+    {
+      "key": "item_10_snack",
+      "file": "art/items/level_10/item_snack.png",
+      "lazy": true
+    },
+    {
+      "key": "item_10_snack_2x",
+      "file": "art/items2x/level_10/item_snack.png",
+      "lazy": true
+    },
+    {
+      "key": "item_10_cushion2",
+      "file": "art/items/level_10/item_cushion2.png",
+      "lazy": true
+    },
+    {
+      "key": "item_10_cushion2_2x",
+      "file": "art/items2x/level_10/item_cushion2.png",
+      "lazy": true
+    },
+    {
+      "key": "item_10_album",
+      "file": "art/items/level_10/item_album.png",
+      "lazy": true
+    },
+    {
+      "key": "item_10_album_2x",
+      "file": "art/items2x/level_10/item_album.png",
+      "lazy": true
+    },
+    {
+      "key": "item_10_plant2",
+      "file": "art/items/level_10/item_plant2.png",
+      "lazy": true
+    },
+    {
+      "key": "item_10_plant2_2x",
+      "file": "art/items2x/level_10/item_plant2.png",
+      "lazy": true
+    },
+    {
+      "key": "item_03_bunny",
+      "file": "art/items/level_03/item_bunny.png",
+      "lazy": true
+    },
+    {
+      "key": "item_03_bunny_2x",
+      "file": "art/items2x/level_03/item_bunny.png",
+      "lazy": true
+    },
+    {
+      "key": "item_03_nightlight",
+      "file": "art/items/level_03/item_nightlight.png",
+      "lazy": true
+    },
+    {
+      "key": "item_03_nightlight_2x",
+      "file": "art/items2x/level_03/item_nightlight.png",
+      "lazy": true
+    },
+    {
+      "key": "item_04_plate",
+      "file": "art/items/level_04/item_plate.png",
+      "lazy": true
+    },
+    {
+      "key": "item_04_plate_2x",
+      "file": "art/items2x/level_04/item_plate.png",
+      "lazy": true
+    },
+    {
+      "key": "item_04_cutlery",
+      "file": "art/items/level_04/item_cutlery.png",
+      "lazy": true
+    },
+    {
+      "key": "item_04_cutlery_2x",
+      "file": "art/items2x/level_04/item_cutlery.png",
+      "lazy": true
+    },
+    {
+      "key": "item_04_toaster",
+      "file": "art/items/level_04/item_toaster.png",
+      "lazy": true
+    },
+    {
+      "key": "item_04_toaster_2x",
+      "file": "art/items2x/level_04/item_toaster.png",
+      "lazy": true
+    },
+    {
+      "key": "item_04_basket",
+      "file": "art/items/level_04/item_basket.png",
+      "lazy": true
+    },
+    {
+      "key": "item_04_basket_2x",
+      "file": "art/items2x/level_04/item_basket.png",
+      "lazy": true
+    },
+    {
+      "key": "item_04_toast",
+      "file": "art/items/level_04/item_toast.png",
+      "lazy": true
+    },
+    {
+      "key": "item_04_toast_2x",
+      "file": "art/items2x/level_04/item_toast.png",
+      "lazy": true
+    },
+    {
+      "key": "item_04_apple",
+      "file": "art/items/level_04/item_apple.png",
+      "lazy": true
+    },
+    {
+      "key": "item_04_apple_2x",
+      "file": "art/items2x/level_04/item_apple.png",
+      "lazy": true
+    },
+    {
+      "key": "item_04_milk",
+      "file": "art/items/level_04/item_milk.png",
+      "lazy": true
+    },
+    {
+      "key": "item_04_milk_2x",
+      "file": "art/items2x/level_04/item_milk.png",
+      "lazy": true
+    },
+    {
+      "key": "item_04_spice1",
+      "file": "art/items/level_04/item_spice1.png",
+      "lazy": true
+    },
+    {
+      "key": "item_04_spice1_2x",
+      "file": "art/items2x/level_04/item_spice1.png",
+      "lazy": true
+    },
+    {
+      "key": "item_04_spatula",
+      "file": "art/items/level_04/item_spatula.png",
+      "lazy": true
+    },
+    {
+      "key": "item_04_spatula_2x",
+      "file": "art/items2x/level_04/item_spatula.png",
+      "lazy": true
+    },
+    {
+      "key": "item_04_board",
+      "file": "art/items/level_04/item_board.png",
+      "lazy": true
+    },
+    {
+      "key": "item_04_board_2x",
+      "file": "art/items2x/level_04/item_board.png",
+      "lazy": true
+    },
+    {
+      "key": "item_04_spice2",
+      "file": "art/items/level_04/item_spice2.png",
+      "lazy": true
+    },
+    {
+      "key": "item_04_spice2_2x",
+      "file": "art/items2x/level_04/item_spice2.png",
+      "lazy": true
+    },
+    {
+      "key": "item_04_cloth",
+      "file": "art/items/level_04/item_cloth.png",
+      "lazy": true
+    },
+    {
+      "key": "item_04_cloth_2x",
+      "file": "art/items2x/level_04/item_cloth.png",
+      "lazy": true
+    },
+    {
+      "key": "item_05_catbed",
+      "file": "art/items/level_05/item_catbed.png",
+      "lazy": true
+    },
+    {
+      "key": "item_05_catbed_2x",
+      "file": "art/items2x/level_05/item_catbed.png",
+      "lazy": true
+    },
+    {
+      "key": "item_05_foodbowl",
+      "file": "art/items/level_05/item_foodbowl.png",
+      "lazy": true
+    },
+    {
+      "key": "item_05_foodbowl_2x",
+      "file": "art/items2x/level_05/item_foodbowl.png",
+      "lazy": true
+    },
+    {
+      "key": "item_05_yarn",
+      "file": "art/items/level_05/item_yarn.png",
+      "lazy": true
+    },
+    {
+      "key": "item_05_yarn_2x",
+      "file": "art/items2x/level_05/item_yarn.png",
+      "lazy": true
+    },
+    {
+      "key": "item_05_teaser",
+      "file": "art/items/level_05/item_teaser.png",
+      "lazy": true
+    },
+    {
+      "key": "item_05_teaser_2x",
+      "file": "art/items2x/level_05/item_teaser.png",
+      "lazy": true
+    },
+    {
+      "key": "item_05_waterbowl",
+      "file": "art/items/level_05/item_waterbowl.png",
+      "lazy": true
+    },
+    {
+      "key": "item_05_waterbowl_2x",
+      "file": "art/items2x/level_05/item_waterbowl.png",
+      "lazy": true
+    },
+    {
+      "key": "item_05_catnip",
+      "file": "art/items/level_05/item_catnip.png",
+      "lazy": true
+    },
+    {
+      "key": "item_05_catnip_2x",
+      "file": "art/items2x/level_05/item_catnip.png",
+      "lazy": true
+    },
+    {
+      "key": "item_05_mat",
+      "file": "art/items/level_05/item_mat.png",
+      "lazy": true
+    },
+    {
+      "key": "item_05_mat_2x",
+      "file": "art/items2x/level_05/item_mat.png",
+      "lazy": true
+    },
+    {
+      "key": "item_05_fish",
+      "file": "art/items/level_05/item_fish.png",
+      "lazy": true
+    },
+    {
+      "key": "item_05_fish_2x",
+      "file": "art/items2x/level_05/item_fish.png",
+      "lazy": true
+    },
+    {
+      "key": "item_05_bell",
+      "file": "art/items/level_05/item_bell.png",
+      "lazy": true
+    },
+    {
+      "key": "item_05_bell_2x",
+      "file": "art/items2x/level_05/item_bell.png",
+      "lazy": true
+    },
+    {
+      "key": "item_05_comb",
+      "file": "art/items/level_05/item_comb.png",
+      "lazy": true
+    },
+    {
+      "key": "item_05_comb_2x",
+      "file": "art/items2x/level_05/item_comb.png",
+      "lazy": true
+    },
+    {
+      "key": "item_05_litter",
+      "file": "art/items/level_05/item_litter.png",
+      "lazy": true
+    },
+    {
+      "key": "item_05_litter_2x",
+      "file": "art/items2x/level_05/item_litter.png",
+      "lazy": true
+    },
+    {
+      "key": "item_05_chew",
+      "file": "art/items/level_05/item_chew.png",
+      "lazy": true
+    },
+    {
+      "key": "item_05_chew_2x",
+      "file": "art/items2x/level_05/item_chew.png",
+      "lazy": true
+    },
+    {
+      "key": "item_06_keyboard",
+      "file": "art/items/level_06/item_keyboard.png",
+      "lazy": true
+    },
+    {
+      "key": "item_06_keyboard_2x",
+      "file": "art/items2x/level_06/item_keyboard.png",
+      "lazy": true
+    },
+    {
+      "key": "item_06_mouse",
+      "file": "art/items/level_06/item_mouse.png",
+      "lazy": true
+    },
+    {
+      "key": "item_06_mouse_2x",
+      "file": "art/items2x/level_06/item_mouse.png",
+      "lazy": true
+    },
+    {
+      "key": "item_06_mousepad",
+      "file": "art/items/level_06/item_mousepad.png",
+      "lazy": true
+    },
+    {
+      "key": "item_06_mousepad_2x",
+      "file": "art/items2x/level_06/item_mousepad.png",
+      "lazy": true
+    },
+    {
+      "key": "item_06_console",
+      "file": "art/items/level_06/item_console.png",
+      "lazy": true
+    },
+    {
+      "key": "item_06_console_2x",
+      "file": "art/items2x/level_06/item_console.png",
+      "lazy": true
+    },
+    {
+      "key": "item_06_monitor",
+      "file": "art/items/level_06/item_monitor.png",
+      "lazy": true
+    },
+    {
+      "key": "item_06_monitor_2x",
+      "file": "art/items2x/level_06/item_monitor.png",
+      "lazy": true
+    },
+    {
+      "key": "item_06_gamepad",
+      "file": "art/items/level_06/item_gamepad.png",
+      "lazy": true
+    },
+    {
+      "key": "item_06_gamepad_2x",
+      "file": "art/items2x/level_06/item_gamepad.png",
+      "lazy": true
+    },
+    {
+      "key": "item_06_figure",
+      "file": "art/items/level_06/item_figure.png",
+      "lazy": true
+    },
+    {
+      "key": "item_06_figure_2x",
+      "file": "art/items2x/level_06/item_figure.png",
+      "lazy": true
+    },
+    {
+      "key": "item_06_monitorlight",
+      "file": "art/items/level_06/item_monitorlight.png",
+      "lazy": true
+    },
+    {
+      "key": "item_06_monitorlight_2x",
+      "file": "art/items2x/level_06/item_monitorlight.png",
+      "lazy": true
+    },
+    {
+      "key": "item_06_wrist",
+      "file": "art/items/level_06/item_wrist.png",
+      "lazy": true
+    },
+    {
+      "key": "item_06_wrist_2x",
+      "file": "art/items2x/level_06/item_wrist.png",
+      "lazy": true
+    },
+    {
+      "key": "item_06_poster",
+      "file": "art/items/level_06/item_poster.png",
+      "lazy": true
+    },
+    {
+      "key": "item_06_poster_2x",
+      "file": "art/items2x/level_06/item_poster.png",
+      "lazy": true
+    },
+    {
+      "key": "item_06_snack",
+      "file": "art/items/level_06/item_snack.png",
+      "lazy": true
+    },
+    {
+      "key": "item_06_snack_2x",
+      "file": "art/items2x/level_06/item_snack.png",
+      "lazy": true
+    },
+    {
+      "key": "item_06_cable",
+      "file": "art/items/level_06/item_cable.png",
+      "lazy": true
+    },
+    {
+      "key": "item_06_cable_2x",
+      "file": "art/items2x/level_06/item_cable.png",
+      "lazy": true
+    },
+    {
+      "key": "item_06_decor",
+      "file": "art/items/level_06/item_decor.png",
+      "lazy": true
+    },
+    {
+      "key": "item_06_decor_2x",
+      "file": "art/items2x/level_06/item_decor.png",
+      "lazy": true
+    },
+    {
+      "key": "item_07_macaron",
+      "file": "art/items/level_07/item_macaron.png",
+      "lazy": true
+    },
+    {
+      "key": "item_07_macaron_2x",
+      "file": "art/items2x/level_07/item_macaron.png",
+      "lazy": true
+    },
+    {
+      "key": "item_07_sugar",
+      "file": "art/items/level_07/item_sugar.png",
+      "lazy": true
+    },
+    {
+      "key": "item_07_sugar_2x",
+      "file": "art/items2x/level_07/item_sugar.png",
+      "lazy": true
+    },
+    {
+      "key": "item_07_milkjug",
+      "file": "art/items/level_07/item_milkjug.png",
+      "lazy": true
+    },
+    {
+      "key": "item_07_milkjug_2x",
+      "file": "art/items2x/level_07/item_milkjug.png",
+      "lazy": true
+    },
+    {
+      "key": "item_07_teapot",
+      "file": "art/items/level_07/item_teapot.png",
+      "lazy": true
+    },
+    {
+      "key": "item_07_teapot_2x",
+      "file": "art/items2x/level_07/item_teapot.png",
+      "lazy": true
+    },
+    {
+      "key": "item_07_napkin",
+      "file": "art/items/level_07/item_napkin.png",
+      "lazy": true
+    },
+    {
+      "key": "item_07_napkin_2x",
+      "file": "art/items2x/level_07/item_napkin.png",
+      "lazy": true
+    },
+    {
+      "key": "item_07_candle",
+      "file": "art/items/level_07/item_candle.png",
+      "lazy": true
+    },
+    {
+      "key": "item_07_candle_2x",
+      "file": "art/items2x/level_07/item_candle.png",
+      "lazy": true
+    },
+    {
+      "key": "item_07_vase",
+      "file": "art/items/level_07/item_vase.png",
+      "lazy": true
+    },
+    {
+      "key": "item_07_vase_2x",
+      "file": "art/items2x/level_07/item_vase.png",
+      "lazy": true
+    },
+    {
+      "key": "item_07_cupcake",
+      "file": "art/items/level_07/item_cupcake.png",
+      "lazy": true
+    },
+    {
+      "key": "item_07_cupcake_2x",
+      "file": "art/items2x/level_07/item_cupcake.png",
+      "lazy": true
+    },
+    {
+      "key": "item_07_speaker",
+      "file": "art/items/level_07/item_speaker.png",
+      "lazy": true
+    },
+    {
+      "key": "item_07_speaker_2x",
+      "file": "art/items2x/level_07/item_speaker.png",
+      "lazy": true
+    },
+    {
+      "key": "item_08_dress",
+      "file": "art/items/level_08/item_dress.png",
+      "lazy": true
+    },
+    {
+      "key": "item_08_dress_2x",
+      "file": "art/items2x/level_08/item_dress.png",
+      "lazy": true
+    },
+    {
+      "key": "item_08_coat",
+      "file": "art/items/level_08/item_coat.png",
+      "lazy": true
+    },
+    {
+      "key": "item_08_coat_2x",
+      "file": "art/items2x/level_08/item_coat.png",
+      "lazy": true
+    },
+    {
+      "key": "item_08_shoes",
+      "file": "art/items/level_08/item_shoes.png",
+      "lazy": true
+    },
+    {
+      "key": "item_08_shoes_2x",
+      "file": "art/items2x/level_08/item_shoes.png",
+      "lazy": true
+    },
+    {
+      "key": "item_08_hat",
+      "file": "art/items/level_08/item_hat.png",
+      "lazy": true
+    },
+    {
+      "key": "item_08_hat_2x",
+      "file": "art/items2x/level_08/item_hat.png",
+      "lazy": true
+    },
+    {
+      "key": "item_08_scarf",
+      "file": "art/items/level_08/item_scarf.png",
+      "lazy": true
+    },
+    {
+      "key": "item_08_scarf_2x",
+      "file": "art/items2x/level_08/item_scarf.png",
+      "lazy": true
+    },
+    {
+      "key": "item_08_bag",
+      "file": "art/items/level_08/item_bag.png",
+      "lazy": true
+    },
+    {
+      "key": "item_08_bag_2x",
+      "file": "art/items2x/level_08/item_bag.png",
+      "lazy": true
+    },
+    {
+      "key": "item_08_hanger",
+      "file": "art/items/level_08/item_hanger.png",
+      "lazy": true
+    },
+    {
+      "key": "item_08_hanger_2x",
+      "file": "art/items2x/level_08/item_hanger.png",
+      "lazy": true
+    },
+    {
+      "key": "item_08_socks",
+      "file": "art/items/level_08/item_socks.png",
+      "lazy": true
+    },
+    {
+      "key": "item_08_socks_2x",
+      "file": "art/items2x/level_08/item_socks.png",
+      "lazy": true
+    },
+    {
+      "key": "item_08_belt",
+      "file": "art/items/level_08/item_belt.png",
+      "lazy": true
+    },
+    {
+      "key": "item_08_belt_2x",
+      "file": "art/items2x/level_08/item_belt.png",
+      "lazy": true
+    },
+    {
+      "key": "item_08_jewelry",
+      "file": "art/items/level_08/item_jewelry.png",
+      "lazy": true
+    },
+    {
+      "key": "item_08_jewelry_2x",
+      "file": "art/items2x/level_08/item_jewelry.png",
+      "lazy": true
+    },
+    {
+      "key": "item_08_luggage",
+      "file": "art/items/level_08/item_luggage.png",
+      "lazy": true
+    },
+    {
+      "key": "item_08_luggage_2x",
+      "file": "art/items2x/level_08/item_luggage.png",
+      "lazy": true
+    },
+    {
+      "key": "item_08_sunglass",
+      "file": "art/items/level_08/item_sunglass.png",
+      "lazy": true
+    },
+    {
+      "key": "item_08_sunglass_2x",
+      "file": "art/items2x/level_08/item_sunglass.png",
+      "lazy": true
+    },
+    {
+      "key": "item_08_perfume",
+      "file": "art/items/level_08/item_perfume.png",
+      "lazy": true
+    },
+    {
+      "key": "item_08_perfume_2x",
+      "file": "art/items2x/level_08/item_perfume.png",
+      "lazy": true
+    },
+    {
+      "key": "item_08_brush",
+      "file": "art/items/level_08/item_brush.png",
+      "lazy": true
+    },
+    {
+      "key": "item_08_brush_2x",
+      "file": "art/items2x/level_08/item_brush.png",
+      "lazy": true
+    },
+    {
+      "key": "item_08_boots",
+      "file": "art/items/level_08/item_boots.png",
+      "lazy": true
+    },
+    {
+      "key": "item_08_boots_2x",
+      "file": "art/items2x/level_08/item_boots.png",
+      "lazy": true
+    },
+    {
+      "key": "item_08_shorts",
+      "file": "art/items/level_08/item_shorts.png",
+      "lazy": true
+    },
+    {
+      "key": "item_08_shorts_2x",
+      "file": "art/items2x/level_08/item_shorts.png",
+      "lazy": true
+    },
+    {
+      "key": "item_08_flats",
+      "file": "art/items/level_08/item_flats.png",
+      "lazy": true
+    },
+    {
+      "key": "item_08_flats_2x",
+      "file": "art/items2x/level_08/item_flats.png",
+      "lazy": true
+    },
+    {
+      "key": "item_08_tie",
+      "file": "art/items/level_08/item_tie.png",
+      "lazy": true
+    },
+    {
+      "key": "item_08_tie_2x",
+      "file": "art/items2x/level_08/item_tie.png",
+      "lazy": true
     }
   ],
   "spritesheets": []
