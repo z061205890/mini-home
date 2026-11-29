@@ -759,6 +759,96 @@
       "key": "dirt_01_dirt_paper_2x",
       "file": "art/dirt/level_01/dirt_paper_2x.png",
       "lazy": true
+    },
+    {
+      "key": "item_07_cake",
+      "file": "art/items/level_07/item_cake.png",
+      "lazy": true
+    },
+    {
+      "key": "item_07_cake_2x",
+      "file": "art/items2x/level_07/item_cake.png",
+      "lazy": true
+    },
+    {
+      "key": "item_07_donut",
+      "file": "art/items/level_07/item_donut.png",
+      "lazy": true
+    },
+    {
+      "key": "item_07_donut_2x",
+      "file": "art/items2x/level_07/item_donut.png",
+      "lazy": true
+    },
+    {
+      "key": "item_07_teacup",
+      "file": "art/items/level_07/item_teacup.png",
+      "lazy": true
+    },
+    {
+      "key": "item_07_teacup_2x",
+      "file": "art/items2x/level_07/item_teacup.png",
+      "lazy": true
+    },
+    {
+      "key": "item_07_tray",
+      "file": "art/items/level_07/item_tray.png",
+      "lazy": true
+    },
+    {
+      "key": "item_07_tray_2x",
+      "file": "art/items2x/level_07/item_tray.png",
+      "lazy": true
+    },
+    {
+      "key": "item_07_fork",
+      "file": "art/items/level_07/item_fork.png",
+      "lazy": true
+    },
+    {
+      "key": "item_07_fork_2x",
+      "file": "art/items2x/level_07/item_fork.png",
+      "lazy": true
+    },
+    {
+      "key": "item_07_stand",
+      "file": "art/items/level_07/item_stand.png",
+      "lazy": true
+    },
+    {
+      "key": "item_07_stand_2x",
+      "file": "art/items2x/level_07/item_stand.png",
+      "lazy": true
+    },
+    {
+      "key": "item_07_cloth",
+      "file": "art/items/level_07/item_cloth.png",
+      "lazy": true
+    },
+    {
+      "key": "item_07_cloth_2x",
+      "file": "art/items2x/level_07/item_cloth.png",
+      "lazy": true
+    },
+    {
+      "key": "item_07_flower",
+      "file": "art/items/level_07/item_flower.png",
+      "lazy": true
+    },
+    {
+      "key": "item_07_flower_2x",
+      "file": "art/items2x/level_07/item_flower.png",
+      "lazy": true
+    },
+    {
+      "key": "item_07_roll",
+      "file": "art/items/level_07/item_roll.png",
+      "lazy": true
+    },
+    {
+      "key": "item_07_roll_2x",
+      "file": "art/items2x/level_07/item_roll.png",
+      "lazy": true
     }
   ],
   "spritesheets": []
