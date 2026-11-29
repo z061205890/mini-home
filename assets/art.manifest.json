@@ -2,23 +2,764 @@
   "version": 2,
   "note": "正式美术清单。文件放在 public/assets/art/，在这里登记 key 与路径，游戏会自动替换对应调试占位；未登记的项目继续使用占位。key 约定：房间 room_<关卡id>，物品 item_<物品id>，曾小咪 pet_<状态>，界面 ui_<名称>。房间背景标 lazy:true，进关时按需加载并在离开后释放（每张约 8MB 显存），启动时不预载。",
   "images": [
-    { "key": "room_01", "file": "art/room_01.jpg", "lazy": true },
-    { "key": "room_02", "file": "art/room_02.jpg", "lazy": true },
-    { "key": "room_03", "file": "art/room_03.jpg", "lazy": true },
-    { "key": "room_04", "file": "art/room_04.jpg", "lazy": true },
-    { "key": "room_05", "file": "art/room_05.jpg", "lazy": true },
-    { "key": "room_06", "file": "art/room_06.jpg", "lazy": true },
-    { "key": "room_07", "file": "art/room_07.jpg", "lazy": true },
-    { "key": "room_08", "file": "art/room_08.jpg", "lazy": true },
-    { "key": "room_09", "file": "art/room_09.jpg", "lazy": true },
-    { "key": "room_10", "file": "art/room_10.jpg", "lazy": true },
-    { "key": "pet_idle", "file": "art/pet/pet_idle.png" },
-    { "key": "pet_wait", "file": "art/pet/pet_wait.png" },
-    { "key": "pet_happy", "file": "art/pet/pet_happy.png" },
-    { "key": "pet_confused", "file": "art/pet/pet_confused.png" },
-    { "key": "pet_content", "file": "art/pet/pet_content.png" },
-    { "key": "pet_wink", "file": "art/pet/pet_wink.png" },
-    { "key": "pet_sleep", "file": "art/pet/pet_sleep.png" }
+    {
+      "key": "room_01",
+      "file": "art/room_01.jpg",
+      "lazy": true
+    },
+    {
+      "key": "room_02",
+      "file": "art/room_02.jpg",
+      "lazy": true
+    },
+    {
+      "key": "room_03",
+      "file": "art/room_03.jpg",
+      "lazy": true
+    },
+    {
+      "key": "room_04",
+      "file": "art/room_04.jpg",
+      "lazy": true
+    },
+    {
+      "key": "room_05",
+      "file": "art/room_05.jpg",
+      "lazy": true
+    },
+    {
+      "key": "room_06",
+      "file": "art/room_06.jpg",
+      "lazy": true
+    },
+    {
+      "key": "room_07",
+      "file": "art/room_07.jpg",
+      "lazy": true
+    },
+    {
+      "key": "room_08",
+      "file": "art/room_08.jpg",
+      "lazy": true
+    },
+    {
+      "key": "room_09",
+      "file": "art/room_09.jpg",
+      "lazy": true
+    },
+    {
+      "key": "room_10",
+      "file": "art/room_10.jpg",
+      "lazy": true
+    },
+    {
+      "key": "pet_idle",
+      "file": "art/pet/pet_idle.png"
+    },
+    {
+      "key": "pet_wait",
+      "file": "art/pet/pet_wait.png"
+    },
+    {
+      "key": "pet_happy",
+      "file": "art/pet/pet_happy.png"
+    },
+    {
+      "key": "pet_confused",
+      "file": "art/pet/pet_confused.png"
+    },
+    {
+      "key": "pet_content",
+      "file": "art/pet/pet_content.png"
+    },
+    {
+      "key": "pet_wink",
+      "file": "art/pet/pet_wink.png"
+    },
+    {
+      "key": "pet_sleep",
+      "file": "art/pet/pet_sleep.png"
+    },
+    {
+      "key": "item_01_bear",
+      "file": "art/items/level_01/item_bear.png",
+      "lazy": true
+    },
+    {
+      "key": "item_01_book",
+      "file": "art/items/level_01/item_book.png",
+      "lazy": true
+    },
+    {
+      "key": "item_01_frame",
+      "file": "art/items/level_01/item_frame.png",
+      "lazy": true
+    },
+    {
+      "key": "item_01_lamp",
+      "file": "art/items/level_01/item_lamp.png",
+      "lazy": true
+    },
+    {
+      "key": "item_01_mug",
+      "file": "art/items/level_01/item_mug.png",
+      "lazy": true
+    },
+    {
+      "key": "item_01_pillow",
+      "file": "art/items/level_01/item_pillow.png",
+      "lazy": true
+    },
+    {
+      "key": "item_01_plant",
+      "file": "art/items/level_01/item_plant.png",
+      "lazy": true
+    },
+    {
+      "key": "item_02_book2",
+      "file": "art/items/level_02/item_book2.png",
+      "lazy": true
+    },
+    {
+      "key": "item_02_calendar",
+      "file": "art/items/level_02/item_calendar.png",
+      "lazy": true
+    },
+    {
+      "key": "item_02_cup",
+      "file": "art/items/level_02/item_cup.png",
+      "lazy": true
+    },
+    {
+      "key": "item_02_headset",
+      "file": "art/items/level_02/item_headset.png",
+      "lazy": true
+    },
+    {
+      "key": "item_02_laptop",
+      "file": "art/items/level_02/item_laptop.png",
+      "lazy": true
+    },
+    {
+      "key": "item_02_notebook",
+      "file": "art/items/level_02/item_notebook.png",
+      "lazy": true
+    },
+    {
+      "key": "item_02_pen",
+      "file": "art/items/level_02/item_pen.png",
+      "lazy": true
+    },
+    {
+      "key": "item_02_penholder",
+      "file": "art/items/level_02/item_penholder.png",
+      "lazy": true
+    },
+    {
+      "key": "item_02_sticky",
+      "file": "art/items/level_02/item_sticky.png",
+      "lazy": true
+    },
+    {
+      "key": "item_02_storage",
+      "file": "art/items/level_02/item_storage.png",
+      "lazy": true
+    },
+    {
+      "key": "item_03_basket",
+      "file": "art/items/level_03/item_basket.png",
+      "lazy": true
+    },
+    {
+      "key": "item_03_blanket",
+      "file": "art/items/level_03/item_blanket.png",
+      "lazy": true
+    },
+    {
+      "key": "item_03_book",
+      "file": "art/items/level_03/item_book.png",
+      "lazy": true
+    },
+    {
+      "key": "item_03_diffuser",
+      "file": "art/items/level_03/item_diffuser.png",
+      "lazy": true
+    },
+    {
+      "key": "item_03_lights",
+      "file": "art/items/level_03/item_lights.png",
+      "lazy": true
+    },
+    {
+      "key": "item_03_pillow",
+      "file": "art/items/level_03/item_pillow.png",
+      "lazy": true
+    },
+    {
+      "key": "item_03_pillowcase",
+      "file": "art/items/level_03/item_pillowcase.png",
+      "lazy": true
+    },
+    {
+      "key": "item_03_plush",
+      "file": "art/items/level_03/item_plush.png",
+      "lazy": true
+    },
+    {
+      "key": "item_03_rug",
+      "file": "art/items/level_03/item_rug.png",
+      "lazy": true
+    },
+    {
+      "key": "item_03_slippers",
+      "file": "art/items/level_03/item_slippers.png",
+      "lazy": true
+    },
+    {
+      "key": "item_03_spray",
+      "file": "art/items/level_03/item_spray.png",
+      "lazy": true
+    },
+    {
+      "key": "item_03_window",
+      "file": "art/items/level_03/item_window.png",
+      "lazy": true
+    },
+    {
+      "key": "item_04_cup",
+      "file": "art/items/level_04/item_cup.png",
+      "lazy": true
+    },
+    {
+      "key": "item_05_blanket",
+      "file": "art/items/level_05/item_blanket.png",
+      "lazy": true
+    },
+    {
+      "key": "item_05_cushion",
+      "file": "art/items/level_05/item_cushion.png",
+      "lazy": true
+    },
+    {
+      "key": "item_05_pillow",
+      "file": "art/items/level_05/item_pillow.png",
+      "lazy": true
+    },
+    {
+      "key": "item_05_storage",
+      "file": "art/items/level_05/item_storage.png",
+      "lazy": true
+    },
+    {
+      "key": "item_06_cup",
+      "file": "art/items/level_06/item_cup.png",
+      "lazy": true
+    },
+    {
+      "key": "item_06_cushion",
+      "file": "art/items/level_06/item_cushion.png",
+      "lazy": true
+    },
+    {
+      "key": "item_06_diffuser",
+      "file": "art/items/level_06/item_diffuser.png",
+      "lazy": true
+    },
+    {
+      "key": "item_06_headset",
+      "file": "art/items/level_06/item_headset.png",
+      "lazy": true
+    },
+    {
+      "key": "item_06_rug",
+      "file": "art/items/level_06/item_rug.png",
+      "lazy": true
+    },
+    {
+      "key": "item_07_cushion",
+      "file": "art/items/level_07/item_cushion.png",
+      "lazy": true
+    },
+    {
+      "key": "item_07_frame",
+      "file": "art/items/level_07/item_frame.png",
+      "lazy": true
+    },
+    {
+      "key": "item_08_basket",
+      "file": "art/items/level_08/item_basket.png",
+      "lazy": true
+    },
+    {
+      "key": "item_08_cushion",
+      "file": "art/items/level_08/item_cushion.png",
+      "lazy": true
+    },
+    {
+      "key": "item_08_slippers",
+      "file": "art/items/level_08/item_slippers.png",
+      "lazy": true
+    },
+    {
+      "key": "item_08_storage",
+      "file": "art/items/level_08/item_storage.png",
+      "lazy": true
+    },
+    {
+      "key": "item_09_book",
+      "file": "art/items/level_09/item_book.png",
+      "lazy": true
+    },
+    {
+      "key": "item_09_cushion",
+      "file": "art/items/level_09/item_cushion.png",
+      "lazy": true
+    },
+    {
+      "key": "item_09_lights",
+      "file": "art/items/level_09/item_lights.png",
+      "lazy": true
+    },
+    {
+      "key": "item_10_basket",
+      "file": "art/items/level_10/item_basket.png",
+      "lazy": true
+    },
+    {
+      "key": "item_10_blanket",
+      "file": "art/items/level_10/item_blanket.png",
+      "lazy": true
+    },
+    {
+      "key": "item_10_book",
+      "file": "art/items/level_10/item_book.png",
+      "lazy": true
+    },
+    {
+      "key": "item_10_calendar",
+      "file": "art/items/level_10/item_calendar.png",
+      "lazy": true
+    },
+    {
+      "key": "item_10_cup",
+      "file": "art/items/level_10/item_cup.png",
+      "lazy": true
+    },
+    {
+      "key": "item_10_cushion",
+      "file": "art/items/level_10/item_cushion.png",
+      "lazy": true
+    },
+    {
+      "key": "item_10_diffuser",
+      "file": "art/items/level_10/item_diffuser.png",
+      "lazy": true
+    },
+    {
+      "key": "item_10_frame",
+      "file": "art/items/level_10/item_frame.png",
+      "lazy": true
+    },
+    {
+      "key": "item_10_headset",
+      "file": "art/items/level_10/item_headset.png",
+      "lazy": true
+    },
+    {
+      "key": "item_10_lamp",
+      "file": "art/items/level_10/item_lamp.png",
+      "lazy": true
+    },
+    {
+      "key": "item_10_laptop",
+      "file": "art/items/level_10/item_laptop.png",
+      "lazy": true
+    },
+    {
+      "key": "item_10_notebook",
+      "file": "art/items/level_10/item_notebook.png",
+      "lazy": true
+    },
+    {
+      "key": "item_10_penholder",
+      "file": "art/items/level_10/item_penholder.png",
+      "lazy": true
+    },
+    {
+      "key": "item_10_pillow",
+      "file": "art/items/level_10/item_pillow.png",
+      "lazy": true
+    },
+    {
+      "key": "item_10_plant",
+      "file": "art/items/level_10/item_plant.png",
+      "lazy": true
+    },
+    {
+      "key": "item_10_rug",
+      "file": "art/items/level_10/item_rug.png",
+      "lazy": true
+    },
+    {
+      "key": "item_10_slippers",
+      "file": "art/items/level_10/item_slippers.png",
+      "lazy": true
+    },
+    {
+      "key": "item_10_sticky",
+      "file": "art/items/level_10/item_sticky.png",
+      "lazy": true
+    },
+    {
+      "key": "item_10_storage",
+      "file": "art/items/level_10/item_storage.png",
+      "lazy": true
+    },
+    {
+      "key": "item_01_bear_2x",
+      "file": "art/items2x/level_01/item_bear.png",
+      "lazy": true
+    },
+    {
+      "key": "item_01_book_2x",
+      "file": "art/items2x/level_01/item_book.png",
+      "lazy": true
+    },
+    {
+      "key": "item_01_frame_2x",
+      "file": "art/items2x/level_01/item_frame.png",
+      "lazy": true
+    },
+    {
+      "key": "item_01_lamp_2x",
+      "file": "art/items2x/level_01/item_lamp.png",
+      "lazy": true
+    },
+    {
+      "key": "item_01_mug_2x",
+      "file": "art/items2x/level_01/item_mug.png",
+      "lazy": true
+    },
+    {
+      "key": "item_01_pillow_2x",
+      "file": "art/items2x/level_01/item_pillow.png",
+      "lazy": true
+    },
+    {
+      "key": "item_01_plant_2x",
+      "file": "art/items2x/level_01/item_plant.png",
+      "lazy": true
+    },
+    {
+      "key": "item_02_book2_2x",
+      "file": "art/items2x/level_02/item_book2.png",
+      "lazy": true
+    },
+    {
+      "key": "item_02_calendar_2x",
+      "file": "art/items2x/level_02/item_calendar.png",
+      "lazy": true
+    },
+    {
+      "key": "item_02_cup_2x",
+      "file": "art/items2x/level_02/item_cup.png",
+      "lazy": true
+    },
+    {
+      "key": "item_02_headset_2x",
+      "file": "art/items2x/level_02/item_headset.png",
+      "lazy": true
+    },
+    {
+      "key": "item_02_laptop_2x",
+      "file": "art/items2x/level_02/item_laptop.png",
+      "lazy": true
+    },
+    {
+      "key": "item_02_notebook_2x",
+      "file": "art/items2x/level_02/item_notebook.png",
+      "lazy": true
+    },
+    {
+      "key": "item_02_pen_2x",
+      "file": "art/items2x/level_02/item_pen.png",
+      "lazy": true
+    },
+    {
+      "key": "item_02_penholder_2x",
+      "file": "art/items2x/level_02/item_penholder.png",
+      "lazy": true
+    },
+    {
+      "key": "item_02_sticky_2x",
+      "file": "art/items2x/level_02/item_sticky.png",
+      "lazy": true
+    },
+    {
+      "key": "item_02_storage_2x",
+      "file": "art/items2x/level_02/item_storage.png",
+      "lazy": true
+    },
+    {
+      "key": "item_03_basket_2x",
+      "file": "art/items2x/level_03/item_basket.png",
+      "lazy": true
+    },
+    {
+      "key": "item_03_blanket_2x",
+      "file": "art/items2x/level_03/item_blanket.png",
+      "lazy": true
+    },
+    {
+      "key": "item_03_book_2x",
+      "file": "art/items2x/level_03/item_book.png",
+      "lazy": true
+    },
+    {
+      "key": "item_03_diffuser_2x",
+      "file": "art/items2x/level_03/item_diffuser.png",
+      "lazy": true
+    },
+    {
+      "key": "item_03_lights_2x",
+      "file": "art/items2x/level_03/item_lights.png",
+      "lazy": true
+    },
+    {
+      "key": "item_03_pillow_2x",
+      "file": "art/items2x/level_03/item_pillow.png",
+      "lazy": true
+    },
+    {
+      "key": "item_03_pillowcase_2x",
+      "file": "art/items2x/level_03/item_pillowcase.png",
+      "lazy": true
+    },
+    {
+      "key": "item_03_plush_2x",
+      "file": "art/items2x/level_03/item_plush.png",
+      "lazy": true
+    },
+    {
+      "key": "item_03_rug_2x",
+      "file": "art/items2x/level_03/item_rug.png",
+      "lazy": true
+    },
+    {
+      "key": "item_03_slippers_2x",
+      "file": "art/items2x/level_03/item_slippers.png",
+      "lazy": true
+    },
+    {
+      "key": "item_03_spray_2x",
+      "file": "art/items2x/level_03/item_spray.png",
+      "lazy": true
+    },
+    {
+      "key": "item_03_window_2x",
+      "file": "art/items2x/level_03/item_window.png",
+      "lazy": true
+    },
+    {
+      "key": "item_04_cup_2x",
+      "file": "art/items2x/level_04/item_cup.png",
+      "lazy": true
+    },
+    {
+      "key": "item_05_blanket_2x",
+      "file": "art/items2x/level_05/item_blanket.png",
+      "lazy": true
+    },
+    {
+      "key": "item_05_cushion_2x",
+      "file": "art/items2x/level_05/item_cushion.png",
+      "lazy": true
+    },
+    {
+      "key": "item_05_pillow_2x",
+      "file": "art/items2x/level_05/item_pillow.png",
+      "lazy": true
+    },
+    {
+      "key": "item_05_storage_2x",
+      "file": "art/items2x/level_05/item_storage.png",
+      "lazy": true
+    },
+    {
+      "key": "item_06_cup_2x",
+      "file": "art/items2x/level_06/item_cup.png",
+      "lazy": true
+    },
+    {
+      "key": "item_06_cushion_2x",
+      "file": "art/items2x/level_06/item_cushion.png",
+      "lazy": true
+    },
+    {
+      "key": "item_06_diffuser_2x",
+      "file": "art/items2x/level_06/item_diffuser.png",
+      "lazy": true
+    },
+    {
+      "key": "item_06_headset_2x",
+      "file": "art/items2x/level_06/item_headset.png",
+      "lazy": true
+    },
+    {
+      "key": "item_06_rug_2x",
+      "file": "art/items2x/level_06/item_rug.png",
+      "lazy": true
+    },
+    {
+      "key": "item_07_cushion_2x",
+      "file": "art/items2x/level_07/item_cushion.png",
+      "lazy": true
+    },
+    {
+      "key": "item_07_frame_2x",
+      "file": "art/items2x/level_07/item_frame.png",
+      "lazy": true
+    },
+    {
+      "key": "item_08_basket_2x",
+      "file": "art/items2x/level_08/item_basket.png",
+      "lazy": true
+    },
+    {
+      "key": "item_08_cushion_2x",
+      "file": "art/items2x/level_08/item_cushion.png",
+      "lazy": true
+    },
+    {
+      "key": "item_08_slippers_2x",
+      "file": "art/items2x/level_08/item_slippers.png",
+      "lazy": true
+    },
+    {
+      "key": "item_08_storage_2x",
+      "file": "art/items2x/level_08/item_storage.png",
+      "lazy": true
+    },
+    {
+      "key": "item_09_book_2x",
+      "file": "art/items2x/level_09/item_book.png",
+      "lazy": true
+    },
+    {
+      "key": "item_09_cushion_2x",
+      "file": "art/items2x/level_09/item_cushion.png",
+      "lazy": true
+    },
+    {
+      "key": "item_09_lights_2x",
+      "file": "art/items2x/level_09/item_lights.png",
+      "lazy": true
+    },
+    {
+      "key": "item_10_basket_2x",
+      "file": "art/items2x/level_10/item_basket.png",
+      "lazy": true
+    },
+    {
+      "key": "item_10_blanket_2x",
+      "file": "art/items2x/level_10/item_blanket.png",
+      "lazy": true
+    },
+    {
+      "key": "item_10_book_2x",
+      "file": "art/items2x/level_10/item_book.png",
+      "lazy": true
+    },
+    {
+      "key": "item_10_calendar_2x",
+      "file": "art/items2x/level_10/item_calendar.png",
+      "lazy": true
+    },
+    {
+      "key": "item_10_cup_2x",
+      "file": "art/items2x/level_10/item_cup.png",
+      "lazy": true
+    },
+    {
+      "key": "item_10_cushion_2x",
+      "file": "art/items2x/level_10/item_cushion.png",
+      "lazy": true
+    },
+    {
+      "key": "item_10_diffuser_2x",
+      "file": "art/items2x/level_10/item_diffuser.png",
+      "lazy": true
+    },
+    {
+      "key": "item_10_frame_2x",
+      "file": "art/items2x/level_10/item_frame.png",
+      "lazy": true
+    },
+    {
+      "key": "item_10_headset_2x",
+      "file": "art/items2x/level_10/item_headset.png",
+      "lazy": true
+    },
+    {
+      "key": "item_10_lamp_2x",
+      "file": "art/items2x/level_10/item_lamp.png",
+      "lazy": true
+    },
+    {
+      "key": "item_10_laptop_2x",
+      "file": "art/items2x/level_10/item_laptop.png",
+      "lazy": true
+    },
+    {
+      "key": "item_10_notebook_2x",
+      "file": "art/items2x/level_10/item_notebook.png",
+      "lazy": true
+    },
+    {
+      "key": "item_10_penholder_2x",
+      "file": "art/items2x/level_10/item_penholder.png",
+      "lazy": true
+    },
+    {
+      "key": "item_10_pillow_2x",
+      "file": "art/items2x/level_10/item_pillow.png",
+      "lazy": true
+    },
+    {
+      "key": "item_10_plant_2x",
+      "file": "art/items2x/level_10/item_plant.png",
+      "lazy": true
+    },
+    {
+      "key": "item_10_rug_2x",
+      "file": "art/items2x/level_10/item_rug.png",
+      "lazy": true
+    },
+    {
+      "key": "item_10_slippers_2x",
+      "file": "art/items2x/level_10/item_slippers.png",
+      "lazy": true
+    },
+    {
+      "key": "item_10_sticky_2x",
+      "file": "art/items2x/level_10/item_sticky.png",
+      "lazy": true
+    },
+    {
+      "key": "item_10_storage_2x",
+      "file": "art/items2x/level_10/item_storage.png",
+      "lazy": true
+    },
+    {
+      "key": "dirt_01_dirt_paper",
+      "file": "art/dirt/level_01/dirt_paper.png",
+      "lazy": true
+    },
+    {
+      "key": "dirt_01_dirt_paper_2x",
+      "file": "art/dirt/level_01/dirt_paper_2x.png",
+      "lazy": true
+    }
   ],
   "spritesheets": []
 }
