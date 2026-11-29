@@ -24,7 +24,8 @@ export interface ArtManifest {
 
 export const ART_KEYS = {
   room: (levelId: string) => `room_${levelId}`,
-  item: (itemId: string) => `item_${itemId}`,
+  /** 物品按「关卡 + 物品 ID」区分：不同关卡有同名物品（pillow/cup/book），不能共用一张图 */
+  item: (levelId: string, itemId: string) => `item_${levelId}_${itemId}`,
   pet: (state: string) => `pet_${state}`,
   ui: (name: string) => `ui_${name}`,
 } as const;
@@ -69,4 +70,20 @@ export function artFile(scene: Phaser.Scene, key: string, manifestKey = 'art-man
 /** 房间背景的文件路径，例如 art/room_01.jpg */
 export function roomArtFile(scene: Phaser.Scene, levelId: string): string | null {
   return artFile(scene, ART_KEYS.room(levelId));
+}
+
+/** 某关物品贴图的文件路径（按高 DPI 选择 1x / 2x） */
+export function itemArtFile(
+  scene: Phaser.Scene,
+  levelId: string,
+  itemId: string,
+  hiDpi = false,
+): string | null {
+  const key = hiDpi ? `${ART_KEYS.item(levelId, itemId)}_2x` : ART_KEYS.item(levelId, itemId);
+  return artFile(scene, key);
+}
+
+/** 第一关纸团等污渍贴图 */
+export function dirtArtFile(scene: Phaser.Scene, levelId: string, id: string): string | null {
+  return artFile(scene, `dirt_${levelId}_${id}`);
 }

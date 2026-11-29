@@ -22,7 +22,7 @@ export class ItemView extends Phaser.GameObjects.Container {
   private readonly shadow: Phaser.GameObjects.Ellipse;
   private readonly label?: Phaser.GameObjects.Text;
 
-  constructor(scene: Phaser.Scene, def: ItemDef, x: number, y: number) {
+  constructor(scene: Phaser.Scene, def: ItemDef, x: number, y: number, levelId?: string) {
     super(scene, x, y);
     this.def = def;
     this.homeX = x;
@@ -31,10 +31,12 @@ export class ItemView extends Phaser.GameObjects.Container {
     this.shadow = scene.add.ellipse(0, def.h * 0.42, def.w * 0.82, Math.max(14, def.h * 0.2), C.shadow, 0.12);
     this.add(this.shadow);
 
-    const artKey = artTexture(scene, ART_KEYS.item(def.id));
+    const artKey = levelId ? artTexture(scene, ART_KEYS.item(levelId, def.id)) : null;
     const key = artKey ?? ensureItemTexture(scene, def);
     this.img = scene.add.image(0, 0, key);
-    this.img.setDisplaySize(def.w + 16, def.h + 16);
+    // 正式素材的宽高与物品定义一致（1:1 像素），直接按原尺寸显示，不额外加边
+    if (artKey) this.img.setDisplaySize(def.w, def.h);
+    else this.img.setDisplaySize(def.w + 16, def.h + 16);
     this.add(this.img);
 
     if (SHOW_PLACEHOLDER_LABELS && !artKey) {
@@ -57,6 +59,18 @@ export class ItemView extends Phaser.GameObjects.Container {
     );
     scene.add.existing(this);
     this.setDepth(def.z);
+  }
+
+  /**
+   * 异步加载到正式素材后换上（关卡进入时按需加载，不阻塞开局）。
+   * 正式图按物品定义尺寸显示，标签随之隐藏，避免和图片里的真实细节打架。
+   */
+  setOfficialArt(key: string): void {
+    if (!key || !this.scene.textures.exists(key)) return;
+    this.img.setTexture(key);
+    this.img.setDisplaySize(this.def.w, this.def.h);
+    this.img.setAlpha(1);
+    this.label?.setVisible(false);
   }
 
   applyState(state: ItemState, x?: number, y?: number, anchorIndex = -1): void {

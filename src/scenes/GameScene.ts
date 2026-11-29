@@ -12,7 +12,7 @@ import { PetView } from '../entities/PetView.ts';
 import { RoomView } from '../entities/RoomView.ts';
 import { StagingTray } from '../entities/StagingTray.ts';
 import { getLevel } from '../levels/index.ts';
-import { ART_KEYS, roomArtFile } from '../systems/ArtManifest.ts';
+import { ART_KEYS, itemArtFile, roomArtFile } from '../systems/ArtManifest.ts';
 import { HintBudget, pickHintTarget } from '../systems/HintSystem.ts';
 import { evaluate } from '../systems/Scoring.ts';
 import { TutorialRunner } from '../systems/TutorialRunner.ts';
@@ -155,25 +155,69 @@ export class GameScene extends Phaser.Scene {
    * 图片到位后再盖上正式背景。加载失败保持占位，绝不阻塞启动。
    */
   private loadRoomArt(): void {
-    const key = ART_KEYS.room(this.level.id);
-    if (this.textures.exists(key)) {
-      this.room.refreshOfficialBackground();
+    const levelId = this.level.id;
+    const roomKey = ART_KEYS.room(levelId);
+    const hi = this.prefersHiDpi();
+    const jobs: { key: string; file: string }[] = [];
+
+    if (!this.textures.exists(roomKey)) {
+      const file = roomArtFile(this, levelId);
+      if (file) jobs.push({ key: roomKey, file });
+    }
+
+    // 本关物品素材按「关卡 + 物品 ID」加载；已在缓存里的（比如刚切回来的关卡）跳过
+    for (const id of this.items.keys()) {
+      const base = ART_KEYS.item(levelId, id);
+      if (this.textures.exists(base) || this.textures.exists(`${base}_2x`)) continue;
+      const key = hi ? `${base}_2x` : base;
+      const file = itemArtFile(this, levelId, id, hi);
+      if (file) jobs.push({ key, file });
+    }
+
+    const finish = () => {
+      if (this.textures.exists(roomKey)) this.room.refreshOfficialBackground();
+      this.applyItemArt();
+    };
+
+    if (!jobs.length) {
+      finish();
       return;
     }
-    const file = roomArtFile(this, this.level.id);
-    if (!file) return;
 
+    const keys = new Set(jobs.map((j) => j.key));
     const onError = (failed: Phaser.Loader.File) => {
-      if (failed?.key !== key) return;
-      console.warn('[MiniHome] 房间背景加载失败，保持调试占位：', key, file);
+      if (!failed || !keys.has(failed.key)) return;
+      console.warn('[MiniHome] 素材加载失败，保留调试占位：', failed.key);
     };
     this.load.on(Phaser.Loader.Events.FILE_LOAD_ERROR, onError);
     this.load.once(Phaser.Loader.Events.COMPLETE, () => {
       this.load.off(Phaser.Loader.Events.FILE_LOAD_ERROR, onError);
-      if (this.textures.exists(key)) this.room.refreshOfficialBackground();
+      finish();
     });
-    this.load.image(key, `assets/${file}`);
+    for (const j of jobs) this.load.image(j.key, `assets/${j.file}`);
     this.load.start();
+  }
+
+  /** 把已加载的正式物品贴图换到对应物品上；缺失的继续用占位 */
+  private applyItemArt(): void {
+    const levelId = this.level.id;
+    for (const [id, item] of this.items) {
+      const base = ART_KEYS.item(levelId, id);
+      if (this.textures.exists(base)) item.setOfficialArt(base);
+      else if (this.textures.exists(`${base}_2x`)) item.setOfficialArt(`${base}_2x`);
+    }
+  }
+
+  /**
+   * 高 DPI 屏才用 2x 素材（缩小显示等于超采样，边缘更干净）。
+   * 逻辑画布固定 720×1280，低 DPR 设备用 2x 只是白占显存。
+   */
+  private prefersHiDpi(): boolean {
+    try {
+      return (window.devicePixelRatio || 1) >= 1.5;
+    } catch {
+      return false;
+    }
   }
 
   // ---------- 构建 ----------
@@ -217,7 +261,7 @@ export class GameScene extends Phaser.Scene {
     const density = this.itemVisualScale();
     const stagedItems: ItemView[] = [];
     for (const def of this.level.items) {
-      const iv = new ItemView(this, def, this.level.box.x, this.level.box.y);
+      const iv = new ItemView(this, def, this.level.box.x, this.level.box.y, this.level.id);
       iv.baseScale = density;
       iv.setScale(density);
       this.items.set(def.id, iv);
@@ -866,11 +910,16 @@ export class GameScene extends Phaser.Scene {
     this.releaseStaleRoomArt();
   }
 
-  /** 只保留当前关的房间背景纹理，其余释放（每张 1360×1464 约 8MB 显存） */
+  /** 只保留当前关的房间背景与物品纹理，其余释放（背景单张约 8MB 显存） */
   private releaseStaleRoomArt(): void {
-    const keep = ART_KEYS.room(this.level.id);
+    const levelId = this.level.id;
+    const keepRoom = ART_KEYS.room(levelId);
+    const keepItemPrefix = `item_${levelId}_`;
+    const keepDirtPrefix = `dirt_${levelId}_`;
     for (const key of this.textures.getTextureKeys()) {
-      if (key.startsWith('room_') && key !== keep) this.textures.remove(key);
+      if (key.startsWith('room_') && key !== keepRoom) this.textures.remove(key);
+      if (key.startsWith('item_') && !key.startsWith(keepItemPrefix)) this.textures.remove(key);
+      if (key.startsWith('dirt_') && !key.startsWith(keepDirtPrefix)) this.textures.remove(key);
     }
   }
 
